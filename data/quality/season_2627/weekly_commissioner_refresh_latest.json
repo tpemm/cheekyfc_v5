@@ -1,7 +1,7 @@
 {
-  "status": "PARTIAL",
-  "started_at": "2026-11-14T00:41:35.848896+00:00",
-  "elapsed_seconds": 220.448,
+  "status": "SUCCESS",
+  "started_at": "2026-11-14T16:08:02.651419+00:00",
+  "elapsed_seconds": 220.99,
   "stages": [
     {
       "stage": "fantrax_weekly",
@@ -17,7 +17,9 @@
     },
     {
       "stage": "understat_acquisition",
-      "returncode": 75
+      "returncode": 75,
+      "optional": true,
+      "detail": "supplemental provider unavailable; Fantrax finalization remains eligible"
     },
     {
       "stage": "core_build",
@@ -57,8 +59,8 @@
     },
     {
       "stage": "commissioner_finalization",
-      "returncode": 2,
-      "detail": "period or authoritative matchup reconciliation gate failed"
+      "returncode": 0,
+      "manifest": "C:\\fantrax\\fantrax_data_v5\\data\\quality\\season_2627\\finalization_gw10_20261114T160752Z.json"
     },
     {
       "stage": "refresh_status",
@@ -71,8 +73,8 @@
     "fantrax_current_period": 10,
     "previous_gw_status": "COMPLETE_PENDING_CORRECTIONS",
     "previous_correction_checked": false,
-    "fantrax_maturity": "COMPLETE_PENDING_CORRECTIONS",
-    "pending_correction_confirmation": true,
+    "fantrax_maturity": "FINALIZED",
+    "pending_correction_confirmation": false,
     "manager_csv_expected": 12,
     "manager_csv_current": 12,
     "all_player_state": "CURRENT",
@@ -80,7 +82,7 @@
       "status": "AUTHORITATIVE_CURRENT",
       "matchups": 6,
       "teams": 12,
-      "acquired_at": "2026-11-14T00:38:45+00:00"
+      "acquired_at": "2026-11-14T16:05:13+00:00"
     },
     "team_models": {
       "rows": 200,
@@ -99,9 +101,7 @@
       "tactical_products_status": "CURRENT",
       "status": "CURRENT"
     },
-    "fantrax_targets": [
-      10
-    ],
+    "fantrax_targets": [],
     "fantrax_auth_state_present": true,
     "whoscored": {
       "fixtures_scheduled": 380,

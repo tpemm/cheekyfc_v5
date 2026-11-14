@@ -179,6 +179,38 @@ def apply_live_window(frame: pd.DataFrame, weekly: pd.DataFrame, window: str) ->
     return base.merge(overlay,on="fantrax_player_id",how="left"),label
 
 
+def overlay_provider_season(frame:pd.DataFrame,provider:pd.DataFrame)->pd.DataFrame:
+    """Overlay explicitly sourced current metrics while retaining Understat fields."""
+    if frame.empty or provider.empty or "fantrax_player_id" not in provider:return frame
+    out=frame.copy()
+    for metric in ("xg","xa"):
+        current=f"current_{metric}"
+        if current in out:out[f"understat_{current}"]=out[current]
+    keep=["fantrax_player_id",*[c for c in provider if c in {"xg","xa","xgot","shots","shots_on_target"} or c.endswith(("_per90","_provider","_observations"))]]
+    supplement=provider[keep].dropna(subset=["fantrax_player_id"]).drop_duplicates("fantrax_player_id").copy();supplement.fantrax_player_id=supplement.fantrax_player_id.astype(str)
+    supplement=supplement.rename(columns={"xg":"current_xg","xa":"current_xa","xg_per90":"current_xg_per_90","xa_per90":"current_xa_per_90"})
+    out.fantrax_player_id=out.fantrax_player_id.astype(str);out=out.drop(columns=[c for c in supplement if c!="fantrax_player_id" and c in out],errors="ignore").merge(supplement,on="fantrax_player_id",how="left")
+    out["current_xgi"]=pd.to_numeric(out.get("current_xg"),errors="coerce")+pd.to_numeric(out.get("current_xa"),errors="coerce")
+    out["current_xgi_per_90"]=pd.to_numeric(out.get("current_xg_per_90"),errors="coerce")+pd.to_numeric(out.get("current_xa_per_90"),errors="coerce")
+    out["current_xgi_provider"]=out.get("xg_provider",pd.Series(index=out.index,dtype=object)).where(out.get("xg_provider",pd.Series(index=out.index,dtype=object)).eq(out.get("xa_provider",pd.Series(index=out.index,dtype=object))),"MIXED_METRICS")
+    return out
+
+
+def overlay_provider_matches(match_log:pd.DataFrame,provider:pd.DataFrame)->pd.DataFrame:
+    if match_log.empty or provider.empty:return match_log
+    keys=["canonical_match_id","canonical_player_id"]
+    selected=provider[[*keys,*[c for c in provider if c.startswith("selected_")]]].drop_duplicates(keys)
+    out=match_log.merge(selected,on=keys,how="left",validate="one_to_one")
+    for metric in ("xg","xa","shots","shots_on_target"):
+        if metric in out:out[f"understat_{metric}"]=out[metric]
+        chosen=f"selected_{metric}"
+        if chosen in out:out[metric]=pd.to_numeric(out[chosen],errors="coerce")
+    out["xgot"]=pd.to_numeric(out.get("selected_xgot"),errors="coerce")
+    out["xg_provider"]=out.get("selected_xg_provider");out["xa_provider"]=out.get("selected_xa_provider");out["xgot_provider"]=out.get("selected_xgot_provider")
+    out["xgi"]=pd.to_numeric(out.get("xg"),errors="coerce")+pd.to_numeric(out.get("xa"),errors="coerce")
+    return out
+
+
 def _open_player(click_key: str, ids: list[str]) -> None:
     click=st.session_state.get(click_key)
     if click and 0 <= int(click["row"]) < len(ids):
@@ -191,6 +223,10 @@ def _metric_grid(ui: Any, row: pd.Series, metrics: tuple[tuple[str,str],...]) ->
     for index,(label,key) in enumerate(metrics):
         value=row.get(key); numeric=pd.to_numeric(value,errors="coerce")
         columns[index%4].metric(label,"—" if pd.isna(numeric) else f"{numeric:,.1f}")
+
+def _safe_int(value:object)->int:
+    numeric=pd.to_numeric(value,errors="coerce")
+    return 0 if pd.isna(numeric) else int(numeric)
 
 
 def _advanced_history(ui:Any,row:pd.Series,supp:pd.DataFrame,profiles:pd.DataFrame,roles:pd.DataFrame,set_pieces:pd.DataFrame,players:pd.DataFrame=pd.DataFrame(),historical_row:pd.Series|None=None)->str|None:
@@ -542,7 +578,9 @@ def _compact_profile(ui: Any,row:pd.Series,events:pd.DataFrame,history:pd.DataFr
         column.metric(item["label"],format_overview_value(item["key"],item["value"]),help="Fantrax" if "ghost" not in item["key"] else "Fantrax when observed; otherwise a provenance-retaining partial derived estimate.")
     secondary=ui.columns(2)
     for column,item in zip(secondary,kpis[6:]):
-        column.metric(item["label"],format_overview_value(item["key"],item["value"]),help="Current-season Understat observation; historical values never fill this card.")
+        metric="xg" if "xg" in item["key"] else "xa";provider=row.get(f"{metric}_provider","MISSING")
+        column.metric(item["label"],format_overview_value(item["key"],item["value"]),help=f"Current-season {provider} consistent-provider aggregate; historical values never fill this card.")
+    ui.caption(f"Advanced season source Â· xG: {row.get('xg_provider','MISSING')} ({_safe_int(row.get('xg_observations'))} observations) Â· xA: {row.get('xa_provider','MISSING')} ({_safe_int(row.get('xa_observations'))} observations). Provider models remain separate.")
     candidates=supplemental[supplemental.get("fantrax_player_id",pd.Series(index=supplemental.index,dtype=object)).astype(str).eq(fantrax_id)]
     canonical=None if candidates.empty else str(candidates.canonical_player_id.iloc[0])
     pieces=set_pieces[set_pieces.get("canonical_player_id",pd.Series(index=set_pieces.index,dtype=object)).astype(str).eq(str(canonical))&set_pieces.get("window",pd.Series(index=set_pieces.index,dtype=object)).eq("SEASON")].copy() if canonical else pd.DataFrame()
@@ -591,13 +629,17 @@ def _compact_profile(ui: Any,row:pd.Series,events:pd.DataFrame,history:pd.DataFr
         advanced_options=(['2026/27 Current'] if not supplemental.empty else [])+['2025/26 Historical'];analysis_season=ui.selectbox('Advanced Season',advanced_options,index=0,key=f'advanced_analysis_season_{fantrax_id}')
         if analysis_season=='2025/26 Historical' and data_manager is not None:analysis_data=get_historical_player_advanced(data_manager,fantrax_id,ui=ui,include_pitch=False)
         else:analysis_data={'supplemental':overlay_fantrax_authority(supplemental,ownlog),'profile':advanced_profiles,'roles':role_usage,'set_pieces':set_pieces}
+        if analysis_season=='2026/27 Current':
+            section_header(ui,"Provider-Aware Expected Statistics","Each season metric uses one named provider; match fallback remains provenance-labeled.")
+            _metric_grid(ui,row,(("xG","current_xg"),("xA","current_xa"),("xGOT","xgot"),("Shots","shots")))
+            ui.caption(f"xG {row.get('xg_provider','MISSING')} Â· xA {row.get('xa_provider','MISSING')} Â· xGOT {row.get('xgot_provider','MISSING')} Â· missing observations remain unavailable, not zero.")
         section_header(ui,analysis_season,"Deep statistical components, fantasy contribution, peer context, and provenance.");_advanced_history(ui,row,analysis_data['supplemental'],analysis_data['profile'],analysis_data['roles'],analysis_data['set_pieces'],frame,row)
 
 
 def render(season_id: str, *, data_manager: DataManager | None = None, season_manager: SeasonManager | None = None, ui: Any = st) -> None:
     seasons=season_manager or SeasonManager(); data=data_manager or DataManager(season_manager=seasons); namespace=seasons.resolve_namespace(season_id)
     ui.markdown(SHARED_COMPONENT_CSS,unsafe_allow_html=True); page_header(ui,"Players",badge="2026/27 · Live")
-    frame=_load(data,"live_player_analytics",season_id,namespace,ui); events=_load(data,"roster_change_events",season_id,namespace,ui); history=_load(data,"roster_history",season_id,namespace,ui); ownership=_load(data,"player_ownership",season_id,namespace,ui); weekly=_load(data,"live_player_weekly_enriched",season_id,namespace,ui); summary=_load(data,"current_player_season_summary",season_id,namespace,ui); match_log=_load(data,"current_player_match_log",season_id,namespace,ui);historical_profile=_load(data,"historical_player_research_profile",season_id,namespace,ui)
+    frame=_load(data,"live_player_analytics",season_id,namespace,ui); events=_load(data,"roster_change_events",season_id,namespace,ui); history=_load(data,"roster_history",season_id,namespace,ui); ownership=_load(data,"player_ownership",season_id,namespace,ui); weekly=_load(data,"live_player_weekly_enriched",season_id,namespace,ui); summary=_load(data,"current_player_season_summary",season_id,namespace,ui); match_log=_load(data,"current_player_match_log",season_id,namespace,ui);historical_profile=_load(data,"historical_player_research_profile",season_id,namespace,ui);provider_season=_load(data,"provider_player_season",season_id,namespace,ui);provider_matches=_load(data,"provider_player_match",season_id,namespace,ui)
     frame=preserve_canonical_club(frame)
     if weekly.empty:weekly=_load(data,"current_player_weekly",season_id,namespace,ui)
     clubs=_load(data,"premier_league_clubs",season_id,namespace,ui); fixtures=_load(data,"team_fixtures",season_id,namespace,ui)
@@ -609,6 +651,7 @@ def render(season_id: str, *, data_manager: DataManager | None = None, season_ma
     else:
         window=ui.selectbox("Performance window",["Season","Last 3","Last 5","Last 10"],key="live_player_window"); frame,window_label=apply_live_window(frame,weekly,window); ui.caption(f"Current performance coverage: {window_label}")
     if not summary.empty:frame=overlay_current_summary(frame,summary,match_log)
+    frame=overlay_provider_season(frame,provider_season);match_log=overlay_provider_matches(match_log,provider_matches)
     live_state=get_current_state()
     frame=overlay_player_state(frame,ownership,live_state)
     ui.caption(freshness_caption(live_state))

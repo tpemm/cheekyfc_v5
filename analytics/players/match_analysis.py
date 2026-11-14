@@ -12,7 +12,7 @@ OPTIONAL_FIELDS={
     "Saves":"saves","Clean Sheets":"clean_sheets","Goals Against":"goals_against","Penalties Saved":"penalties_saved",
 }
 
-RESEARCH_COLUMNS=("GW","Date","Opp","H/A","Result","FDR","Start","Min","Position","Formation","Rating","FPts","Ghost","G","A","xG","xA","KP","SOT","AC","TkW","Int","CLR","AER","CS")
+RESEARCH_COLUMNS=("GW","Date","Opp","H/A","Result","FDR","Start","Min","Position","Formation","Rating","FPts","Ghost","G","A","xG","xG Source","xA","xA Source","xGOT","KP","SOT","AC","TkW","Int","CLR","AER","CS")
 
 def prepare_match_research_frame(source:pd.DataFrame,player_id:str,*,season:str)->pd.DataFrame:
     """Normalize compact canonical current/historical player-match products."""
@@ -22,7 +22,7 @@ def prepare_match_research_frame(source:pd.DataFrame,player_id:str,*,season:str)
     if own.empty:return pd.DataFrame()
     historical=season.startswith("2025")
     aliases={
-        "match_id":"canonical_match_id","period":"fantrax_period","opponent":"opponent_id","venue":"venue","date":"date","minutes":"minutes","formation":"formation","rating":"rating","xg":"xg","xa":"xa","goals":"goals","key_passes":"key_passes","shots_on_target":"shots_on_target","interceptions":"interceptions","clearances":"clearances","aerials_won":"aerial_wins" if not historical else "aerial_wins","fantasy_points":"fantrax_points","ghost_points":"ghost_points",
+        "match_id":"canonical_match_id","period":"fantrax_period","opponent":"opponent_id","venue":"venue","date":"date","minutes":"minutes","formation":"formation","rating":"rating","xg":"xg","xa":"xa","xgot":"xgot","xg_provider":"xg_provider","xa_provider":"xa_provider","goals":"goals","key_passes":"key_passes","shots_on_target":"shots_on_target","interceptions":"interceptions","clearances":"clearances","aerials_won":"aerial_wins" if not historical else "aerial_wins","fantasy_points":"fantrax_points","ghost_points":"ghost_points",
         "started":"started","position":"fantrax_position" if not historical else "actual_tactical_role","role":"tactical_role" if not historical else "actual_tactical_role","assists":"assists","accurate_crosses":"accurate_crosses" if not historical else "raw_crosses","tackles_won":"tackles_won" if not historical else "mgr_tkw","clean_sheets":"clean_sheets",
     }
     result=pd.DataFrame(index=own.index)
@@ -53,7 +53,7 @@ def production_distribution(frame:pd.DataFrame)->pd.DataFrame:
 
 def prepare_match_research_table(frame:pd.DataFrame)->pd.DataFrame:
     if frame.empty:return pd.DataFrame(columns=RESEARCH_COLUMNS)
-    started=_num(frame,"started");table=pd.DataFrame({"GW":frame.get("period"),"Date":frame.get("date"),"Opp":frame.get("opponent"),"H/A":frame.get("venue"),"Result":frame.get("result"),"FDR":frame.get("fdr"),"Start":started.map(lambda x:"Yes" if pd.notna(x) and x>0 else "No" if pd.notna(x) else pd.NA),"Min":frame.get("minutes"),"Position":frame.get("position"),"Formation":frame.get("formation"),"Rating":frame.get("rating"),"FPts":frame.get("fantasy_points"),"Ghost":frame.get("ghost_points"),"G":frame.get("goals"),"A":frame.get("assists"),"xG":frame.get("xg"),"xA":frame.get("xa"),"KP":frame.get("key_passes"),"SOT":frame.get("shots_on_target"),"AC":frame.get("accurate_crosses"),"TkW":frame.get("tackles_won"),"Int":frame.get("interceptions"),"CLR":frame.get("clearances"),"AER":frame.get("aerials_won"),"CS":frame.get("clean_sheets")})
+    started=_num(frame,"started");table=pd.DataFrame({"GW":frame.get("period"),"Date":frame.get("date"),"Opp":frame.get("opponent"),"H/A":frame.get("venue"),"Result":frame.get("result"),"FDR":frame.get("fdr"),"Start":started.map(lambda x:"Yes" if pd.notna(x) and x>0 else "No" if pd.notna(x) else pd.NA),"Min":frame.get("minutes"),"Position":frame.get("position"),"Formation":frame.get("formation"),"Rating":frame.get("rating"),"FPts":frame.get("fantasy_points"),"Ghost":frame.get("ghost_points"),"G":frame.get("goals"),"A":frame.get("assists"),"xG":frame.get("xg"),"xG Source":frame.get("xg_provider"),"xA":frame.get("xa"),"xA Source":frame.get("xa_provider"),"xGOT":frame.get("xgot"),"KP":frame.get("key_passes"),"SOT":frame.get("shots_on_target"),"AC":frame.get("accurate_crosses"),"TkW":frame.get("tackles_won"),"Int":frame.get("interceptions"),"CLR":frame.get("clearances"),"AER":frame.get("aerials_won"),"CS":frame.get("clean_sheets")})
     return table[list(RESEARCH_COLUMNS)]
 _HISTORICAL_ALIASES={
     "period":"fantrax_gw","fantasy_points":"mgr_fantasy_points","fantasy_points_fallback":"avail_fpts","minutes":"mgr_min","start":"mgr_gs","appearance":"mgr_gp","opponent":"mgr_opponent","opponent_fallback":"avail_opponent","roster_status":"mgr_status",

@@ -1,0 +1,21 @@
+{
+  "season": "2627",
+  "period": 10,
+  "status": "FINALIZED",
+  "maturity": "FINALIZED",
+  "row_count": 711,
+  "all_player_rows": 711,
+  "manager_exports_acquired": 12,
+  "manager_exports_expected": 12,
+  "missing_team_ids": [],
+  "team_failures": {},
+  "checksum": "dd2041d3e022a2a4586663e2370e4805b77dafff56e51b4a6ab67ba40d563cf0",
+  "retrieved_at": "2026-11-14T16:05:03+00:00",
+  "finalized": true,
+  "unresolved_players": 0,
+  "validation_status": "valid",
+  "source": "Fantrax authenticated weekly CSV exports",
+  "period_complete": true,
+  "finalized_at": "2026-11-14T16:07:52.788526+00:00",
+  "finalization_method": "explicit commissioner confirmation after final refresh and reconciliation"
+}

@@ -51,7 +51,7 @@ def derive_refresh_status(root:Path|None=None,season:str='2627')->pd.DataFrame:
     acquired=int(plan.get('manager_csv_current',0)) if same_period else 0
     metadata=_json(root/f'data/raw/fantrax/{season}/player_stats/period_{int(period or 1):02d}/metadata.json')
     if metadata:acquired=int(metadata.get('manager_exports_acquired',0))
-    all_rows=int(latest.get('row_count',0));maturity=plan.get('fantrax_maturity','MISSING')
+    all_rows=int(latest.get('row_count',0));maturity='FINALIZED' if bool(latest.get('finalized',False)) else plan.get('fantrax_maturity','MISSING')
     weekly_state='Current' if acquired==expected and all_rows and latest.get('validation_status')=='valid' else ('Partial' if acquired or all_rows else 'Unavailable')
     rows.append({'area':'Fantrax Weekly Exports','state':weekly_state,'last_successful_refresh':latest.get('retrieved_at'),'coverage':f'{acquired}/{expected} managers','detail':f"GW{period or '?'} {maturity} | all-player {all_rows} rows | {max(expected-acquired,0)} manager exports missing"})
     matchups=_frame(model/f'fantrax_matchups_{season}.csv')

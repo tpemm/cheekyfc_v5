@@ -1,8 +1,8 @@
 {
   "period": 10,
-  "snapshot_count": 3,
-  "previous_snapshot": "20261113T2330100000",
-  "new_snapshot": "20261114T0038350000",
+  "snapshot_count": 4,
+  "previous_snapshot": "20261114T0038350000",
+  "new_snapshot": "20261114T1605030000",
   "players_changed": 0,
   "stat_fields_changed": 0,
   "managers_affected": 0,

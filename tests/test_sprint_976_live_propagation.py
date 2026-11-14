@@ -53,12 +53,14 @@ def test_real_current_player_defaults_and_historical_switch():
 
 def test_real_current_team_defaults_and_historical_switch():
     team=pd.read_csv(ROOT/"data/models/season_2627/understat_team_match_2627.csv");row=team.groupby("canonical_club_id",as_index=False)[["xg","xga"]].sum().sort_values("xg",ascending=False).iloc[0]
+    provider=pd.read_csv(ROOT/"data/models/season_2627/provider_team_season_2627.csv").set_index("club_id").loc[row.canonical_club_id]
     observed=int(team[team.canonical_club_id.eq(row.canonical_club_id)].canonical_match_id.nunique())
     clubs=pd.read_csv(ROOT/"data/models/season_2627/premier_league_clubs_2627.csv");club=clubs.set_index("canonical_club_id").loc[row.canonical_club_id,"canonical_name"]
     app=page("Teams");selector=next(item for item in app.selectbox if item.label=="Club");selector.set_value(club).run();assert not app.exception
     assert app.radio(key="team_match_season").value=="2026/27 Current"
     assert app.radio(key="team_fantasy_season").value=="2026/27 Current"
-    metrics={(item.label,item.value) for item in app.metric};assert ("xG",f"{row.xg:.2f}") in metrics and ("xGA",f"{row.xga:.2f}") in metrics
+    metrics={(item.label,item.value) for item in app.metric};assert ("xG",f"{provider.xg:.2f}") in metrics and ("xGA",f"{provider.xga:.2f}") in metrics
+    assert any(f"xG: {provider.xg_provider}" in item.value for item in app.caption)
     played=int(next(item.value for item in app.metric if item.label=="Played"))
     assert played>=observed and any(f"Current sample: {played} matches observed" in item.value for item in app.caption)
     app.radio(key="team_match_season").set_value("2025/26 Historical").run();assert not app.exception

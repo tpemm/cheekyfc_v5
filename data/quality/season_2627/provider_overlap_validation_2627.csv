@@ -1,0 +1,7 @@
+level,metric,overlap_observations,mean_absolute_delta,max_absolute_delta,comparison
+player,xg,82,0.0721407231859681,0.3531784206867218,descriptive_only_models_are_not_interchangeable
+player,xa,193,0.04240602042595844,0.5308548537254334,descriptive_only_models_are_not_interchangeable
+player,shots,195,0.010256410256410256,1.0,descriptive_only_models_are_not_interchangeable
+player,key_passes,195,0.015384615384615385,1.0,descriptive_only_models_are_not_interchangeable
+team,xg,80,0.2550752,1.11662,descriptive_only_models_are_not_interchangeable
+team,xga,80,0.2550752,1.11662,descriptive_only_models_are_not_interchangeable

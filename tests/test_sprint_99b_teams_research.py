@@ -9,22 +9,24 @@ from analytics.teams.research import (
     prepare_team_match_analysis, prepare_team_overview,
     prepare_team_profile_percentiles,
 )
-from views.teams import CURRENT,HISTORICAL,TABS
+from views.teams import CURRENT,HISTORICAL,TABS,_provider_team_matches,_provider_team_profiles
 
 ROOT=Path(__file__).resolve().parents[1]
 read=lambda name,season="2627":pd.read_csv(ROOT/f"data/models/season_{season}/{name}_{season}.csv",low_memory=False)
 
 def frames():
-    return {"matches":read("team_match_analytics"),"profiles":read("team_season_profile"),"fantasy":read("team_fantasy_allowed_match"),"position":read("team_fantasy_allowed_position_match"),"fixtures":read("team_fixtures"),"history":read("team_match_analytics","2526"),"events":pd.read_csv(ROOT/"data/models/season_2627/advanced/whoscored_event_2627.csv",low_memory=False)}
+    matches=_provider_team_matches(read("team_match_analytics"),read("provider_team_match"));profiles=_provider_team_profiles(read("team_season_profile"),read("provider_team_season"))
+    return {"matches":matches,"profiles":profiles,"fantasy":read("team_fantasy_allowed_match"),"position":read("team_fantasy_allowed_position_match"),"fixtures":read("team_fixtures"),"history":read("team_match_analytics","2526"),"events":pd.read_csv(ROOT/"data/models/season_2627/advanced/whoscored_event_2627.csv",low_memory=False)}
 
 def test_final_information_architecture_and_current_first_constants():
     assert TABS==("Overview","Match Analysis","Tactical Profile","Fantasy Matchups")
     assert CURRENT=="2026/27 Current" and HISTORICAL=="2025/26 Historical"
 
-def test_overview_kpis_trend_fixtures_and_understat_values():
+def test_overview_kpis_trend_fixtures_and_provider_aware_values():
     d=frames();model=prepare_team_overview("arsenal",d["matches"],d["profiles"],d["fantasy"],d["fixtures"]);s=model["summary"]
-    assert s.matches==3 and s.record=="3-0-0" and np.isclose(s.xg,6.1842) and np.isclose(s.xga,1.270769)
-    assert len(model["trend"])==3 and 1<=len(model["fixtures"])<=5
+    expected=read("provider_team_season").set_index("club_id").loc["arsenal"]
+    assert s.matches==10 and s.record=="9-0-1" and np.isclose(s.xg,expected.xg) and np.isclose(s.xga,expected.xga)
+    assert s.xg_provider=="BZZOIRO" and len(model["trend"])==10 and 1<=len(model["fixtures"])<=5
 
 def test_profiles_use_full_league_neutral_volume_percentiles():
     d=frames();panels=prepare_team_profile_percentiles(d["profiles"],"arsenal")

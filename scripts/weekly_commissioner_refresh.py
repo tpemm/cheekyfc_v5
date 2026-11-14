@@ -9,7 +9,7 @@ from fantrax.live.config import load_live_season_config
 from fantrax.live.normalization import load_cached_json
 from fantrax.live.weekly_acquisition import _auth_path,plan_periods,read_period_metadata
 from integrations.whoscored.live_refresh import acquisition_plan,build_live_manifest,cached_provider_schedule,validated_cache_manifest
-from integrations.whoscored.workflows import atomic_json
+from integrations.whoscored.workflows import atomic_csv,atomic_json
 from core.services.refresh_status import team_model_status
 from scripts.refresh_understat_live import refresh_plan as understat_plan
 from fantrax.live.provider_maturity import provider_plan
@@ -22,6 +22,57 @@ def browser_command(script,*args):
     executable=os.environ.get('FANTRAX_BROWSER_PYTHON','').strip()
     if not executable:executable=sys.executable if importlib.util.find_spec('playwright') else 'python'
     return [executable,str(ROOT/'scripts'/script),*map(str,args)]
+
+def finalization_gate(period:int,period_rows:pd.DataFrame,matchup_meta:dict,reconciliation:pd.DataFrame)->tuple[bool,list[str]]:
+    """Validate only Fantrax evidence for the period being finalized.
+
+    Official matchup totals and summed live scoring are the scoring authority.
+    Detailed manager CSV totals remain audit evidence, but a stale CSV difference
+    must not override two agreeing Fantrax authorities.
+    """
+    problems=[]
+    if period_rows.empty:
+        problems.append('period model rows are missing')
+    elif not period_rows.get('period_complete',pd.Series(False,index=period_rows.index)).fillna(False).astype(bool).all():
+        problems.append('period model rows are not complete')
+    if matchup_meta.get('validation_status')!='valid':problems.append('matchup metadata is not valid')
+    if int(matchup_meta.get('matchup_rows') or 0)!=6:problems.append('matchup coverage is not 6')
+    if int(matchup_meta.get('team_coverage') or 0)!=12:problems.append('matchup team coverage is not 12')
+    required={'period','fantrax_team_id','diff_matchup_vs_live'}
+    if not required.issubset(reconciliation.columns):
+        problems.append('reconciliation schema is incomplete')
+    else:
+        scoped=reconciliation[pd.to_numeric(reconciliation['period'],errors='coerce').eq(int(period))]
+        if len(scoped)!=12 or scoped['fantrax_team_id'].astype(str).nunique()!=12:
+            problems.append('period reconciliation does not contain 12 unique teams')
+        delta=pd.to_numeric(scoped['diff_matchup_vs_live'],errors='coerce')
+        if len(delta)!=12 or delta.isna().any() or not delta.abs().le(.01).all():
+            problems.append('official matchup and live scoring totals do not agree')
+    return not problems,problems
+
+def blocking_stage_failures(stages:list[dict])->list[dict]:
+    return [stage for stage in stages if stage.get('returncode') and not stage.get('optional')]
+
+
+def finalized_period_status(status:pd.DataFrame,period:int,metadata:dict)->pd.DataFrame:
+    """Synchronize the publishable period index with finalized raw metadata."""
+    columns=("period","status","row_count","checksum","retrieved_at","finalized","unresolved_players","validation_status")
+    out=status.reindex(columns=columns).copy() if not status.empty else pd.DataFrame(columns=columns)
+    for key in ("status","checksum","retrieved_at","validation_status"):
+        out[key]=out[key].astype(object)
+    mask=pd.to_numeric(out.get('period'),errors='coerce').eq(int(period))
+    row={"period":int(period),"status":metadata.get("status","ACQUIRED"),"row_count":metadata.get("row_count",0),
+         "checksum":metadata.get("checksum"),"retrieved_at":metadata.get("retrieved_at"),"finalized":True,
+         "unresolved_players":metadata.get("unresolved_players",0),"validation_status":metadata.get("validation_status","valid")}
+    if mask.any():
+        for key,value in row.items():out.loc[mask,key]=value
+    else:out=pd.concat([out,pd.DataFrame([row])],ignore_index=True)
+    return out.sort_values('period').reset_index(drop=True)
+
+
+def finalization_manifest(metadata:dict,season:str,period:int)->dict:
+    """Create an audit manifest whose terminal status cannot be shadowed."""
+    return {**metadata,"season":str(season),"period":int(period),"status":"FINALIZED"}
 def bzzoiro_plan(season):
     root=ROOT/f'data/raw/bzzoiro/{season}';events_path=root/'events.json'
     try:events=json.loads(events_path.read_text(encoding='utf-8')).get('results',[])
@@ -75,7 +126,9 @@ def main():
         subprocess.run(command('build_refresh_status.py','--season',a.season),cwd=ROOT,check=False)
         print(json.dumps(report,indent=2));return 2
     for name,cmd in [('understat_acquisition',command('refresh_understat_live.py','--season',a.season)),('core_build',command('build_live_season.py')),('understat_products',command('build_understat_live_products.py'))]:
-        done=subprocess.run(cmd,cwd=ROOT,check=False);stages.append({'stage':name,'returncode':done.returncode})
+        done=subprocess.run(cmd,cwd=ROOT,check=False);stage={'stage':name,'returncode':done.returncode}
+        if name=='understat_acquisition' and done.returncode==75:stage.update(optional=True,detail='supplemental provider unavailable; Fantrax finalization remains eligible')
+        stages.append(stage)
     if not a.skip_whoscored:
         done=subprocess.run(command('weekly_advanced_refresh.py','--season',a.season,'--session-backed'),cwd=ROOT,check=False);stages.append({'stage':'whoscored_advanced','returncode':done.returncode})
     else:
@@ -87,21 +140,26 @@ def main():
     done=subprocess.run(command('build_current_data_integrity.py','--season',a.season,'--period',period),cwd=ROOT,check=False);stages.append({'stage':'correction_and_identity_reconciliation','returncode':done.returncode})
     done=subprocess.run(command('build_fantrax_whoscored_semantic_audit.py','--season',a.season,'--period',period),cwd=ROOT,check=False);stages.append({'stage':'cumulative_semantic_validation','returncode':done.returncode})
     done=subprocess.run(command('build_live_ui_propagation.py'),cwd=ROOT,check=False);stages.append({'stage':'propagation_audit','returncode':done.returncode})
-    if a.finalize and done.returncode==0:
+    if a.finalize and done.returncode==0 and not blocking_stage_failures(stages):
         weekly_path=ROOT/f'data/models/season_{a.season}/current_player_weekly_{a.season}.csv';weekly=pd.read_csv(weekly_path,low_memory=False) if weekly_path.exists() else pd.DataFrame()
         selected=weekly[pd.to_numeric(weekly.get('period'),errors='coerce').eq(int(period))] if not weekly.empty else pd.DataFrame()
         matchup_meta_path=load_live_season_config().raw_root/f'matchups/period_{int(period):02d}/metadata.json'
         try:matchup_meta=json.loads(matchup_meta_path.read_text(encoding='utf-8'))
         except Exception:matchup_meta={}
         recon_path=ROOT/f'data/quality/season_{a.season}/fantrax_matchup_three_way_reconciliation_{a.season}.csv';recon=pd.read_csv(recon_path) if recon_path.exists() else pd.DataFrame()
-        matchup_gate=matchup_meta.get('validation_status')=='valid' and matchup_meta.get('matchup_rows')==6 and matchup_meta.get('team_coverage')==12 and len(recon)==12 and pd.to_numeric(recon.get('diff_matchup_vs_live'),errors='coerce').abs().le(.01).all()
-        if selected.empty or not selected.get('period_complete',pd.Series(False,index=selected.index)).fillna(False).astype(bool).all() or not matchup_gate:
-            stages.append({'stage':'commissioner_finalization','returncode':2,'detail':'period or authoritative matchup reconciliation gate failed'});done=subprocess.CompletedProcess([],2)
+        eligible,gate_problems=finalization_gate(int(period),selected,matchup_meta,recon)
+        if not eligible:
+            stages.append({'stage':'commissioner_finalization','returncode':2,'detail':'period or authoritative matchup reconciliation gate failed: '+'; '.join(gate_problems)});done=subprocess.CompletedProcess([],2)
         else:
             metadata_path=load_live_season_config().raw_root/f'player_stats/period_{int(period):02d}/metadata.json'
-            metadata=read_period_metadata(load_live_season_config().raw_root,int(period));metadata['finalized']=True;metadata['maturity']='FINALIZED';metadata['finalized_at']=datetime.now(timezone.utc).isoformat();metadata['finalization_method']='explicit commissioner confirmation after final refresh and reconciliation';atomic_json(metadata,metadata_path);final_path=ROOT/f'data/quality/season_{a.season}/finalization_gw{period}_{datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")}.json';atomic_json({'season':a.season,'period':period,'status':'FINALIZED',**metadata},final_path);stages.append({'stage':'commissioner_finalization','returncode':0,'manifest':str(final_path)})
+            metadata=read_period_metadata(load_live_season_config().raw_root,int(period));metadata['finalized']=True;metadata['period_complete']=True;metadata['maturity']='FINALIZED';metadata['finalized_at']=datetime.now(timezone.utc).isoformat();metadata['finalization_method']='explicit commissioner confirmation after final refresh and reconciliation';atomic_json(metadata,metadata_path)
+            status_path=ROOT/f'data/quality/season_{a.season}/weekly_period_status_{a.season}.csv';status_frame=pd.read_csv(status_path) if status_path.exists() else pd.DataFrame();atomic_csv(finalized_period_status(status_frame,int(period),metadata),status_path)
+            final_path=ROOT/f'data/quality/season_{a.season}/finalization_gw{period}_{datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")}.json';atomic_json(finalization_manifest(metadata,a.season,period),final_path);stages.append({'stage':'commissioner_finalization','returncode':0,'manifest':str(final_path)})
+    elif a.finalize:
+        details=', '.join(stage['stage'] for stage in blocking_stage_failures(stages)) or 'propagation audit failed'
+        stages.append({'stage':'commissioner_finalization','returncode':2,'detail':'blocking refresh stages failed: '+details})
     done=subprocess.run(command('build_refresh_status.py','--season',a.season),cwd=ROOT,check=False);stages.append({'stage':'refresh_status','returncode':done.returncode})
-    final=plan(a.season);failed=[x for x in stages if x['returncode']];status='SUCCESS' if not failed else 'PARTIAL' if any(x['returncode']==0 for x in stages) else 'FAILED';report={'status':status,'started_at':datetime.now(timezone.utc).isoformat(),'elapsed_seconds':round(time.perf_counter()-started,3),'stages':stages,'final_plan':final};atomic_json(report,ROOT/f'data/quality/season_{a.season}/weekly_commissioner_refresh_latest.json');print(json.dumps(report,indent=2));return 0 if status=='SUCCESS' else 2
+    final=plan(a.season);failed=blocking_stage_failures(stages);status='SUCCESS' if not failed else 'PARTIAL' if any(x['returncode']==0 for x in stages) else 'FAILED';report={'status':status,'started_at':datetime.now(timezone.utc).isoformat(),'elapsed_seconds':round(time.perf_counter()-started,3),'stages':stages,'final_plan':final};atomic_json(report,ROOT/f'data/quality/season_{a.season}/weekly_commissioner_refresh_latest.json');print(json.dumps(report,indent=2));return 0 if status=='SUCCESS' else 2
 def smart_plan(season, *, now=None):
     """Read-only unified view, using the existing source planners and validators."""
     from core.services.refresh_execution import relevant_periods, match_states
@@ -130,6 +188,7 @@ def build_commands(season, periods):
                ('understat_identity_propagation',command('build_understat_live_products.py')),
                ('whoscored_identity_propagation',command('build_whoscored_live_products.py','--season',season)),
                ('participation',command('build_current_player_participation.py','--season',season)),
+               ('provider_aware_advanced',command('build_provider_aware_advanced.py','--season',season)),
                ('unified_models',command('build_live_weekly_unified.py','--season',season)),
                ('team_analytics',command('build_team_analytics_2627.py','--season',season)),
                ('team_tactical',command('build_team_tactical_99c.py','--season',season))]

@@ -170,6 +170,59 @@ def test_plan_never_executes_pipeline(monkeypatch,capsys):
     assert 'PLAN_ONLY' in capsys.readouterr().out
 
 
+def test_finalization_gate_scopes_season_reconciliation_to_requested_period():
+    period_rows=pd.DataFrame({'period':[10,10],'period_complete':[True,True]})
+    rows=[]
+    for period in range(1,11):
+        rows.extend({'period':period,'fantrax_team_id':f'team-{team}','diff_matchup_vs_live':0.0,
+                     'diff_matchup_vs_csv':0.0,'status':'EXACT_ALL'} for team in range(12))
+    eligible,problems=commissioner.finalization_gate(
+        10,period_rows,{'validation_status':'valid','matchup_rows':6,'team_coverage':12},pd.DataFrame(rows))
+    assert eligible and not problems
+
+
+def test_finalization_uses_agreeing_official_live_authority_not_stale_csv():
+    period_rows=pd.DataFrame({'period':[10],'period_complete':[True]})
+    reconciliation=pd.DataFrame([
+        {'period':10,'fantrax_team_id':f'team-{team}','diff_matchup_vs_live':0.0,
+         'diff_matchup_vs_csv':1.5,'status':'SOURCE_STATE_DIFFERENCE'} for team in range(12)])
+    eligible,problems=commissioner.finalization_gate(
+        10,period_rows,{'validation_status':'valid','matchup_rows':6,'team_coverage':12},reconciliation)
+    assert eligible and not problems
+
+
+def test_finalization_rejects_official_live_disagreement_and_incomplete_period():
+    reconciliation=pd.DataFrame([
+        {'period':10,'fantrax_team_id':f'team-{team}','diff_matchup_vs_live':1.0 if team==4 else 0.0}
+        for team in range(12)])
+    eligible,problems=commissioner.finalization_gate(
+        10,pd.DataFrame({'period_complete':[False]}),
+        {'validation_status':'valid','matchup_rows':6,'team_coverage':12},reconciliation)
+    assert not eligible
+    assert 'period model rows are not complete' in problems
+    assert 'official matchup and live scoring totals do not agree' in problems
+
+
+def test_understat_provider_unavailable_is_not_a_fantrax_finalization_failure():
+    stages=[{'stage':'understat_acquisition','returncode':75,'optional':True},
+            {'stage':'commissioner_finalization','returncode':0}]
+    assert commissioner.blocking_stage_failures(stages)==[]
+    assert commissioner.blocking_stage_failures([*stages,{'stage':'core_build','returncode':1}])[-1]['stage']=='core_build'
+
+
+def test_finalization_updates_publishable_period_status():
+    status=pd.DataFrame([{'period':9,'status':'ACQUIRED','row_count':711,'finalized':False},
+                         {'period':10,'status':'ACQUIRED','row_count':711,'finalized':False}])
+    metadata={'status':'ACQUIRED','row_count':711,'checksum':'verified','retrieved_at':'2026-11-14T16:05:03+00:00',
+              'unresolved_players':0,'validation_status':'valid'}
+    result=commissioner.finalized_period_status(status,10,metadata).set_index('period')
+    assert bool(result.loc[10,'finalized'])
+    assert not bool(result.loc[9,'finalized'])
+    assert result.loc[10,'checksum']=='verified'
+    manifest=commissioner.finalization_manifest({'status':'ACQUIRED','finalized':True},'2627',10)
+    assert manifest['status']=='FINALIZED' and manifest['season']=='2627' and manifest['period']==10
+
+
 def test_understat_counts_historical_validated_matches(monkeypatch,tmp_path):
     from scripts import refresh_understat_live as understat
     monkeypatch.setattr(understat,'ROOT',tmp_path)

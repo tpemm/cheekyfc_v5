@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "season": "2627",
+  "built_at": "2026-11-14T16:34:56.465935+00:00",
+  "player_match_rows": 3855,
+  "provider_observed_canonical_players": 715,
+  "fantrax_mapped_provider_players": 443,
+  "team_match_rows": 200,
+  "team_matches": 100,
+  "player_selected_coverage": {
+    "xg": 2424,
+    "xa": 3786,
+    "xgot": 648,
+    "shots": 3841,
+    "shots_on_target": 2975
+  },
+  "team_selected_coverage": {
+    "xg": 200,
+    "xga": 200,
+    "xgot": 200,
+    "shots": 200,
+    "shots_on_target": 200
+  },
+  "understat_team_matches": 40,
+  "bzzoiro_team_matches": 100,
+  "team_selected_reciprocal": true,
+  "selection_policy": "match metrics prefer Understat then Bzzoiro; season metrics use one explicitly named provider per metric"
+}

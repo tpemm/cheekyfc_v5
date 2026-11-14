@@ -1,14 +1,14 @@
 area,state,last_successful_refresh,coverage,detail
-Core Data,Current,2026-11-14T00:40:28.443579+00:00,,Registered Fantrax/API build manifest
+Core Data,Current,2026-11-14T16:06:57.249481+00:00,,Registered Fantrax/API build manifest
 Smart Refresh,Partial,,"{'scheduled': 280, 'live_or_recent': 0, 'completed_validated': 100, 'awaiting_provider': 0, 'postponed_or_unknown': 0}",Last Understat acquisition: PROVIDER_UNAVAILABLE; HTML maintenance response; Provider data is incomplete or still preliminary; full completion and publication withheld; Provider correction window remains preliminary
-Fantrax Weekly Exports,Current,2026-11-14T00:38:35+00:00,12/12 managers,GW10 COMPLETE_PENDING_CORRECTIONS | all-player 711 rows | 0 manager exports missing
-Fantrax Matchup Scores,Current,2026-11-14T00:38:45+00:00,12/12 teams | 6/6 matchups,GW10 authoritative published matchup scores
-Player / Matchup Reconciliation,Current,2026-11-14T00:40:27.961263+00:00,12/12 live exact,12 all-source exact · 0 documented CSV source-state differences
-Unified Player-Week,Current,2026-11-14T00:41:11.110490+00:00,7016 players · 5113 waivers,80 Fantasy Allowed rows · CURRENT
-WhoScored Advanced,Complete,2026-11-14T00:40:49.357800+00:00,100/100,0 preliminary · 100 stable · 0 missing · 0 failed · latest <NA>
-Schedule / Understat,Partial,2026-11-14T00:40:32.239628+00:00,40 matches · 80 team · 1236 player,Latest completed GW 4 · 70 unresolved player identities | 60 completed matches missing; missing xG unavailable
+Fantrax Weekly Exports,Current,2026-11-14T16:05:03+00:00,12/12 managers,GW10 FINALIZED | all-player 711 rows | 0 manager exports missing
+Fantrax Matchup Scores,Current,2026-11-14T16:05:13+00:00,12/12 teams | 6/6 matchups,GW10 authoritative published matchup scores
+Player / Matchup Reconciliation,Current,2026-11-14T16:06:56.776557+00:00,12/12 live exact,12 all-source exact · 0 documented CSV source-state differences
+Unified Player-Week,Current,2026-11-14T16:07:37.451252+00:00,7016 players · 5113 waivers,80 Fantasy Allowed rows · CURRENT
+WhoScored Advanced,Complete,2026-11-14T16:07:16.095534+00:00,100/100,0 preliminary · 100 stable · 0 missing · 0 failed · latest <NA>
+Schedule / Understat,Partial,2026-11-14T16:07:00.739116+00:00,40 matches · 80 team · 1236 player,Latest completed GW 4 · 70 unresolved player identities | 60 completed matches missing; missing xG unavailable
 Bzzoiro Provider,Current,2026-11-14T00:23:35.633445+00:00,100/100 matches · 512/531 players mapped,2750 shots · provider-specific xG/xA
-Advanced Models,Current,2026-11-14T00:41:04.325516+00:00,3973 player-match · 154209 events,62 unresolved players · 20 managers
-Quality,Current,2026-11-14T00:40:32.243499+00:00,9/9 gates,0 failed validation gates
-Team Models,CURRENT,2026-11-14T00:41:12.829012+00:00,100 matches | 200 team rows,Published canonical team products
-Fixture Schedule,Current,2026-11-14T00:38:46.193202+00:00,"{'CURRENT': 349, 'SCHEDULE_DISAGREEMENT': 31}",sofascore: ConnectionError: Could not download https://api.sofascore.com/api/v1/config/default-unique-tournaments/EN/football.
+Advanced Models,Current,2026-11-14T16:07:30.577908+00:00,3973 player-match · 154209 events,62 unresolved players · 20 managers
+Quality,Current,2026-11-14T16:07:00.741220+00:00,9/9 gates,0 failed validation gates
+Team Models,CURRENT,2026-11-14T16:07:39.372366+00:00,100 matches | 200 team rows,Published canonical team products
+Fixture Schedule,Current,2026-11-14T16:05:14.158828+00:00,"{'CURRENT': 349, 'SCHEDULE_DISAGREEMENT': 31}",sofascore: ConnectionError: Could not download https://api.sofascore.com/api/v1/config/default-unique-tournaments/EN/football.

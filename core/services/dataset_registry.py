@@ -767,6 +767,19 @@ CORE_DATASETS: tuple[DatasetDefinition, ...] = (
         consumers=("Teams", "quality reporting"), required=False, schema_name=None, working_subdirectory="models/season_{season_id}",
         required_columns=("canonical_match_id","canonical_club_id","opponent_id","xg","xga"),
     ),
+    *(
+        _definition(key,label,description,"live_model","season",f"{key}_{{season_id}}.csv",
+            producer="scripts.build_provider_aware_advanced",consumers=consumers,required=False,schema_name=None,
+            working_subdirectory="models/season_{season_id}",required_columns=required_columns)
+        for key,label,description,consumers,required_columns in (
+            ("provider_player_match","Provider-Aware Player Match","Provider-native and selected player-match advanced metrics with per-value provenance.",( "Players","quality reporting"),("canonical_match_id","canonical_player_id","selected_xg","selected_xg_provider","selection_policy")),
+            ("provider_player_season","Provider-Aware Player Season","Consistent-provider current-season player totals selected independently per metric.",( "Players","Comparison"),("canonical_player_id","xg","xg_provider","xg_observations")),
+            ("provider_player_season_by_source","Player Season by Provider","Independent Understat and Bzzoiro player totals and coverage denominators.",( "Players","quality reporting"),("canonical_player_id","provider","provider_player_matches")),
+            ("provider_team_match","Provider-Aware Team Match","Provider-native and selected team-match xG metrics with per-value provenance.",( "Teams","quality reporting"),("canonical_match_id","club_id","selected_xg","selected_xg_provider")),
+            ("provider_team_season","Provider-Aware Team Season","Consistent-provider current-season team totals selected independently per metric.",( "Teams",),("club_id","xg","xg_provider","xg_observations")),
+            ("provider_team_season_by_source","Team Season by Provider","Independent Understat and Bzzoiro team totals and coverage denominators.",( "Teams","quality reporting"),("club_id","provider","provider_matches")),
+        )
+    ),
     _definition(
         "team_position_fantasy_allowed_current", "Current Team Position Fantasy Allowed", "Current Fantrax match-attributable production allowed by opponent and position.",
         "live_model", "season", "team_position_fantasy_allowed_current_{season_id}.csv", producer="scripts.build_live_weekly_unified",
