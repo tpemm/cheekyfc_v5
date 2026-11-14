@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "built_at": "2026-11-14T00:23:35.633445+00:00",
+  "completed_matches": 100,
+  "event_identity_mapped": 100,
+  "team_identity_mapped": 20,
+  "player_identity_mapped": 512,
+  "player_identity_total": 531,
+  "player_rows": 3960,
+  "player_xg_present": 1472,
+  "player_xa_present": 2995,
+  "shot_rows": 2750,
+  "complete_player_stat_matches": 99,
+  "quarantined": 20
+}

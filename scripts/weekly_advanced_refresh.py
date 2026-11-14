@@ -10,8 +10,18 @@ from integrations.whoscored.controller import acquire,validate_cache
 from integrations.whoscored.workflows import atomic_csv,atomic_json,build_season_manifest,eligible_completed
 from integrations.whoscored.live_refresh import acquisition_plan,build_live_manifest,cached_provider_schedule,validated_cache_manifest,maturity_after_recheck
 from core.services.machine_role import require_commissioner_writer
+from analytics.teams.schedule_sync import read_sync_guard
+
+
+def acquisition_targets(manifest,now=None):
+    targets=manifest[manifest.planner_status.isin(['ELIGIBLE_MISSING','FAILED_RETRYABLE'])&manifest.whoscored_match_id.notna()]
+    rechecks=manifest[manifest.planner_status.eq('ELIGIBLE_PRELIMINARY')&manifest.whoscored_match_id.notna()]
+    checked=pd.to_datetime(rechecks.last_checked_at,utc=True,errors='coerce',format='mixed')
+    now=pd.Timestamp(now or pd.Timestamp.now(tz='UTC'))
+    return targets,rechecks[checked.isna() | (now-checked>=pd.Timedelta(hours=24))]
 
 def live_2627(a,started)->int:
+    safe=read_sync_guard(ROOT,'2627',allow_partial=True)
     fixtures=pd.read_csv(ROOT/'data/models/season_2627/team_matches_2627.csv')
     manifest_path=ROOT/'data/reference/whoscored_season_manifest_2627.csv'
     existing=pd.read_csv(manifest_path) if manifest_path.exists() else pd.DataFrame()
@@ -28,17 +38,25 @@ def live_2627(a,started)->int:
             manifest.at[index,'acquisition_status']='ACQUIRED';manifest.at[index,'cache_status']=manifest.at[index,'cache_status'] if pd.notna(manifest.at[index,'cache_status']) else 'PRELIMINARY';manifest.at[index,'first_acquired_at']=manifest.at[index,'first_acquired_at'] if pd.notna(manifest.at[index,'first_acquired_at']) else meta.get('retrieved_at');manifest.at[index,'last_checked_at']=meta.get('retrieved_at');manifest.at[index,'payload_hash']=checked['payload_hash'];manifest.at[index,'event_count']=checked['event_count'];manifest.at[index,'quality_status']='VALID'
     manifest=build_live_manifest(fixtures,existing=manifest,provider_schedule=provider)
     manifest,_=validated_cache_manifest(manifest,raw_root)
-    atomic_csv(manifest,manifest_path);plan=acquisition_plan(manifest)
+    plan=acquisition_plan(manifest)
     report={'season':'2627','mode':'PLAN_ONLY' if a.plan else 'SESSION_BACKED_ACQUISITION',**plan,'elapsed_seconds':round(time.perf_counter()-started,3)}
-    quality=ROOT/'data/quality/season_2627/weekly_advanced_refresh_latest.json';atomic_json(report,quality)
+    quality=ROOT/'data/quality/season_2627/weekly_advanced_refresh_latest.json'
     print('2026/27 Advanced Refresh Plan');print(json.dumps(report,indent=2))
     if a.plan:return 0
-    if not a.session_backed:
+    atomic_csv(manifest,manifest_path);atomic_json(report,quality)
+    if not a.session_backed and not a.cache_only:
         print('2026/27 acquisition requires --session-backed and is local commissioner-only.',file=sys.stderr);return 2
     if plan['would_acquire']+plan['would_recheck']==0 and plan['missing_eligible']:
         print('No exact WhoScored provider IDs are cached for eligible fixtures; acquisition was not guessed.',file=sys.stderr);return 2
-    targets=manifest[manifest.planner_status.isin(['ELIGIBLE_MISSING','FAILED_RETRYABLE'])&manifest.whoscored_match_id.notna()]
-    result=acquire(targets,root=ROOT,manifest_path=manifest_path,timeout_seconds=a.timeout,retries=a.retries,session_backed=True,season='2627',force_recheck=False)
+    targets,rechecks=acquisition_targets(manifest)
+    targets=targets[targets.canonical_match_id.isin(safe.match_id)]
+    rechecks=rechecks[rechecks.canonical_match_id.isin(safe.match_id)]
+    report['schedule_blocked_fixtures']=safe.attrs.get('blocked_fixtures',[])
+    results=[]
+    if not a.cache_only:
+        for selected,force in ((targets,False),(rechecks,True)):
+            if len(selected):results.append(acquire(selected,root=ROOT,manifest_path=manifest_path,timeout_seconds=a.timeout,retries=a.retries,session_backed=True,season='2627',force_recheck=force))
+    result=pd.concat(results,ignore_index=True) if results else pd.DataFrame()
     for item in result.to_dict('records'):
         hit=manifest.whoscored_match_id.eq(item.get('whoscored_match_id'))
         if item.get('cache_valid') is True and item.get('status') in {'ACQUIRED','CACHE_HIT'}:
@@ -50,12 +68,14 @@ def live_2627(a,started)->int:
     manifest=build_live_manifest(fixtures,existing=manifest,provider_schedule=provider)
     manifest,_=validated_cache_manifest(manifest,raw_root)
     atomic_csv(manifest,manifest_path)
-    build=subprocess.run([sys.executable,str(ROOT/'scripts/build_whoscored_live_products.py'),'--season','2627'],cwd=ROOT,check=False)
-    if build.returncode==0:build=subprocess.run([sys.executable,str(ROOT/'scripts/build_current_player_participation.py'),'--season','2627'],cwd=ROOT,check=False)
+    build=subprocess.CompletedProcess([],0)
+    if not getattr(a,'acquire_only',False):
+        build=subprocess.run([sys.executable,str(ROOT/'scripts/build_whoscored_live_products.py'),'--season','2627'],cwd=ROOT,check=False)
+        if build.returncode==0:build=subprocess.run([sys.executable,str(ROOT/'scripts/build_current_player_participation.py'),'--season','2627'],cwd=ROOT,check=False)
     plan=acquisition_plan(manifest);status=result.get('status',pd.Series(dtype=object));report.update(plan);report.update({'acquired_this_run':int(status.eq('ACQUIRED').sum()),'cache_hits':int(status.eq('CACHE_HIT').sum()),'changed':int(result.get('changed',pd.Series(False,index=result.index)).fillna(False).sum()),'recheck_details':result.to_dict('records'),'failures':int(status.isin(['FAILED','TIMEOUT']).sum()),'advanced_build':'SUCCESS' if build.returncode==0 else 'FAILED','elapsed_seconds':round(time.perf_counter()-started,3)});atomic_json(report,quality);print(json.dumps(report,indent=2));return 1 if report['failures'] or build.returncode else 0
 
 def main()->int:
-    p=argparse.ArgumentParser();p.add_argument('--season',default='2526');p.add_argument('--plan',action='store_true');p.add_argument('--cache-only',action='store_true');p.add_argument('--session-backed',action='store_true');p.add_argument('--timeout',type=float,default=120);p.add_argument('--retries',type=int,default=1);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--season',default='2526');p.add_argument('--plan',action='store_true');p.add_argument('--cache-only',action='store_true');p.add_argument('--session-backed',action='store_true');p.add_argument('--acquire-only',action='store_true',help='Leave builds to commissioner dependency orchestration');p.add_argument('--timeout',type=float,default=120);p.add_argument('--retries',type=int,default=1);a=p.parse_args()
     started=time.perf_counter()
     if not a.plan and not a.cache_only:require_commissioner_writer("WhoScored advanced acquisition")
     if a.season=='2627':return live_2627(a,started)

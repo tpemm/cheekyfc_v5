@@ -2,6 +2,7 @@
   "baseline_commit": "dfb7282af90a8b3654c6ef366b0efeb6df4f2b27",
   "season": "2627",
   "paths": [
+    "data/quality/season_2627/smart_refresh_latest.json",
     "data/models/season_2627/advanced/advanced_player_match_2627.csv",
     "data/models/season_2627/advanced/formation_player_usage_2627.csv",
     "data/models/season_2627/advanced/historical_fantasy_allowed_ranked_2627.csv",
@@ -161,6 +162,7 @@
     "data/quality/season_2627/roster_history_validation_2627.csv",
     "data/quality/season_2627/roster_snapshot_validation_2627.csv",
     "data/quality/season_2627/roster_validation_2627.csv",
+    "data/quality/season_2627/schedule_sync_latest.json",
     "data/quality/season_2627/semantic_validation_summary_gw1_2627.json",
     "data/quality/season_2627/semantic_validation_summary_gw2_2627.json",
     "data/quality/season_2627/soccerdata_schedule_provider_audit_2627.csv",
@@ -205,6 +207,7 @@
     "data/reference/current_fantrax_player_pool_2627.csv",
     "data/reference/fantrax_scoring_periods_2627.csv",
     "data/reference/fantrax_stat_dictionary_2627.csv",
+    "data/reference/fixture_schedule_history_2627.csv",
     "data/reference/manager_observations_2627.csv",
     "data/reference/manager_registry.csv",
     "data/reference/master_player_crosswalk.csv",

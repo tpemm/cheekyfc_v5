@@ -67,7 +67,8 @@ def test_movement_and_form_colors_preserve_letters_and_neutral():
     assert "#16a34a" in movement_style("\u25b22")
     assert "#dc2626" in movement_style("\u25bc1")
     assert movement_style("\u2014")=="" and movement_style("0")==""
-    assert form_presentation("W L D")=="\U0001f7e2 W \U0001f534 L \U0001f7e1 D"
+    badges=form_presentation("W L D")
+    assert all(f'hub-form-{letter.lower()}">{letter}</span>' in badges for letter in "WLD")
     table=pd.DataFrame({"Movement":["\u25b22"],"Form":["W L"]})
     shown=style_league_table(table)
     assert shown.data.Movement.iloc[0]=="\u25b22" and table.Form.iloc[0]=="W L"

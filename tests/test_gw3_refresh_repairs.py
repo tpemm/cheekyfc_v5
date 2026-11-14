@@ -195,7 +195,8 @@ def test_missing_fresh_stage_report_cannot_publish(tmp_path,monkeypatch):
     monkeypatch.setattr(desktop,"require_commissioner_writer",lambda name:None)
     monkeypatch.setattr(desktop,"desktop_dependencies",lambda:[])
     monkeypatch.setattr(desktop,"build_smart_refresh_plan",lambda season:SimpleNamespace(current_gw=3,previous_gw=None))
-    monkeypatch.setattr(desktop,"_run",lambda *args:0)
+    # The wrapper now propagates the shared controller's gated failure.
+    monkeypatch.setattr(desktop,"_run",lambda *args:2)
     monkeypatch.setattr(desktop,"atomic_json",lambda *args:None)
     def publish(*args,**kwargs):
         assert kwargs["refresh_status"]=="FAIL"

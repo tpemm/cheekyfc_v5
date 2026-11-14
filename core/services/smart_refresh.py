@@ -7,7 +7,7 @@ from typing import Any, Callable
 from core.models.operation_result import OperationResult
 
 SUCCESS_STATES = frozenset({"PASS", "CACHE_HIT", "NO_ACTION_REQUIRED"})
-DESKTOP_COMMAND = "python scripts/refresh_desktop_sources.py"
+DESKTOP_COMMAND = "python scripts/refresh_all.py"
 CACHE_REBUILD_OPERATION = "rebuild_current_cached_products"
 
 
@@ -79,7 +79,7 @@ def build_smart_refresh_plan(
     whoscored = _provider_state("WhoScored", int(ws.get("would_acquire", 0)), int(ws.get("would_recheck", 0)))
     us = source_plan.get("understat") or {}
     understat = _provider_state("Understat", int(us.get("would_acquire", 0)), int(us.get("would_recheck", 0)))
-    desktop = any(item.status == "DESKTOP_REQUIRED" for item in (fantrax, whoscored, understat))
+    desktop = source_plan.get("schedule_sync", "CURRENT") != "CURRENT" or any(item.status == "DESKTOP_REQUIRED" for item in (fantrax, whoscored, understat))
     rebuild = bool(source_plan.get("model_rebuild_required"))
     current_status = str(source_plan.get("fantrax_maturity") or "MISSING")
     previous_status = str(source_plan.get("previous_gw_status") or ("FINALIZED" if previous is None else "CORRECTION_RECHECK_REQUIRED"))

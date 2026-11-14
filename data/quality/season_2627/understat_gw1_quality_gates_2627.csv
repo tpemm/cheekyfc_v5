@@ -1,6 +1,10 @@
 gate,passed,observed
-exact_match_identity,True,30/30
-team_perspectives,True,60 rows / 20 clubs
+exact_match_identity,True,40/40
+team_perspectives,True,80 rows / 20 clubs
 xg_xga_reciprocity,True,True
-player_match_rows,True,929
-played_zero_preserved,True,490
+player_match_rows,True,1236
+played_zero_preserved,True,653
+player_missing_match,True,0
+player_missing_period,True,0
+match_team_mismatch,True,0
+duplicate_resolved_player_match,True,0

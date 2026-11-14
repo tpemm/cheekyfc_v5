@@ -57,7 +57,12 @@ def tactical_match_features(team_match:pd.DataFrame,spatial:pd.DataFrame,season:
 def aggregate_features(matches:pd.DataFrame,group:list[str])->pd.DataFrame:
     fields=[c for c in (*RATE_FEATURES,*EFFECTIVENESS_FEATURES) if c in matches]
     agg={c:(c,"mean") for c in fields};agg.update(matches=("canonical_match_id","nunique"),red_card_matches=("red_card_match","sum"))
-    return matches.groupby(group,dropna=False,as_index=False).agg(**agg)
+    out=matches.groupby(group,dropna=False,as_index=False).agg(**agg)
+    for metric in ('xg_per_match','xg_per_shot'):
+        if metric in matches:
+            counts=matches.groupby(group,dropna=False)[metric].count().to_numpy()
+            out.loc[counts < out.matches,metric]=np.nan
+    return out
 
 def apply_dimensions(profile:pd.DataFrame,methodology:dict,reference:pd.DataFrame|None=None,*,strong_traits:bool=True)->pd.DataFrame:
     out=profile.copy();ref=out if reference is None else reference

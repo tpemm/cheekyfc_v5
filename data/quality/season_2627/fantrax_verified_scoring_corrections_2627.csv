@@ -1,0 +1,82 @@
+period,current_manager_id,current_manager_name,fantrax_player_id,player_name,fantasy_points_csv_original,verified_fpts,verified_at,difference,classification,authoritative_source
+4,qwkltl98mrp1z5vp,epatel3 🤡🤡 🤡,038ze,Alex Iwobi,6.5,7.5,2026-11-13T23:26:03+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+5,qwkltl98mrp1z5vp,epatel3 🤡🤡 🤡,038ze,Alex Iwobi,15.5,16.5,2026-11-13T23:26:45+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+6,qwkltl98mrp1z5vp,epatel3 🤡🤡 🤡,038ze,Alex Iwobi,10.0,11.0,2026-11-13T23:27:29+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+7,qwkltl98mrp1z5vp,epatel3 🤡🤡 🤡,038ze,Alex Iwobi,23.5,24.5,2026-11-13T23:28:12+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+8,qwkltl98mrp1z5vp,epatel3 🤡🤡 🤡,038ze,Alex Iwobi,5.5,6.5,2026-11-13T23:28:54+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+1,61fz0pmkmrp1z5vo,wmuck1,03rxs,Harry Wilson,5.0,6.0,2026-08-25T15:42:07+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+2,acjx0vg4mrp1z5vo,yudesh,04abn,Harvey Barnes,6.5,5.5,2026-11-13T23:24:39+00:00,-1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+1,rx9bjhp3mrp1z5vo,KindComet,04lav,Ethan Ampadu,16.5,11.5,2026-08-25T15:42:07+00:00,-5.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+2,rx9bjhp3mrp1z5vo,KindComet 🤡,04lav,Ethan Ampadu,8.0,7.5,2026-11-13T23:24:39+00:00,-0.5,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+5,ayk8m85amrp1z5vo,Up the Arse-nal,04spw,James Garner,5.5,10.5,2026-11-13T23:26:45+00:00,5.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+6,ayk8m85amrp1z5vo,Up the Arse-nal,04spw,James Garner,8.0,6.0,2026-11-13T23:27:29+00:00,-2.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+7,ayk8m85amrp1z5vo,Up the Arse-nal,04spw,James Garner,1.5,-0.5,2026-11-13T23:28:12+00:00,-2.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+8,ayk8m85amrp1z5vo,Up the Arse-nal,04spw,James Garner,7.0,5.0,2026-11-13T23:28:54+00:00,-2.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+9,ayk8m85amrp1z5vo,Up the Arse-nal,04spw,James Garner,10.5,15.5,2026-11-13T23:29:37+00:00,5.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+1,2dxfjlk0mrp1z5vo,nhauptma,05akv,Tyrick Mitchell,3.5,5.5,2026-08-25T15:42:07+00:00,2.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+7,qwkltl98mrp1z5vp,epatel3 🤡🤡 🤡,05g2o,João Pedro Junqueira de Jesus,6.5,7.5,2026-11-13T23:28:12+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+7,acjx0vg4mrp1z5vo,yudesh,05l8q,Cole Palmer,9.5,8.5,2026-11-13T23:28:12+00:00,-1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+9,acjx0vg4mrp1z5vo,yudesh,05l8q,Cole Palmer,26.0,25.0,2026-11-13T23:29:37+00:00,-1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+2,hpsurdtbmrp1z5vo,GVand35,05o4c,Timothy Castagne,8.0,3.0,2026-11-13T23:24:39+00:00,-5.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+3,hpsurdtbmrp1z5vo,GVand35,05o4c,Timothy Castagne,7.0,11.0,2026-11-13T23:25:20+00:00,4.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+4,hpsurdtbmrp1z5vo,GVand35,05o4c,Timothy Castagne,9.5,4.5,2026-11-13T23:26:03+00:00,-5.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+7,hpsurdtbmrp1z5vo,GVand35,05o4c,Timothy Castagne,14.5,8.5,2026-11-13T23:28:12+00:00,-6.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+8,hpsurdtbmrp1z5vo,GVand35,05o4c,Timothy Castagne,15.0,8.5,2026-11-13T23:28:54+00:00,-6.5,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+9,hpsurdtbmrp1z5vo,GVand35,05o4c,Timothy Castagne,6.5,6.0,2026-11-13T23:29:37+00:00,-0.5,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+10,hpsurdtbmrp1z5vo,GVand35,05o4c,Timothy Castagne,11.5,6.0,2026-11-14T00:38:45+00:00,-5.5,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+1,61fz0pmkmrp1z5vo,wmuck1,05r94,Iliman Ndiaye,17.0,18.0,2026-08-25T15:42:07+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+7,hpsurdtbmrp1z5vo,GVand35,05uht,Morgan Rogers,6.5,7.5,2026-11-13T23:28:12+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+9,hpsurdtbmrp1z5vo,GVand35,05uht,Morgan Rogers,20.0,21.0,2026-11-13T23:29:37+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+10,rx9bjhp3mrp1z5vo,KindComet 🤡,05uox,Christos Tzolis,6.5,7.5,2026-11-14T00:38:45+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+2,2dxfjlk0mrp1z5vo,nhauptma 🤡,062p3,Keane Lewis-Potter,16.0,17.0,2026-11-13T23:24:39+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+4,2dxfjlk0mrp1z5vo,nhauptma 🤡,062p3,Keane Lewis-Potter,1.0,-0.5,2026-11-13T23:26:03+00:00,-1.5,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+5,2dxfjlk0mrp1z5vo,nhauptma 🤡,062p3,Keane Lewis-Potter,10.5,17.0,2026-11-13T23:26:45+00:00,6.5,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+6,2dxfjlk0mrp1z5vo,nhauptma 🤡,062p3,Keane Lewis-Potter,3.0,3.5,2026-11-13T23:27:29+00:00,0.5,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+7,2dxfjlk0mrp1z5vo,nhauptma 🤡,062p3,Keane Lewis-Potter,16.0,15.0,2026-11-13T23:28:12+00:00,-1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+8,2dxfjlk0mrp1z5vo,nhauptma 🤡,062p3,Keane Lewis-Potter,3.0,3.5,2026-11-13T23:28:54+00:00,0.5,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+9,2dxfjlk0mrp1z5vo,nhauptma 🤡,062p3,Keane Lewis-Potter,4.5,10.5,2026-11-13T23:29:37+00:00,6.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+10,2dxfjlk0mrp1z5vo,nhauptma 🤡,062p3,Keane Lewis-Potter,6.5,6.0,2026-11-14T00:38:45+00:00,-0.5,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+5,aup99ojzmrp1z5vp,The Facerockers 🤡,063zi,Matheus Nunes,6.5,3.5,2026-11-13T23:26:45+00:00,-3.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+7,aup99ojzmrp1z5vp,The Facerockers 🤡,063zi,Matheus Nunes,2.0,2.5,2026-11-13T23:28:12+00:00,0.5,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+6,rx9bjhp3mrp1z5vo,KindComet 🤡,067x8,Nico O'Reilly,1.5,6.5,2026-11-13T23:27:29+00:00,5.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+9,rx9bjhp3mrp1z5vo,KindComet 🤡,067x8,Nico O'Reilly,6.0,7.0,2026-11-13T23:29:37+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+3,ayk8m85amrp1z5vo,Up the Arse-nal,067yv,Cody Gakpo,24.5,25.5,2026-11-13T23:25:20+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+5,ayk8m85amrp1z5vo,Up the Arse-nal,067yv,Cody Gakpo,12.5,13.5,2026-11-13T23:26:45+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+8,ayk8m85amrp1z5vo,Up the Arse-nal,067yv,Cody Gakpo,10.5,11.5,2026-11-13T23:28:54+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+10,ayk8m85amrp1z5vo,Up the Arse-nal,067yv,Cody Gakpo,4.0,5.0,2026-11-14T00:38:45+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+3,ayk8m85amrp1z5vo,Up the Arse-nal,067yz,Matheus Santos Carneiro da Cunha,1.0,2.0,2026-11-13T23:25:20+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+1,2dxfjlk0mrp1z5vo,nhauptma,0689w,Georginio Rutter,9.0,10.0,2026-08-25T15:42:07+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+1,h2e8dn5dmrp1z5vp,Berkshire’s Club,068lx,Dango Ouattara,7.0,8.0,2026-08-25T15:42:07+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+8,h1vdt8ynmrp1z5vp,Pot Splashers,068n8,Noni Madueke,5.5,6.5,2026-11-13T23:28:54+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+9,h1vdt8ynmrp1z5vp,Pot Splashers,068n8,Noni Madueke,10.5,11.5,2026-11-13T23:29:37+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+10,h1vdt8ynmrp1z5vp,Pot Splashers,068n8,Noni Madueke,26.5,27.5,2026-11-14T00:38:45+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+3,hpsurdtbmrp1z5vo,GVand35,068y0,Antoine Semenyo,14.0,15.0,2026-11-13T23:25:20+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+4,hpsurdtbmrp1z5vo,GVand35,068y0,Antoine Semenyo,2.5,3.5,2026-11-13T23:26:03+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+6,hpsurdtbmrp1z5vo,GVand35,068y0,Antoine Semenyo,2.5,3.5,2026-11-13T23:27:29+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+2,w2mnqywumrp1z5vp,tpem,06ab3,Lewis Miley,6.5,12.0,2026-11-13T23:24:39+00:00,5.5,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+3,w2mnqywumrp1z5vp,tpem,06ab3,Lewis Miley,1.5,-0.5,2026-11-13T23:25:20+00:00,-2.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+1,61fz0pmkmrp1z5vo,wmuck1,06clt,Justin Kluivert,8.0,9.0,2026-08-25T15:42:07+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+2,61fz0pmkmrp1z5vo,wmuck1 🤡,06clt,Justin Kluivert,9.5,10.5,2026-11-13T23:24:39+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+1,rx9bjhp3mrp1z5vo,KindComet,06cmm,Dominik Szoboszlai,22.5,21.5,2026-08-25T15:42:07+00:00,-1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+2,rx9bjhp3mrp1z5vo,KindComet 🤡,06cmm,Dominik Szoboszlai,13.5,11.5,2026-11-13T23:24:39+00:00,-2.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+3,rx9bjhp3mrp1z5vo,KindComet 🤡,06cmm,Dominik Szoboszlai,15.5,21.5,2026-11-13T23:25:20+00:00,6.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+4,rx9bjhp3mrp1z5vo,KindComet 🤡,06cmm,Dominik Szoboszlai,14.5,19.5,2026-11-13T23:26:03+00:00,5.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+5,rx9bjhp3mrp1z5vo,KindComet 🤡,06cmm,Dominik Szoboszlai,1.0,6.5,2026-11-13T23:26:45+00:00,5.5,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+7,rx9bjhp3mrp1z5vo,KindComet 🤡,06cmm,Dominik Szoboszlai,1.0,1.5,2026-11-13T23:28:12+00:00,0.5,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+10,rx9bjhp3mrp1z5vo,KindComet 🤡,06cmm,Dominik Szoboszlai,28.0,34.5,2026-11-14T00:38:45+00:00,6.5,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+6,rx9bjhp3mrp1z5vo,KindComet 🤡,06fv8,Mohammed Kudus,4.0,3.0,2026-11-13T23:27:29+00:00,-1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+8,rx9bjhp3mrp1z5vo,KindComet 🤡,06fv8,Mohammed Kudus,10.5,9.5,2026-11-13T23:28:54+00:00,-1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+9,rx9bjhp3mrp1z5vo,KindComet 🤡,06fv8,Mohammed Kudus,19.5,18.5,2026-11-13T23:29:37+00:00,-1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+1,h2e8dn5dmrp1z5vp,Berkshire’s Club,06mpp,Mats Wieffer,11.0,17.5,2026-08-25T15:42:07+00:00,6.5,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+2,h2e8dn5dmrp1z5vp,Berkshire’s Club,06mpp,Mats Wieffer,7.5,2.0,2026-11-13T23:24:39+00:00,-5.5,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+3,61fz0pmkmrp1z5vo,wmuck1 🤡,06mvz,Sávio Moreira de Oliveira,7.5,8.5,2026-11-13T23:25:20+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+4,61fz0pmkmrp1z5vo,wmuck1 🤡,06mvz,Sávio Moreira de Oliveira,13.5,14.5,2026-11-13T23:26:03+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+9,h2e8dn5dmrp1z5vp,Berkshire’s Club,06rm8,Mathys Tel,15.5,16.5,2026-11-13T23:29:37+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+2,2dxfjlk0mrp1z5vo,nhauptma 🤡,06v0g,Trai Hume,16.0,9.0,2026-11-13T23:24:39+00:00,-7.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+3,2dxfjlk0mrp1z5vo,nhauptma 🤡,06v0g,Trai Hume,5.0,3.5,2026-11-13T23:25:20+00:00,-1.5,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+8,h1vdt8ynmrp1z5vp,Pot Splashers,072wq,Rayan Vitor Simplício Rocha,22.0,23.0,2026-11-13T23:28:54+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+9,h1vdt8ynmrp1z5vp,Pot Splashers,072wq,Rayan Vitor Simplício Rocha,8.0,9.0,2026-11-13T23:29:37+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+2,2dxfjlk0mrp1z5vo,nhauptma 🤡,072zs,Nilson Angulo,6.0,7.0,2026-11-13T23:24:39+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+4,h2e8dn5dmrp1z5vp,Berkshire’s Club,078qg,Anan Khalaili,15.0,12.5,2026-11-13T23:26:03+00:00,-2.5,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+6,h2e8dn5dmrp1z5vp,Berkshire’s Club,078qg,Anan Khalaili,6.0,7.0,2026-11-13T23:27:29+00:00,1.0,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats
+8,h2e8dn5dmrp1z5vp,Berkshire’s Club,078qg,Anan Khalaili,12.0,10.5,2026-11-13T23:28:54+00:00,-1.5,DETAILED_CSV_VS_LOCKED_LINEUP_SCORE,official matchup total + getLiveScoringStats

@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Callable
 import pandas as pd
 from integrations.whoscored.session_browser import dead_session_error
+from analytics.teams.schedule_sync import validate_payload_schedule
 
 TEAM_NAMES={'arsenal':'arsenal','aston villa':'aston_villa','bournemouth':'afc_bournemouth','brentford':'brentford','brighton':'brighton_hove_albion','burnley':'burnley','chelsea':'chelsea','coventry':'coventry_city','coventry city':'coventry_city','crystal palace':'crystal_palace','everton':'everton','fulham':'fulham','hull':'hull_city','hull city':'hull_city','ipswich':'ipswich_town','ipswich town':'ipswich_town','leeds':'leeds_united','leeds united':'leeds_united','liverpool':'liverpool','man city':'manchester_city','manchester city':'manchester_city','man utd':'manchester_united','manchester united':'manchester_united','newcastle':'newcastle_united','newcastle united':'newcastle_united','nottingham forest':'nottingham_forest','sunderland':'sunderland','tottenham':'tottenham_hotspur','west ham':'west_ham','wolves':'wolverhampton_wanderers','wolverhampton wanderers':'wolverhampton_wanderers'}
 
@@ -28,11 +29,39 @@ def validate_cache(base:Path,row:dict)->dict:
         if not isinstance(payload.get('home'),dict) or not isinstance(payload.get('away'),dict) or not payload.get('events'): raise ValueError('required matchCentreData schema missing')
         if int(metadata.get('whoscored_match_id'))!=int(row['whoscored_match_id']): raise ValueError('provider match identity mismatch')
         if TEAM_NAMES.get(str(payload['home'].get('name','')).casefold())!=row.get('home_club_id') or TEAM_NAMES.get(str(payload['away'].get('name','')).casefold())!=row.get('away_club_id'): raise ValueError('payload club identity mismatch')
-        rescheduled='rescheduled' in str(row.get('resolution_method','')).casefold()
-        if str(payload.get('startDate',''))[:10]!=str(row.get('date',''))[:10] and not rescheduled: raise ValueError('payload match date mismatch')
+        validate_payload_schedule(payload,row)
         if metadata.get('checksum')!=digest: raise ValueError('payload hash mismatch')
         result.update({'cache_valid':True,'payload_bytes':raw.stat().st_size,'event_count':len(payload['events']),'payload_hash':digest})
     except Exception as exc: result.update({'error_type':type(exc).__name__,'error_message':str(exc)})
+    return result
+
+
+def validate_completed_cache(base: Path, row: dict) -> dict:
+    """Stronger local proof for historical freshness exemption and cache recovery."""
+    result = validate_cache(base, row)
+    if not result['cache_valid']:
+        return result
+    try:
+        if row.get('resolution_status') == 'PROVIDER_REMAP_REQUIRED':
+            raise ValueError('Provider remapping is unresolved')
+        if row.get('schedule_state') not in {'CURRENT', 'ACCEPTED_RESCHEDULE'}:
+            raise ValueError('Accepted schedule required')
+        target = base / f'match_{_cache_key(row)}'
+        payload = json.loads((target/'raw_match.json').read_text(encoding='utf-8'))
+        metadata = json.loads((target/'metadata.json').read_text(encoding='utf-8'))
+        canonical = row.get('canonical_match_id', row.get('match_id'))
+        if not canonical or metadata.get('canonical_match_id') != canonical:
+            raise ValueError('Canonical payload identity mismatch')
+        if metadata.get('status') != 'acquired' or payload.get('elapsed') != 'FT' or not payload.get('startTime'):
+            raise ValueError('Verified completed acquisition required')
+        for side in ('home','away'):
+            players = payload[side].get('players', [])
+            if sum(p.get('isFirstEleven') is True for p in players) != 11:
+                raise ValueError('Incomplete starter lineup')
+        result['retrieved_at'] = metadata.get('retrieved_at')
+        result['lineup_count'] = sum(len(payload[s]['players']) for s in ('home','away'))
+    except Exception as exc:
+        result.update(cache_valid=False,error_type=type(exc).__name__,error_message=str(exc))
     return result
 
 def terminate_tree(proc:subprocess.Popen,profile_dir:str|None=None)->None:

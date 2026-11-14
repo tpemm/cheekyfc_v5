@@ -1,8 +1,8 @@
 product,rows,elapsed_seconds,status
-team_match_analytics,60,0.1275,CURRENT
-team_season_profile,20,0.0348,CURRENT
-team_manager_profile,20,0.0181,CURRENT
-team_formation_analytics,23,0.018,CURRENT
-team_home_away_profile,40,0.023,CURRENT
-team_fantasy_allowed_match,60,0.0212,CURRENT
-team_fantasy_allowed_position_match,238,0.0212,CURRENT
+team_match_analytics,200,0.3759,CURRENT
+team_season_profile,20,0.0393,CURRENT
+team_manager_profile,20,0.0217,CURRENT
+team_formation_analytics,34,0.0273,CURRENT
+team_home_away_profile,40,0.0288,CURRENT
+team_fantasy_allowed_match,200,0.0404,CURRENT
+team_fantasy_allowed_position_match,796,0.0404,CURRENT

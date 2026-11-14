@@ -42,7 +42,7 @@ from fantrax.live.understat_live import (
 )
 from fantrax.live.weekly_acquisition import weekly_period_status
 from fantrax.live.season_state import resolve_scoring_period_state
-from fantrax.live.matchup_acquisition import three_way_reconciliation
+from fantrax.live.matchup_acquisition import apply_verified_active_scores, three_way_reconciliation
 from fantrax.live.league_lineups import active_player_weekly,completed_whoscored_periods,manager_performance_weeks
 from fantrax.live.manager_name_history import update_manager_name_history
 
@@ -303,7 +303,9 @@ def build_live_season(config:LiveSeasonConfig|None=None,*,registry_path:Path|Non
     live_players=build_live_player_analytics(pool,ownership,current,rankings,draft,events,season_id=config.season_id)
     periods=scoring_periods_from_league(league_payload)
     understat_root=config.raw_root.parents[1]/"understat"/config.season_id
-    understat_weekly,unresolved_understat=load_cached_understat(understat_root,periods,registry,season_id=config.season_id)
+    fixture_path=config.model_root/f'team_matches_{config.season_id}.csv'
+    canonical_fixtures=pd.read_csv(fixture_path) if fixture_path.exists() else None
+    understat_weekly,unresolved_understat=load_cached_understat(understat_root,periods,registry,season_id=config.season_id,canonical_fixtures=canonical_fixtures)
     combined_weekly=supplement_fantrax(load_cached_weekly_exports(config.raw_root),understat_weekly,weekly_columns=WEEKLY_COLUMNS)
     current_weekly=enrich_weekly(combined_weekly,registry,ownership,pd.concat(joined_parts,ignore_index=True) if joined_parts else current)
     # Detailed manager exports are the freshest complete roster surface.  Rebuild
@@ -327,6 +329,11 @@ def build_live_season(config:LiveSeasonConfig|None=None,*,registry_path:Path|Non
     current_weekly["period_complete"]=pd.to_numeric(current_weekly.get("period"),errors="coerce").isin(completed_periods)
     authority_path=config.model_root/f"fantrax_matchups_{config.season_id}.csv"
     authoritative=pd.read_csv(authority_path,dtype={"home_team_id":str,"away_team_id":str}) if authority_path.exists() else pd.DataFrame()
+    scoring_correction_audit=pd.DataFrame()
+    live_scoring_path=config.model_root/f"fantrax_live_player_scoring_{config.season_id}.csv"
+    if not authoritative.empty and live_scoring_path.exists():
+        verified_live=pd.read_csv(live_scoring_path,dtype={"fantrax_team_id":str,"fantrax_player_id":str})
+        current_weekly,scoring_correction_audit=apply_verified_active_scores(current_weekly,authoritative,verified_live)
     if not authoritative.empty and len(manager_name_history)<=len(teams):
         manager_name_history=pd.DataFrame()
         for observed_period,group in authoritative.sort_values("period").groupby("period"):
@@ -340,13 +347,13 @@ def build_live_season(config:LiveSeasonConfig|None=None,*,registry_path:Path|Non
         canonical_names=dict(zip(teams.get("fantasy_team_id",pd.Series(dtype=str)).astype(str),teams.get("manager_name",pd.Series(dtype=str))))
         for side in ("home","away"):
             promoted[f"{side}_manager"]=promoted[f"{side}_team_id"].astype(str).map(canonical_names).fillna(promoted[f"{side}_manager"])
-        promoted["winner"]=promoted.apply(lambda row:"TIE" if row.home_score==row.away_score else row.home_manager if row.home_score>row.away_score else row.away_manager,axis=1)
+        promoted["winner"]=promoted.apply(lambda row:"Draw" if row.home_score==row.away_score else row.home_manager if row.home_score>row.away_score else row.away_manager,axis=1)
         promoted["last_refreshed"]=promoted.get("source_retrieved_at",now)
         promoted["source"]=promoted.get("source","Fantrax getLiveScoringStats")
         matchups=pd.concat([matchups,promoted.reindex(columns=DATASET_COLUMNS["weekly_matchups"])],ignore_index=True).sort_values(["period","matchup_id"])
     matchups=_apply_live_matchup_scores(matchups,current_weekly,protected_periods=protected_periods)
     completed_mask=pd.to_numeric(matchups.get("period"),errors="coerce").isin(completed_periods)&matchups.get("home_score",pd.Series(index=matchups.index,dtype=float)).notna()&matchups.get("away_score",pd.Series(index=matchups.index,dtype=float)).notna()
-    matchups.loc[completed_mask,"status"]="completed";matchups.loc[completed_mask,"winner"]=matchups.loc[completed_mask].apply(lambda row:"TIE" if row.home_score==row.away_score else row.home_manager if row.home_score>row.away_score else row.away_manager,axis=1)
+    matchups.loc[completed_mask,"status"]="completed";matchups.loc[completed_mask,"winner"]=matchups.loc[completed_mask].apply(lambda row:"Draw" if row.home_score==row.away_score else row.home_manager if row.home_score>row.away_score else row.away_manager,axis=1)
     manager_week=_manager_week_summary(matchups,standings,teams,now,league_payload)
     manager_week=manager_performance_weeks(manager_week,current_weekly)
     active_weekly=active_player_weekly(current_weekly,completed_periods)
@@ -414,12 +421,23 @@ def build_live_season(config:LiveSeasonConfig|None=None,*,registry_path:Path|Non
     _atomic_csv(unresolved_understat,config.quality_root/f"unresolved_understat_identities_{config.season_id}.csv")
     _atomic_csv(weekly_period_status(config.raw_root,league_payload),config.quality_root/f"weekly_period_status_{config.season_id}.csv")
     _atomic_csv(_weekly_score_reconciliation(manager_players,manager_week),config.quality_root/f"weekly_score_reconciliation_{config.season_id}.csv")
-    live_scoring_path=config.model_root/f"fantrax_live_player_scoring_{config.season_id}.csv"
+    _atomic_csv(scoring_correction_audit,config.quality_root/f"fantrax_verified_scoring_corrections_{config.season_id}.csv")
     if authority_path.exists() and live_scoring_path.exists():
         live_scoring=pd.read_csv(live_scoring_path,dtype={"fantrax_team_id":str,"fantrax_player_id":str})
         manager_recon,player_recon=three_way_reconciliation(authoritative,live_scoring,current_weekly)
         _atomic_csv(manager_recon,config.quality_root/f"fantrax_matchup_three_way_reconciliation_{config.season_id}.csv")
         _atomic_csv(player_recon,config.quality_root/f"fantrax_live_player_reconciliation_{config.season_id}.csv")
+        if not scoring_correction_audit.empty:
+            manager_audit=scoring_correction_audit.groupby(["period","current_manager_id","current_manager_name"],dropna=False,as_index=False).agg(
+                affected_players=("fantrax_player_id","nunique"),csv_to_verified_delta=("difference","sum"))
+            authority=manager_recon[["period","fantrax_team_id","matchup_api_total","live_scoring_sum"]].rename(columns={"fantrax_team_id":"current_manager_id"})
+            manager_audit=manager_audit.merge(authority,on=["period","current_manager_id"],how="left",validate="one_to_one")
+            manager_audit["original_csv_active_sum"]=manager_audit.matchup_api_total-manager_audit.csv_to_verified_delta
+            manager_audit["magnitude"]=manager_audit.csv_to_verified_delta.abs()
+            manager_audit=manager_audit[manager_audit.magnitude.gt(.01)].copy()
+            manager_audit["classification"]="DETAILED_CSV_POSITION_SLOT_SCORE_DIFFERENCE"
+            manager_audit["authoritative_source"]="official matchup total + getLiveScoringStats"
+            _atomic_csv(manager_audit,config.quality_root/f"fantrax_manager_scoring_corrections_{config.season_id}.csv")
     _atomic_csv(dictionary,config.model_root.parents[1]/"reference"/f"fantrax_stat_dictionary_{config.season_id}.csv")
     summary=[]
     for key,frame in datasets.items():

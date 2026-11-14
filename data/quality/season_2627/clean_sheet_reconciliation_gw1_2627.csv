@@ -8,7 +8,7 @@ fantrax_player_id,player_name,fantrax_position,minutes,club_id,team_goals_agains
 066sd,Myles Lewis-Skelly,"D,M",90.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
 04y92,Bukayo Saka,"M,F",67.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
 05r9b,Martin Ødegaard,M,75.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
-05uox,Christos Tzolis,F,75.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
+05uox,Christos Tzolis,"M,F",75.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
 05o6h,Kai Havertz,F,90.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
 05nt6,Eberechi Eze,"M,F",14.0,arsenal,0,0.0,0.0,FANTRAX_DETAILED,True
 076d0,Milan van Ewijk,D,90.0,coventry_city,3,0.0,0.0,FANTRAX_DETAILED,True
@@ -26,9 +26,9 @@ fantrax_player_id,player_name,fantrax_position,minutes,club_id,team_goals_agains
 04f6h,Matz Sels,G,90.0,nottingham_forest,1,0.0,0.0,FANTRAX_DETAILED,True
 06fwz,Murillo Costa dos Santos,D,88.0,nottingham_forest,1,0.0,0.0,FANTRAX_DETAILED,True
 06mw0,Nikola Milenković,D,90.0,nottingham_forest,1,0.0,0.0,FANTRAX_DETAILED,True
-03frx,Ola Aina,D,73.0,nottingham_forest,1,1.0,1.0,FANTRAX_DETAILED,True
-05a6e,Neco Williams,D,90.0,nottingham_forest,1,0.0,0.0,FANTRAX_DETAILED,True
-04qr9,Morgan Gibbs-White,M,90.0,nottingham_forest,1,0.0,0.0,FANTRAX_DETAILED,True
+03frx,Ola Aina,"D,M",73.0,nottingham_forest,1,1.0,1.0,FANTRAX_DETAILED,True
+05a6e,Neco Williams,"D,M",90.0,nottingham_forest,1,0.0,0.0,FANTRAX_DETAILED,True
+04qr9,Morgan Gibbs-White,"M,F",90.0,nottingham_forest,1,0.0,0.0,FANTRAX_DETAILED,True
 06y9o,Igor Jesus Maciel da Cruz,F,90.0,nottingham_forest,1,0.0,0.0,FANTRAX_DETAILED,True
 045ob,Caoimhín Kelleher,G,90.0,brentford,0,1.0,1.0,FANTRAX_DETAILED,True
 06rgg,Michael Kayode,D,75.0,brentford,0,1.0,1.0,FANTRAX_DETAILED,True
@@ -59,7 +59,7 @@ fantrax_player_id,player_name,fantrax_position,minutes,club_id,team_goals_agains
 067yz,Matheus Santos Carneiro da Cunha,"M,F",79.0,manchester_united,2,0.0,0.0,FANTRAX_DETAILED,True
 04qfz,Diogo Dalot Teixeira,"D,M",10.0,manchester_united,2,0.0,0.0,FANTRAX_DETAILED,True
 06zxy,Benjamin Sesko,F,23.0,manchester_united,2,0.0,0.0,FANTRAX_DETAILED,True
-03ybi,Marcus Rashford,F,45.0,manchester_united,2,0.0,0.0,FANTRAX_DETAILED,True
+03ybi,Marcus Rashford,"M,F",45.0,manchester_united,2,0.0,0.0,FANTRAX_DETAILED,True
 0666p,Kobbie Mainoo,M,23.0,manchester_united,2,0.0,0.0,FANTRAX_DETAILED,True
 03yww,Dean Henderson,G,90.0,crystal_palace,2,0.0,0.0,FANTRAX_DETAILED,True
 0635j,Chris Richards,D,90.0,crystal_palace,2,0.0,0.0,FANTRAX_DETAILED,True
@@ -79,8 +79,8 @@ fantrax_player_id,player_name,fantrax_position,minutes,club_id,team_goals_agains
 04spw,James Garner,"D,M",11.0,everton,0,0.0,0.0,FANTRAX_DETAILED,True
 061ya,Brennan Johnson,"M,F",6.0,everton,0,0.0,0.0,FANTRAX_DETAILED,True
 05nil,Leif Davis,D,90.0,ipswich_town,1,0.0,0.0,FANTRAX_DETAILED,True
-06mgd,Abdul Fatawu,F,65.0,ipswich_town,1,0.0,0.0,FANTRAX_DETAILED,True
-0784x,Daizen Maeda,F,79.0,ipswich_town,1,0.0,0.0,FANTRAX_DETAILED,True
+06mgd,Abdul Fatawu,"M,F",65.0,ipswich_town,1,0.0,0.0,FANTRAX_DETAILED,True
+0784x,Daizen Maeda,"M,F",79.0,ipswich_town,1,0.0,0.0,FANTRAX_DETAILED,True
 06znb,Robin Roefs,G,90.0,sunderland,2,0.0,0.0,FANTRAX_DETAILED,True
 05nns,Daniel Ballard,D,90.0,sunderland,2,0.0,0.0,FANTRAX_DETAILED,True
 06yb9,Reinildo Mandava,D,90.0,sunderland,2,0.0,0.0,FANTRAX_DETAILED,True
@@ -134,7 +134,7 @@ fantrax_player_id,player_name,fantrax_position,minutes,club_id,team_goals_agains
 067yv,Cody Gakpo,"M,F",90.0,liverpool,2,0.0,0.0,FANTRAX_DETAILED,True
 0646f,Alexander Isak,F,90.0,liverpool,2,0.0,0.0,FANTRAX_DETAILED,True
 078i7,Ronald Araujo,D,20.0,liverpool,2,0.0,0.0,FANTRAX_DETAILED,True
-076qg,Victor Munoz,F,27.0,liverpool,2,0.0,0.0,FANTRAX_DETAILED,True
+076qg,Victor Munoz,"M,F",27.0,liverpool,2,0.0,0.0,FANTRAX_DETAILED,True
 078ud,Amar Dedic,D,90.0,newcastle_united,2,0.0,0.0,FANTRAX_DETAILED,True
 0700p,Malick Thiaw,D,90.0,newcastle_united,2,0.0,0.0,FANTRAX_DETAILED,True
 05y9n,Lewis Hall,D,90.0,newcastle_united,2,0.0,0.0,FANTRAX_DETAILED,True
@@ -146,7 +146,7 @@ fantrax_player_id,player_name,fantrax_position,minutes,club_id,team_goals_agains
 062p5,Levi Samuels Colwill,D,90.0,chelsea,2,0.0,0.0,FANTRAX_DETAILED,True
 051k7,Reece James,"D,M",90.0,chelsea,2,0.0,0.0,FANTRAX_DETAILED,True
 05uht,Morgan Rogers,"M,F",81.0,chelsea,2,0.0,0.0,FANTRAX_DETAILED,True
-05l8q,Cole Palmer,M,82.0,chelsea,2,0.0,0.0,FANTRAX_DETAILED,True
+05l8q,Cole Palmer,"M,F",82.0,chelsea,2,0.0,0.0,FANTRAX_DETAILED,True
 05g2o,João Pedro Junqueira de Jesus,"M,F",90.0,chelsea,2,0.0,0.0,FANTRAX_DETAILED,True
 068ym,Enzo Fernández,M,25.0,chelsea,2,0.0,0.0,FANTRAX_DETAILED,True
 056iy,Pedro Lomba Neto,"M,F",14.0,chelsea,2,0.0,0.0,FANTRAX_DETAILED,True
@@ -173,25 +173,6 @@ fantrax_player_id,player_name,fantrax_position,minutes,club_id,team_goals_agains
 06v07,Rayan Cherki,M,81.0,manchester_city,1,0.0,0.0,FANTRAX_DETAILED,True
 068y0,Antoine Semenyo,"M,F",90.0,manchester_city,1,0.0,0.0,FANTRAX_DETAILED,True
 061vq,Erling Haaland,F,90.0,manchester_city,1,0.0,0.0,FANTRAX_DETAILED,True
-05tqx,David Raya Martín,G,90.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
-04e1e,Benjamin White,D,90.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
-05nzu,Gabriel dos Santos Magalhães,D,90.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
-06zbm,Cristhian Mosquera,D,78.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
-06nu7,Riccardo Calafiori,D,90.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
-04agz,Declan Rice,M,84.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
-066sd,Myles Lewis-Skelly,"D,M",70.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
-04y92,Bukayo Saka,"M,F",90.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
-05r9b,Martin Ødegaard,M,70.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
-05uox,Christos Tzolis,F,45.0,arsenal,0,0.0,0.0,FANTRAX_DETAILED,True
-05o6h,Kai Havertz,F,90.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
-05ylj,Bruno Guimarães Rodriguez Moura,M,19.0,arsenal,0,0.0,0.0,FANTRAX_DETAILED,True
-05nt6,Eberechi Eze,"M,F",45.0,arsenal,0,0.0,0.0,FANTRAX_DETAILED,True
-052ca,Ezri Konsa Ngoyo,D,11.0,arsenal,0,0.0,0.0,FANTRAX_DETAILED,True
-05o4b,Matty Cash,D,77.0,aston_villa,1,0.0,0.0,FANTRAX_DETAILED,True
-052cb,Ian Maatsen,D,90.0,aston_villa,1,0.0,0.0,FANTRAX_DETAILED,True
-061va,Boubacar Kamara,M,90.0,aston_villa,1,0.0,0.0,FANTRAX_DETAILED,True
-051kl,Emiliano Buendía Stati,M,90.0,aston_villa,1,0.0,0.0,FANTRAX_DETAILED,True
-06cm1,Nicolas Jackson,F,70.0,aston_villa,1,0.0,0.0,FANTRAX_DETAILED,True
 06fuw,Đorđe Petrović,G,90.0,afc_bournemouth,1,0.0,0.0,FANTRAX_DETAILED,True
 0787y,Antonio Silva,D,90.0,afc_bournemouth,1,0.0,0.0,FANTRAX_DETAILED,True
 061vb,James Hill,D,90.0,afc_bournemouth,1,0.0,0.0,FANTRAX_DETAILED,True
@@ -208,7 +189,7 @@ fantrax_player_id,player_name,fantrax_position,minutes,club_id,team_goals_agains
 04spw,James Garner,"D,M",61.0,everton,1,0.0,0.0,FANTRAX_DETAILED,True
 05r94,Iliman Ndiaye,"M,F",90.0,everton,1,0.0,0.0,FANTRAX_DETAILED,True
 05gcc,Kiernan Dewsbury-Hall,M,90.0,everton,1,0.0,0.0,FANTRAX_DETAILED,True
-06l4i,Tyrique George,F,61.0,everton,1,0.0,0.0,FANTRAX_DETAILED,True
+06l4i,Tyrique George,"M,F",61.0,everton,1,0.0,0.0,FANTRAX_DETAILED,True
 06ybp,Thierno Barry,F,69.0,everton,1,0.0,0.0,FANTRAX_DETAILED,True
 0784p,Hayden Hackney,M,28.0,everton,1,0.0,0.0,FANTRAX_DETAILED,True
 076d0,Milan van Ewijk,D,90.0,coventry_city,1,0.0,0.0,FANTRAX_DETAILED,True
@@ -227,16 +208,16 @@ fantrax_player_id,player_name,fantrax_position,minutes,club_id,team_goals_agains
 06cmm,Dominik Szoboszlai,"D,M",90.0,liverpool,2,0.0,0.0,FANTRAX_DETAILED,True
 067yv,Cody Gakpo,"M,F",70.0,liverpool,2,0.0,0.0,FANTRAX_DETAILED,True
 06v21,Florian Wirtz,M,90.0,liverpool,2,0.0,0.0,FANTRAX_DETAILED,True
-076qg,Victor Munoz,F,90.0,liverpool,2,0.0,0.0,FANTRAX_DETAILED,True
+076qg,Victor Munoz,"M,F",90.0,liverpool,2,0.0,0.0,FANTRAX_DETAILED,True
 0646f,Alexander Isak,F,90.0,liverpool,2,0.0,0.0,FANTRAX_DETAILED,True
 06fxe,Ryan Gravenberch,M,19.0,liverpool,2,0.0,0.0,FANTRAX_DETAILED,True
 04f6h,Matz Sels,G,90.0,nottingham_forest,2,0.0,0.0,FANTRAX_DETAILED,True
 06fwz,Murillo Costa dos Santos,D,90.0,nottingham_forest,2,0.0,0.0,FANTRAX_DETAILED,True
 06mw0,Nikola Milenković,D,90.0,nottingham_forest,2,0.0,0.0,FANTRAX_DETAILED,True
-03frx,Ola Aina,D,85.0,nottingham_forest,2,0.0,0.0,FANTRAX_DETAILED,True
-05a6e,Neco Williams,D,90.0,nottingham_forest,2,0.0,0.0,FANTRAX_DETAILED,True
+03frx,Ola Aina,"D,M",85.0,nottingham_forest,2,0.0,0.0,FANTRAX_DETAILED,True
+05a6e,Neco Williams,"D,M",90.0,nottingham_forest,2,0.0,0.0,FANTRAX_DETAILED,True
 05uhs,James McAtee,M,88.0,nottingham_forest,2,0.0,0.0,FANTRAX_DETAILED,True
-04qr9,Morgan Gibbs-White,M,90.0,nottingham_forest,2,0.0,0.0,FANTRAX_DETAILED,True
+04qr9,Morgan Gibbs-White,"M,F",90.0,nottingham_forest,2,0.0,0.0,FANTRAX_DETAILED,True
 06y9o,Igor Jesus Maciel da Cruz,F,88.0,nottingham_forest,2,0.0,0.0,FANTRAX_DETAILED,True
 05oig,Liam Delap,F,24.0,nottingham_forest,2,0.0,0.0,FANTRAX_DETAILED,True
 078ud,Amar Dedic,D,90.0,newcastle_united,0,1.0,1.0,FANTRAX_DETAILED,True
@@ -244,7 +225,7 @@ fantrax_player_id,player_name,fantrax_position,minutes,club_id,team_goals_agains
 062a9,Sven Botman,D,90.0,newcastle_united,0,1.0,1.0,FANTRAX_DETAILED,True
 05y9n,Lewis Hall,D,90.0,newcastle_united,0,1.0,1.0,FANTRAX_DETAILED,True
 06ab3,Lewis Miley,"D,M",90.0,newcastle_united,0,1.0,1.0,FANTRAX_DETAILED,True
-05ogb,Anthony Elanga,F,81.0,newcastle_united,0,1.0,1.0,FANTRAX_DETAILED,True
+05ogb,Anthony Elanga,"M,F",81.0,newcastle_united,0,1.0,1.0,FANTRAX_DETAILED,True
 04ge6,Joe Willock,M,70.0,newcastle_united,0,1.0,1.0,FANTRAX_DETAILED,True
 04abn,Harvey Barnes,"M,F",88.0,newcastle_united,0,1.0,1.0,FANTRAX_DETAILED,True
 05uor,Yoane Wissa,F,81.0,newcastle_united,0,1.0,1.0,FANTRAX_DETAILED,True
@@ -266,12 +247,12 @@ fantrax_player_id,player_name,fantrax_position,minutes,club_id,team_goals_agains
 02lz0,Emiliano Martínez Romero,G,90.0,chelsea,3,0.0,0.0,FANTRAX_DETAILED,True
 06pia,Maxence Lacroix,D,90.0,chelsea,3,0.0,0.0,FANTRAX_DETAILED,True
 05uht,Morgan Rogers,"M,F",90.0,chelsea,3,0.0,0.0,FANTRAX_DETAILED,True
-05l8q,Cole Palmer,M,90.0,chelsea,3,0.0,0.0,FANTRAX_DETAILED,True
+05l8q,Cole Palmer,"M,F",90.0,chelsea,3,0.0,0.0,FANTRAX_DETAILED,True
 05g2o,João Pedro Junqueira de Jesus,"M,F",90.0,chelsea,3,0.0,0.0,FANTRAX_DETAILED,True
 051k7,Reece James,"D,M",22.0,chelsea,3,0.0,0.0,FANTRAX_DETAILED,True
-06mgd,Abdul Fatawu,F,82.0,ipswich_town,5,0.0,0.0,FANTRAX_DETAILED,True
+06mgd,Abdul Fatawu,"M,F",82.0,ipswich_town,5,0.0,0.0,FANTRAX_DETAILED,True
 061xs,Julio Enciso,M,90.0,ipswich_town,5,0.0,0.0,FANTRAX_DETAILED,True
-0784x,Daizen Maeda,F,72.0,ipswich_town,5,0.0,0.0,FANTRAX_DETAILED,True
+0784x,Daizen Maeda,"M,F",72.0,ipswich_town,5,0.0,0.0,FANTRAX_DETAILED,True
 0784w,Emersonn,F,45.0,ipswich_town,5,0.0,0.0,FANTRAX_DETAILED,True
 04qfz,Diogo Dalot Teixeira,"D,M",73.0,manchester_united,2,0.0,0.0,FANTRAX_DETAILED,True
 03gu4,Harry Maguire,D,90.0,manchester_united,2,0.0,0.0,FANTRAX_DETAILED,True
@@ -279,7 +260,7 @@ fantrax_player_id,player_name,fantrax_position,minutes,club_id,team_goals_agains
 0666p,Kobbie Mainoo,M,79.0,manchester_united,2,0.0,0.0,FANTRAX_DETAILED,True
 05trb,Bryan Mbeumo,"M,F",90.0,manchester_united,2,0.0,0.0,FANTRAX_DETAILED,True
 05gcr,Bruno Borges Fernandes,M,90.0,manchester_united,2,0.0,0.0,FANTRAX_DETAILED,True
-03ybi,Marcus Rashford,F,79.0,manchester_united,2,0.0,0.0,FANTRAX_DETAILED,True
+03ybi,Marcus Rashford,"M,F",79.0,manchester_united,2,0.0,0.0,FANTRAX_DETAILED,True
 067yz,Matheus Santos Carneiro da Cunha,"M,F",79.0,manchester_united,2,0.0,0.0,FANTRAX_DETAILED,True
 06rlj,Patrick Dorgu,"D,M",10.0,manchester_united,2,0.0,0.0,FANTRAX_DETAILED,True
 06zxy,Benjamin Sesko,F,10.0,manchester_united,2,0.0,0.0,FANTRAX_DETAILED,True
@@ -319,21 +300,40 @@ fantrax_player_id,player_name,fantrax_position,minutes,club_id,team_goals_agains
 070cj,Noah Okafor,F,68.0,leeds_united,1,0.0,0.0,FANTRAX_DETAILED,True
 049tq,Dominic Calvert-Lewin,F,90.0,leeds_united,1,0.0,0.0,FANTRAX_DETAILED,True
 03rxs,Harry Wilson,"M,F",45.0,leeds_united,1,0.0,0.0,FANTRAX_DETAILED,True
+05tqx,David Raya Martín,G,90.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
+04e1e,Benjamin White,D,90.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
+05nzu,Gabriel dos Santos Magalhães,D,90.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
+06zbm,Cristhian Mosquera,D,78.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
+06nu7,Riccardo Calafiori,D,90.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
+04agz,Declan Rice,M,84.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
+066sd,Myles Lewis-Skelly,"D,M",70.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
+04y92,Bukayo Saka,"M,F",90.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
+05r9b,Martin Ødegaard,M,70.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
+05uox,Christos Tzolis,"M,F",45.0,arsenal,0,0.0,0.0,FANTRAX_DETAILED,True
+05o6h,Kai Havertz,F,90.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
+05ylj,Bruno Guimarães Rodriguez Moura,M,19.0,arsenal,0,0.0,0.0,FANTRAX_DETAILED,True
+05nt6,Eberechi Eze,"M,F",45.0,arsenal,0,0.0,0.0,FANTRAX_DETAILED,True
+052ca,Ezri Konsa Ngoyo,D,11.0,arsenal,0,0.0,0.0,FANTRAX_DETAILED,True
+05o4b,Matty Cash,D,77.0,aston_villa,1,0.0,0.0,FANTRAX_DETAILED,True
+052cb,Ian Maatsen,D,90.0,aston_villa,1,0.0,0.0,FANTRAX_DETAILED,True
+061va,Boubacar Kamara,M,90.0,aston_villa,1,0.0,0.0,FANTRAX_DETAILED,True
+051kl,Emiliano Buendía Stati,M,90.0,aston_villa,1,0.0,0.0,FANTRAX_DETAILED,True
+06cm1,Nicolas Jackson,F,70.0,aston_villa,1,0.0,0.0,FANTRAX_DETAILED,True
 0793h,Exequiel Palacios,M,77.0,ipswich_town,2,0.0,0.0,FANTRAX_DETAILED,True
-06mgd,Abdul Fatawu,F,78.0,ipswich_town,2,0.0,0.0,FANTRAX_DETAILED,True
+06mgd,Abdul Fatawu,"M,F",78.0,ipswich_town,2,0.0,0.0,FANTRAX_DETAILED,True
 061xs,Julio Enciso,M,90.0,ipswich_town,2,0.0,0.0,FANTRAX_DETAILED,True
-0784x,Daizen Maeda,F,65.0,ipswich_town,2,0.0,0.0,FANTRAX_DETAILED,True
+0784x,Daizen Maeda,"M,F",65.0,ipswich_town,2,0.0,0.0,FANTRAX_DETAILED,True
 0784w,Emersonn,F,65.0,ipswich_town,2,0.0,0.0,FANTRAX_DETAILED,True
 04sjt,Alisson Becker,G,90.0,liverpool,0,1.0,1.0,FANTRAX_DETAILED,True
 0784z,Jeremy Jacquet,D,90.0,liverpool,0,1.0,1.0,FANTRAX_DETAILED,True
 03vlj,Virgil van Dijk,D,90.0,liverpool,0,1.0,1.0,FANTRAX_DETAILED,True
 06do9,Milos Kerkez,D,90.0,liverpool,0,1.0,1.0,FANTRAX_DETAILED,True
 06cmm,Dominik Szoboszlai,"D,M",90.0,liverpool,0,1.0,1.0,FANTRAX_DETAILED,True
-076qg,Victor Munoz,F,63.0,liverpool,0,1.0,1.0,FANTRAX_DETAILED,True
+076qg,Victor Munoz,"M,F",63.0,liverpool,0,1.0,1.0,FANTRAX_DETAILED,True
 06v21,Florian Wirtz,M,88.0,liverpool,0,1.0,1.0,FANTRAX_DETAILED,True
 067yv,Cody Gakpo,"M,F",90.0,liverpool,0,1.0,1.0,FANTRAX_DETAILED,True
 0646f,Alexander Isak,F,63.0,liverpool,0,1.0,1.0,FANTRAX_DETAILED,True
-0793q,Bradley Barcola,F,26.0,liverpool,0,0.0,0.0,FANTRAX_DETAILED,True
+0793q,Bradley Barcola,"M,F",26.0,liverpool,0,0.0,0.0,FANTRAX_DETAILED,True
 06fxe,Ryan Gravenberch,M,26.0,liverpool,0,0.0,0.0,FANTRAX_DETAILED,True
 06phe,Ferdi Kadıoğlu,"D,M",77.0,brighton_hove_albion,1,0.0,0.0,FANTRAX_DETAILED,True
 06v0y,Luka Vušković,D,90.0,brighton_hove_albion,1,0.0,0.0,FANTRAX_DETAILED,True
@@ -396,7 +396,7 @@ fantrax_player_id,player_name,fantrax_position,minutes,club_id,team_goals_agains
 0792s,Ayyoub Bouaddi,M,14.0,manchester_city,0,0.0,0.0,FANTRAX_DETAILED,True
 04abb,Phil Foden,M,24.0,manchester_city,0,0.0,0.0,FANTRAX_DETAILED,True
 0635j,Chris Richards,D,90.0,crystal_palace,2,0.0,0.0,FANTRAX_DETAILED,True
-078qg,Anan Khalaili,"D,F",90.0,crystal_palace,2,0.0,0.0,FANTRAX_DETAILED,True
+078qg,Anan Khalaili,"D,M,F",90.0,crystal_palace,2,0.0,0.0,FANTRAX_DETAILED,True
 05akv,Tyrick Mitchell,"D,M",73.0,crystal_palace,2,0.0,0.0,FANTRAX_DETAILED,True
 06jgs,Adam Wharton,M,90.0,crystal_palace,2,0.0,0.0,FANTRAX_DETAILED,True
 070f9,Yéremy Pino Santos,"M,F",88.0,crystal_palace,2,0.0,0.0,FANTRAX_DETAILED,True
@@ -422,7 +422,7 @@ fantrax_player_id,player_name,fantrax_position,minutes,club_id,team_goals_agains
 062a9,Sven Botman,D,90.0,newcastle_united,2,0.0,0.0,FANTRAX_DETAILED,True
 05y9n,Lewis Hall,D,88.0,newcastle_united,2,0.0,0.0,FANTRAX_DETAILED,True
 06ab3,Lewis Miley,"D,M",62.0,newcastle_united,2,0.0,0.0,FANTRAX_DETAILED,True
-05ogb,Anthony Elanga,F,76.0,newcastle_united,2,0.0,0.0,FANTRAX_DETAILED,True
+05ogb,Anthony Elanga,"M,F",76.0,newcastle_united,2,0.0,0.0,FANTRAX_DETAILED,True
 04ge6,Joe Willock,M,62.0,newcastle_united,2,0.0,0.0,FANTRAX_DETAILED,True
 04abn,Harvey Barnes,"M,F",90.0,newcastle_united,2,0.0,0.0,FANTRAX_DETAILED,True
 05uor,Yoane Wissa,F,90.0,newcastle_united,2,0.0,0.0,FANTRAX_DETAILED,True
@@ -430,10 +430,10 @@ fantrax_player_id,player_name,fantrax_position,minutes,club_id,team_goals_agains
 04f6h,Matz Sels,G,90.0,nottingham_forest,0,1.0,1.0,FANTRAX_DETAILED,True
 06fwz,Murillo Costa dos Santos,D,88.0,nottingham_forest,0,1.0,1.0,FANTRAX_DETAILED,True
 06mw0,Nikola Milenković,D,90.0,nottingham_forest,0,1.0,1.0,FANTRAX_DETAILED,True
-05a6e,Neco Williams,D,90.0,nottingham_forest,0,1.0,1.0,FANTRAX_DETAILED,True
+05a6e,Neco Williams,"D,M",90.0,nottingham_forest,0,1.0,1.0,FANTRAX_DETAILED,True
 05uhs,James McAtee,M,90.0,nottingham_forest,0,1.0,1.0,FANTRAX_DETAILED,True
 06zna,Dan Ndoye,"M,F",58.0,nottingham_forest,0,0.0,0.0,FANTRAX_DETAILED,True
-04qr9,Morgan Gibbs-White,M,90.0,nottingham_forest,0,1.0,1.0,FANTRAX_DETAILED,True
+04qr9,Morgan Gibbs-White,"M,F",90.0,nottingham_forest,0,1.0,1.0,FANTRAX_DETAILED,True
 06y9o,Igor Jesus Maciel da Cruz,F,31.0,nottingham_forest,0,0.0,0.0,FANTRAX_DETAILED,True
 06jgi,Daniel Muñoz Mejía,"D,M",31.0,nottingham_forest,0,0.0,0.0,FANTRAX_DETAILED,True
 06r6s,Antonín Kinský,G,90.0,tottenham_hotspur,0,1.0,1.0,FANTRAX_DETAILED,True
@@ -454,7 +454,7 @@ fantrax_player_id,player_name,fantrax_position,minutes,club_id,team_goals_agains
 066sd,Myles Lewis-Skelly,"D,M",66.0,arsenal,1,0.0,0.0,FANTRAX_DETAILED,True
 04y92,Bukayo Saka,"M,F",88.0,arsenal,1,0.0,0.0,FANTRAX_DETAILED,True
 05r9b,Martin Ødegaard,M,76.0,arsenal,1,0.0,0.0,FANTRAX_DETAILED,True
-05uox,Christos Tzolis,F,90.0,arsenal,1,0.0,0.0,FANTRAX_DETAILED,True
+05uox,Christos Tzolis,"M,F",90.0,arsenal,1,0.0,0.0,FANTRAX_DETAILED,True
 05o6h,Kai Havertz,F,77.0,arsenal,1,0.0,0.0,FANTRAX_DETAILED,True
 04tsb,Viktor Gyökeres,F,12.0,arsenal,1,0.0,0.0,FANTRAX_DETAILED,True
 02lz0,Emiliano Martínez Romero,G,90.0,chelsea,2,0.0,0.0,FANTRAX_DETAILED,True
@@ -462,7 +462,7 @@ fantrax_player_id,player_name,fantrax_position,minutes,club_id,team_goals_agains
 056iy,Pedro Lomba Neto,"M,F",80.0,chelsea,2,0.0,0.0,FANTRAX_DETAILED,True
 051k7,Reece James,"D,M",90.0,chelsea,2,0.0,0.0,FANTRAX_DETAILED,True
 05uht,Morgan Rogers,"M,F",86.0,chelsea,2,0.0,0.0,FANTRAX_DETAILED,True
-05l8q,Cole Palmer,M,90.0,chelsea,2,0.0,0.0,FANTRAX_DETAILED,True
+05l8q,Cole Palmer,"M,F",90.0,chelsea,2,0.0,0.0,FANTRAX_DETAILED,True
 05g2o,João Pedro Junqueira de Jesus,"M,F",90.0,chelsea,2,0.0,0.0,FANTRAX_DETAILED,True
 032f9,Jordan Pickford,G,90.0,everton,2,0.0,0.0,FANTRAX_DETAILED,True
 0427d,James Tarkowski,D,90.0,everton,2,0.0,0.0,FANTRAX_DETAILED,True
@@ -479,7 +479,170 @@ fantrax_player_id,player_name,fantrax_position,minutes,club_id,team_goals_agains
 0666p,Kobbie Mainoo,M,83.0,manchester_united,2,0.0,0.0,FANTRAX_DETAILED,True
 05trb,Bryan Mbeumo,"M,F",90.0,manchester_united,2,0.0,0.0,FANTRAX_DETAILED,True
 05gcr,Bruno Borges Fernandes,M,90.0,manchester_united,2,0.0,0.0,FANTRAX_DETAILED,True
-03ybi,Marcus Rashford,F,69.0,manchester_united,2,1.0,1.0,FANTRAX_DETAILED,True
+03ybi,Marcus Rashford,"M,F",69.0,manchester_united,2,1.0,1.0,FANTRAX_DETAILED,True
 067yz,Matheus Santos Carneiro da Cunha,"M,F",69.0,manchester_united,2,1.0,1.0,FANTRAX_DETAILED,True
 06rlj,Patrick Dorgu,"D,M",20.0,manchester_united,2,0.0,0.0,FANTRAX_DETAILED,True
 06zxy,Benjamin Sesko,F,20.0,manchester_united,2,0.0,0.0,FANTRAX_DETAILED,True
+05o4c,Timothy Castagne,"D,M",71.0,fulham,0,1.0,1.0,FANTRAX_DETAILED,True
+03rzp,Antonee Robinson,D,90.0,fulham,0,1.0,1.0,FANTRAX_DETAILED,True
+06jh3,Josh King,M,76.0,fulham,0,1.0,1.0,FANTRAX_DETAILED,True
+038ze,Alex Iwobi,"M,F",76.0,fulham,0,1.0,1.0,FANTRAX_DETAILED,True
+07898,Gonzalo Garcia,F,76.0,fulham,0,1.0,1.0,FANTRAX_DETAILED,True
+05oeh,Kenny Tete,D,27.0,fulham,0,0.0,0.0,FANTRAX_DETAILED,True
+04sjt,Alisson Becker,G,90.0,liverpool,0,1.0,1.0,FANTRAX_DETAILED,True
+078i7,Ronald Araujo,D,71.0,liverpool,0,1.0,1.0,FANTRAX_DETAILED,True
+0784z,Jeremy Jacquet,D,90.0,liverpool,0,1.0,1.0,FANTRAX_DETAILED,True
+03vlj,Virgil van Dijk,D,90.0,liverpool,0,1.0,1.0,FANTRAX_DETAILED,True
+05n3v,Konstantinos Tsimikas,D,45.0,liverpool,0,0.0,0.0,FANTRAX_DETAILED,True
+06cmm,Dominik Szoboszlai,"D,M",90.0,liverpool,0,1.0,1.0,FANTRAX_DETAILED,True
+06fxe,Ryan Gravenberch,M,59.0,liverpool,0,0.0,0.0,FANTRAX_DETAILED,True
+076qg,Victor Munoz,"M,F",59.0,liverpool,0,0.0,0.0,FANTRAX_DETAILED,True
+06v21,Florian Wirtz,M,90.0,liverpool,0,1.0,1.0,FANTRAX_DETAILED,True
+0793q,Bradley Barcola,"M,F",71.0,liverpool,0,1.0,1.0,FANTRAX_DETAILED,True
+0646f,Alexander Isak,F,90.0,liverpool,0,1.0,1.0,FANTRAX_DETAILED,True
+06do9,Milos Kerkez,D,45.0,liverpool,0,0.0,0.0,FANTRAX_DETAILED,True
+067yv,Cody Gakpo,"M,F",30.0,liverpool,0,0.0,0.0,FANTRAX_DETAILED,True
+078wl,Zion Suzuki,G,90.0,aston_villa,2,0.0,0.0,FANTRAX_DETAILED,True
+052cb,Ian Maatsen,D,82.0,aston_villa,2,0.0,0.0,FANTRAX_DETAILED,True
+061va,Boubacar Kamara,M,90.0,aston_villa,2,0.0,0.0,FANTRAX_DETAILED,True
+06cm1,Nicolas Jackson,F,45.0,aston_villa,2,0.0,0.0,FANTRAX_DETAILED,True
+0793x,Ibrahim Mbaye,F,27.0,aston_villa,2,0.0,0.0,FANTRAX_DETAILED,True
+07848,Johan Manzambi,M,27.0,aston_villa,2,0.0,0.0,FANTRAX_DETAILED,True
+06fwz,Murillo Costa dos Santos,D,90.0,nottingham_forest,1,0.0,0.0,FANTRAX_DETAILED,True
+06jgi,Daniel Muñoz Mejía,"D,M",90.0,nottingham_forest,1,0.0,0.0,FANTRAX_DETAILED,True
+05a6e,Neco Williams,"D,M",90.0,nottingham_forest,1,0.0,0.0,FANTRAX_DETAILED,True
+05uhs,James McAtee,M,81.0,nottingham_forest,1,0.0,0.0,FANTRAX_DETAILED,True
+06zna,Dan Ndoye,"M,F",74.0,nottingham_forest,1,0.0,0.0,FANTRAX_DETAILED,True
+04qr9,Morgan Gibbs-White,"M,F",90.0,nottingham_forest,1,0.0,0.0,FANTRAX_DETAILED,True
+06y9o,Igor Jesus Maciel da Cruz,F,15.0,nottingham_forest,1,0.0,0.0,FANTRAX_DETAILED,True
+06fuw,Đorđe Petrović,G,90.0,afc_bournemouth,2,0.0,0.0,FANTRAX_DETAILED,True
+0787y,Antonio Silva,D,90.0,afc_bournemouth,2,0.0,0.0,FANTRAX_DETAILED,True
+061vb,James Hill,D,90.0,afc_bournemouth,2,0.0,0.0,FANTRAX_DETAILED,True
+06uyc,Adrien Truffert,D,90.0,afc_bournemouth,2,0.0,0.0,FANTRAX_DETAILED,True
+06f8y,Alex Scott,M,90.0,afc_bournemouth,2,0.0,0.0,FANTRAX_DETAILED,True
+072wq,Rayan Vitor Simplício Rocha,"M,F",81.0,afc_bournemouth,2,0.0,0.0,FANTRAX_DETAILED,True
+06clt,Justin Kluivert,"M,F",65.0,afc_bournemouth,2,0.0,0.0,FANTRAX_DETAILED,True
+0639x,Marcus Tavernier,M,82.0,afc_bournemouth,2,0.0,0.0,FANTRAX_DETAILED,True
+06p6j,Francisco Evanilson de Lima Barbosa,F,88.0,afc_bournemouth,2,0.0,0.0,FANTRAX_DETAILED,True
+05uel,Kristoffer Ajer,D,90.0,brentford,2,0.0,0.0,FANTRAX_DETAILED,True
+062p3,Keane Lewis-Potter,"D,M,F",59.0,brentford,2,0.0,0.0,FANTRAX_DETAILED,True
+05tre,Vitaly Janelt,M,90.0,brentford,2,0.0,0.0,FANTRAX_DETAILED,True
+07877,Mamadou Sangare,M,90.0,brentford,2,0.0,0.0,FANTRAX_DETAILED,True
+067zv,Kevin Schade,"M,F",90.0,brentford,2,0.0,0.0,FANTRAX_DETAILED,True
+06mn0,Igor Thiago Nascimento Rodrigues,F,90.0,brentford,2,0.0,0.0,FANTRAX_DETAILED,True
+068lx,Dango Ouattara,"M,F",30.0,brentford,2,0.0,0.0,FANTRAX_DETAILED,True
+063q8,Mikkel Damsgaard,M,30.0,brentford,2,0.0,0.0,FANTRAX_DETAILED,True
+06rgg,Michael Kayode,D,19.0,brentford,2,0.0,0.0,FANTRAX_DETAILED,True
+06ymu,El Hadji Malick Diouf,"D,M",30.0,brentford,2,0.0,0.0,FANTRAX_DETAILED,True
+02lz0,Emiliano Martínez Romero,G,90.0,chelsea,2,0.0,0.0,FANTRAX_DETAILED,True
+06zqq,Jorrel Hato,"D,M",45.0,chelsea,2,0.0,0.0,FANTRAX_DETAILED,True
+051k7,Reece James,"D,M",90.0,chelsea,2,0.0,0.0,FANTRAX_DETAILED,True
+056iy,Pedro Lomba Neto,"M,F",85.0,chelsea,2,0.0,0.0,FANTRAX_DETAILED,True
+05l8q,Cole Palmer,"M,F",90.0,chelsea,2,0.0,0.0,FANTRAX_DETAILED,True
+05uht,Morgan Rogers,"M,F",90.0,chelsea,2,0.0,0.0,FANTRAX_DETAILED,True
+05g2o,João Pedro Junqueira de Jesus,"M,F",90.0,chelsea,2,0.0,0.0,FANTRAX_DETAILED,True
+06pia,Maxence Lacroix,D,4.0,chelsea,2,0.0,0.0,FANTRAX_DETAILED,True
+078az,Konstantinos Tzolakis,G,90.0,hull_city,2,0.0,0.0,FANTRAX_DETAILED,True
+02m5l,John Egan,D,90.0,hull_city,2,0.0,0.0,FANTRAX_DETAILED,True
+04sjv,Ryan Giles,D,90.0,hull_city,2,0.0,0.0,FANTRAX_DETAILED,True
+076dq,Mohamed Belloumi,"M,F",59.0,hull_city,2,0.0,0.0,FANTRAX_DETAILED,True
+0477b,Oliver McBurnie,F,81.0,hull_city,2,0.0,0.0,FANTRAX_DETAILED,True
+0635j,Chris Richards,D,90.0,crystal_palace,3,0.0,0.0,FANTRAX_DETAILED,True
+078qg,Anan Khalaili,"D,M,F",90.0,crystal_palace,3,0.0,0.0,FANTRAX_DETAILED,True
+05akv,Tyrick Mitchell,"D,M",76.0,crystal_palace,3,0.0,0.0,FANTRAX_DETAILED,True
+06jgs,Adam Wharton,M,76.0,crystal_palace,3,0.0,0.0,FANTRAX_DETAILED,True
+070f9,Yéremy Pino Santos,"M,F",36.0,crystal_palace,3,0.0,0.0,FANTRAX_DETAILED,True
+0793h,Exequiel Palacios,M,90.0,ipswich_town,2,0.0,0.0,FANTRAX_DETAILED,True
+06mgd,Abdul Fatawu,"M,F",61.0,ipswich_town,2,0.0,0.0,FANTRAX_DETAILED,True
+061xs,Julio Enciso,M,90.0,ipswich_town,2,0.0,0.0,FANTRAX_DETAILED,True
+0784w,Emersonn,F,62.0,ipswich_town,2,0.0,0.0,FANTRAX_DETAILED,True
+0784x,Daizen Maeda,"M,F",27.0,ipswich_town,2,0.0,0.0,FANTRAX_DETAILED,True
+05tqx,David Raya Martín,G,90.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
+04e1e,Benjamin White,D,45.0,arsenal,0,0.0,0.0,FANTRAX_DETAILED,True
+05nzu,Gabriel dos Santos Magalhães,D,90.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
+052ca,Ezri Konsa Ngoyo,D,90.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
+06nu7,Riccardo Calafiori,D,90.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
+04agz,Declan Rice,M,80.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
+066sd,Myles Lewis-Skelly,"D,M",45.0,arsenal,0,0.0,0.0,FANTRAX_DETAILED,True
+04y92,Bukayo Saka,"M,F",90.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
+05r9b,Martin Ødegaard,M,84.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
+05uox,Christos Tzolis,"M,F",80.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
+05o6h,Kai Havertz,F,90.0,arsenal,0,1.0,1.0,FANTRAX_DETAILED,True
+05ylj,Bruno Guimarães Rodriguez Moura,M,45.0,arsenal,0,0.0,0.0,FANTRAX_DETAILED,True
+06dmj,Jurriën Timber,D,45.0,arsenal,0,0.0,0.0,FANTRAX_DETAILED,True
+05nt6,Eberechi Eze,"M,F",9.0,arsenal,0,0.0,0.0,FANTRAX_DETAILED,True
+06znb,Robin Roefs,G,90.0,sunderland,2,0.0,0.0,FANTRAX_DETAILED,True
+0703c,Nordi Mukiele,D,90.0,sunderland,2,0.0,0.0,FANTRAX_DETAILED,True
+05nns,Daniel Ballard,D,90.0,sunderland,2,0.0,0.0,FANTRAX_DETAILED,True
+06yb9,Reinildo Mandava,D,90.0,sunderland,2,0.0,0.0,FANTRAX_DETAILED,True
+06y59,Noah Sadiki,M,90.0,sunderland,2,0.0,0.0,FANTRAX_DETAILED,True
+0435m,Granit Xhaka,M,90.0,sunderland,2,0.0,0.0,FANTRAX_DETAILED,True
+06v0p,Enzo Le Fée,"M,F",90.0,sunderland,2,0.0,0.0,FANTRAX_DETAILED,True
+072zs,Nilson Angulo,"M,F",69.0,sunderland,2,0.0,0.0,FANTRAX_DETAILED,True
+032f9,Jordan Pickford,G,90.0,everton,0,1.0,1.0,FANTRAX_DETAILED,True
+03m3q,Ainsley Maitland-Niles,"D,M",74.0,everton,0,1.0,1.0,FANTRAX_DETAILED,True
+0427d,James Tarkowski,D,90.0,everton,0,1.0,1.0,FANTRAX_DETAILED,True
+05l27,Jarrad Branthwaite,D,90.0,everton,0,1.0,1.0,FANTRAX_DETAILED,True
+05ybq,Vitalii Mykolenko,D,90.0,everton,0,1.0,1.0,FANTRAX_DETAILED,True
+04spw,James Garner,"D,M",90.0,everton,0,1.0,1.0,FANTRAX_DETAILED,True
+05gcc,Kiernan Dewsbury-Hall,M,90.0,everton,0,1.0,1.0,FANTRAX_DETAILED,True
+06l4i,Tyrique George,"M,F",64.0,everton,0,1.0,1.0,FANTRAX_DETAILED,True
+06ybp,Thierno Barry,F,90.0,everton,0,1.0,1.0,FANTRAX_DETAILED,True
+02lm7,Jack Grealish,M,25.0,everton,0,0.0,0.0,FANTRAX_DETAILED,True
+06r6s,Antonín Kinský,G,90.0,tottenham_hotspur,0,1.0,1.0,FANTRAX_DETAILED,True
+05oh0,Jan Paul van Hecke,D,90.0,tottenham_hotspur,0,1.0,1.0,FANTRAX_DETAILED,True
+06ezb,Micky van de Ven,D,90.0,tottenham_hotspur,0,1.0,1.0,FANTRAX_DETAILED,True
+06mvz,Sávio Moreira de Oliveira,"M,F",90.0,tottenham_hotspur,0,1.0,1.0,FANTRAX_DETAILED,True
+06pe1,Mateus Fernandes,M,62.0,tottenham_hotspur,0,1.0,1.0,FANTRAX_DETAILED,True
+06rf9,Omar Marmoush,F,76.0,tottenham_hotspur,0,1.0,1.0,FANTRAX_DETAILED,True
+06rm8,Mathys Tel,"M,F",27.0,tottenham_hotspur,0,0.0,0.0,FANTRAX_DETAILED,True
+06fv8,Mohammed Kudus,"M,F",27.0,tottenham_hotspur,0,0.0,0.0,FANTRAX_DETAILED,True
+06phe,Ferdi Kadıoğlu,"D,M",90.0,brighton_hove_albion,0,1.0,1.0,FANTRAX_DETAILED,True
+06v0y,Luka Vušković,D,77.0,brighton_hove_albion,0,1.0,1.0,FANTRAX_DETAILED,True
+04e1c,Lewis Dunk,D,90.0,brighton_hove_albion,0,1.0,1.0,FANTRAX_DETAILED,True
+06y26,Olivier Boscagli,D,77.0,brighton_hove_albion,0,1.0,1.0,FANTRAX_DETAILED,True
+04fk1,Pascal Groß,M,90.0,brighton_hove_albion,0,1.0,1.0,FANTRAX_DETAILED,True
+06r5b,Diego Gómez Amarilla,"M,F",83.0,brighton_hove_albion,0,1.0,1.0,FANTRAX_DETAILED,True
+06msb,Malick Yalcouye,M,64.0,brighton_hove_albion,0,1.0,1.0,FANTRAX_DETAILED,True
+06y9m,Maxim De Cuyper,"D,M",90.0,brighton_hove_albion,0,1.0,1.0,FANTRAX_DETAILED,True
+05l2z,Bobby Thomas,D,90.0,coventry_city,5,0.0,0.0,FANTRAX_DETAILED,True
+076d0,Milan van Ewijk,D,90.0,coventry_city,5,0.0,0.0,FANTRAX_DETAILED,True
+03mfe,Matt Grimes,M,83.0,coventry_city,5,0.0,0.0,FANTRAX_DETAILED,True
+076d3,Jack Rudoni,M,72.0,coventry_city,5,0.0,0.0,FANTRAX_DETAILED,True
+070hs,Gianluigi Donnarumma,G,90.0,manchester_city,0,1.0,1.0,FANTRAX_DETAILED,True
+063zi,Matheus Nunes,"D,M",90.0,manchester_city,0,1.0,1.0,FANTRAX_DETAILED,True
+05omu,Rúben dos Santos Gato Alves Dias,D,90.0,manchester_city,0,1.0,1.0,FANTRAX_DETAILED,True
+050jq,Marc Guéhi,D,90.0,manchester_city,0,1.0,1.0,FANTRAX_DETAILED,True
+06ex4,Joško Gvardiol,D,90.0,manchester_city,0,1.0,1.0,FANTRAX_DETAILED,True
+068ym,Enzo Fernández,M,81.0,manchester_city,0,1.0,1.0,FANTRAX_DETAILED,True
+05opj,Elliot Anderson,M,90.0,manchester_city,0,1.0,1.0,FANTRAX_DETAILED,True
+04abb,Phil Foden,M,22.0,manchester_city,0,0.0,0.0,FANTRAX_DETAILED,True
+06v07,Rayan Cherki,M,45.0,manchester_city,0,0.0,0.0,FANTRAX_DETAILED,True
+068y0,Antoine Semenyo,"M,F",90.0,manchester_city,0,1.0,1.0,FANTRAX_DETAILED,True
+061vq,Erling Haaland,F,90.0,manchester_city,0,1.0,1.0,FANTRAX_DETAILED,True
+05r94,Iliman Ndiaye,"M,F",45.0,manchester_city,0,0.0,0.0,FANTRAX_DETAILED,True
+067x8,Nico O'Reilly,"D,M",8.0,manchester_city,0,0.0,0.0,FANTRAX_DETAILED,True
+04qfz,Diogo Dalot Teixeira,"D,M",90.0,manchester_united,1,0.0,0.0,FANTRAX_DETAILED,True
+03gu4,Harry Maguire,D,90.0,manchester_united,1,0.0,0.0,FANTRAX_DETAILED,True
+06rlj,Patrick Dorgu,"D,M",90.0,manchester_united,1,0.0,0.0,FANTRAX_DETAILED,True
+04yo7,Youri Tielemans,M,66.0,manchester_united,1,0.0,0.0,FANTRAX_DETAILED,True
+0666p,Kobbie Mainoo,M,90.0,manchester_united,1,0.0,0.0,FANTRAX_DETAILED,True
+05trb,Bryan Mbeumo,"M,F",90.0,manchester_united,1,0.0,0.0,FANTRAX_DETAILED,True
+05gcr,Bruno Borges Fernandes,M,90.0,manchester_united,1,0.0,0.0,FANTRAX_DETAILED,True
+03ybi,Marcus Rashford,"M,F",82.0,manchester_united,1,0.0,0.0,FANTRAX_DETAILED,True
+067yz,Matheus Santos Carneiro da Cunha,"M,F",90.0,manchester_united,1,0.0,0.0,FANTRAX_DETAILED,True
+06zxy,Benjamin Sesko,F,23.0,manchester_united,1,0.0,0.0,FANTRAX_DETAILED,True
+05oz3,James Trafford,G,90.0,leeds_united,1,0.0,0.0,FANTRAX_DETAILED,True
+0784y,Tarik Muharemovic,D,90.0,leeds_united,1,0.0,0.0,FANTRAX_DETAILED,True
+0521z,James Justin,"D,M",90.0,leeds_united,1,0.0,0.0,FANTRAX_DETAILED,True
+06zbx,Anton Stach,M,87.0,leeds_united,1,1.0,1.0,FANTRAX_DETAILED,True
+04lav,Ethan Ampadu,"D,M",90.0,leeds_united,1,0.0,0.0,FANTRAX_DETAILED,True
+070cj,Noah Okafor,F,71.0,leeds_united,1,1.0,1.0,FANTRAX_DETAILED,True
+049tq,Dominic Calvert-Lewin,F,77.0,leeds_united,1,1.0,1.0,FANTRAX_DETAILED,True
+0788g,Lukas Hornicek,G,90.0,newcastle_united,4,0.0,0.0,FANTRAX_DETAILED,True
+078ud,Amar Dedic,D,57.0,newcastle_united,4,0.0,0.0,FANTRAX_DETAILED,True
+0700p,Malick Thiaw,D,90.0,newcastle_united,4,0.0,0.0,FANTRAX_DETAILED,True
+05y9n,Lewis Hall,D,90.0,newcastle_united,4,0.0,0.0,FANTRAX_DETAILED,True
+05uor,Yoane Wissa,F,90.0,newcastle_united,4,0.0,0.0,FANTRAX_DETAILED,True
+04abn,Harvey Barnes,"M,F",90.0,newcastle_united,4,0.0,0.0,FANTRAX_DETAILED,True
+07942,Matias Fernandez-Pardo,F,57.0,newcastle_united,4,0.0,0.0,FANTRAX_DETAILED,True

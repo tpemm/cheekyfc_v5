@@ -567,7 +567,11 @@ def _compact_profile(ui: Any,row:pd.Series,events:pd.DataFrame,history:pd.DataFr
             ui.markdown('<div class="profile-card-title">Season Trend</div><div class="profile-card-copy">Current Fantrax observations</div>',unsafe_allow_html=True)
             if ownlog.empty:ui.info("No current appearance observation.")
             else:
-                recent=ownlog.sort_values(["fantrax_period","date"]).tail(5);scores=" · ".join(f"GW{int(g)} {p:g}" for g,p in recent[["fantrax_period","fantrax_points"]].itertuples(index=False,name=None))
+                recent=ownlog.sort_values(["fantrax_period","date"]).tail(5)
+                def trend_score(gameweek:object,points:object)->str:
+                    gw=pd.to_numeric(gameweek,errors="coerce");score=pd.to_numeric(points,errors="coerce")
+                    return f"GW{'—' if pd.isna(gw) else int(gw)} {'—' if pd.isna(score) else f'{score:g}'}"
+                scores=" · ".join(trend_score(g,p) for g,p in recent[["fantrax_period","fantrax_points"]].itertuples(index=False,name=None))
                 venue=ownlog.groupby("venue").fantrax_points.mean();home=venue.get("H",pd.NA);away=venue.get("A",pd.NA);total=pd.to_numeric(ownlog.fantrax_points,errors="coerce").sum(min_count=1);ghost=pd.to_numeric(ownlog.ghost_points,errors="coerce").sum(min_count=1)
                 shown=lambda value:"—" if pd.isna(value) else f"{value:.1f}"
                 ui.markdown(f'<div class="trend-stack"><div class="trend-item"><span>Last 5 Gameweeks</span><b>{scores}</b></div><div class="trend-item"><span>Home vs Away</span><b>H {shown(home)} · A {shown(away)}</b></div><div class="trend-item"><span>Points Breakdown ⓘ</span><b>Ghost {shown(ghost)} · Major {shown(total-ghost)}</b></div></div><div class="trend-note">{"Limited sample · " if len(ownlog)<3 else ""}Ghost may be a partial derived estimate.</div>',unsafe_allow_html=True)

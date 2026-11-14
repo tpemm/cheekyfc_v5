@@ -41,7 +41,12 @@ def build() -> tuple[pd.DataFrame,pd.DataFrame,pd.DataFrame]:
     clubs=load_clubs(ROOT/"data/reference/premier_league_clubs_2627.csv")
     sofa_path=ROOT/"data/raw/soccerdata/coverage_2627/sofascore/sofascore__read_schedule.csv"
     schedule_root=ROOT/"data/raw/footballdata_io/full_refresh/current_schedule"; schedule_files=discover_json_files(schedule_root,["matches_2627_page_*.json"])
-    if sofa_path.exists():
+    accepted_path=ROOT/"data/models/season_2627/team_matches_2627.csv"
+    accepted=pd.read_csv(accepted_path) if accepted_path.exists() else pd.DataFrame()
+    if "schedule_revision" in accepted:
+        # Rebuilding a foundation must never restore an older raw schedule snapshot.
+        matches=accepted
+    elif sofa_path.exists():
         matches=normalize_soccerdata_schedule(pd.read_csv(sofa_path),clubs,retrieved_at=datetime.fromtimestamp(sofa_path.stat().st_mtime,timezone.utc).isoformat())
         if not schedule_quality(matches,clubs)["complete_380"]: raise ValueError("Primary Sofascore cache is not complete")
     else:
@@ -49,7 +54,14 @@ def build() -> tuple[pd.DataFrame,pd.DataFrame,pd.DataFrame]:
         matches=canonicalize_matches(raw,clubs,retrieved_at="2026-08-19T00:00:00+00:00")
     periods=_validated_periods(_periods())
     valid=periods
-    matches=map_fantrax_periods(matches,valid)
+    mapped=map_fantrax_periods(matches,valid)
+    if 'schedule_state' in matches:
+        original=pd.to_numeric(matches.fantrax_period,errors='coerce')
+        candidate=pd.to_numeric(mapped.fantrax_period,errors='coerce')
+        if not (original.eq(candidate) | (original.isna() & candidate.isna())).all():
+            raise ValueError('Scoring windows changed: schedule synchronization required before fixture rebuild')
+    else:
+        matches=mapped
     fixtures=build_team_fixtures(matches)
     difficulty_path=ROOT/"data/analytics/draft/fixture_difficulty_2627.csv"
     if difficulty_path.exists():

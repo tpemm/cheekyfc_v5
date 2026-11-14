@@ -1,0 +1,113 @@
+{
+  "gameweeks": [
+    1,
+    2,
+    3
+  ],
+  "combinations": 36,
+  "actual_xi_points": 3664.0,
+  "optimal_xi_points": 4180.0,
+  "total_points_left": 516.0,
+  "average_points_left": 14.333333333333334,
+  "median_points_left": 12.5,
+  "maximum_points_left": 41.0,
+  "efficiency_reconciliation": "PASS",
+  "manager_totals": [
+    {
+      "manager_id": "2dxfjlk0mrp1z5vo",
+      "manager_display_name": "nhauptma",
+      "average_points_left": 17.833333333333332,
+      "total_points_left": 53.5,
+      "average_efficiency": 82.18346965658793,
+      "gameweeks_analyzed": 3
+    },
+    {
+      "manager_id": "61fz0pmkmrp1z5vo",
+      "manager_display_name": "wmuck1 \ud83e\udd21",
+      "average_points_left": 19.166666666666668,
+      "total_points_left": 57.5,
+      "average_efficiency": 82.12521962245422,
+      "gameweeks_analyzed": 3
+    },
+    {
+      "manager_id": "acjx0vg4mrp1z5vo",
+      "manager_display_name": "yudesh",
+      "average_points_left": 0.8333333333333334,
+      "total_points_left": 2.5,
+      "average_efficiency": 98.9518848457396,
+      "gameweeks_analyzed": 3
+    },
+    {
+      "manager_id": "aup99ojzmrp1z5vp",
+      "manager_display_name": "The Facerockers",
+      "average_points_left": 12.5,
+      "total_points_left": 37.5,
+      "average_efficiency": 89.41912354628285,
+      "gameweeks_analyzed": 3
+    },
+    {
+      "manager_id": "ayk8m85amrp1z5vo",
+      "manager_display_name": "Up the Arse-nal",
+      "average_points_left": 17.0,
+      "total_points_left": 51.0,
+      "average_efficiency": 86.48503780597207,
+      "gameweeks_analyzed": 3
+    },
+    {
+      "manager_id": "cjn4stydmrp1z5vp",
+      "manager_display_name": "Robertske",
+      "average_points_left": 22.5,
+      "total_points_left": 67.5,
+      "average_efficiency": 81.8861927973289,
+      "gameweeks_analyzed": 3
+    },
+    {
+      "manager_id": "h1vdt8ynmrp1z5vp",
+      "manager_display_name": "Pot Splashers",
+      "average_points_left": 7.333333333333333,
+      "total_points_left": 22.0,
+      "average_efficiency": 93.57486638911034,
+      "gameweeks_analyzed": 3
+    },
+    {
+      "manager_id": "h2e8dn5dmrp1z5vp",
+      "manager_display_name": "Berkshire\u2019s Club",
+      "average_points_left": 20.666666666666668,
+      "total_points_left": 62.0,
+      "average_efficiency": 81.30390204937389,
+      "gameweeks_analyzed": 3
+    },
+    {
+      "manager_id": "hpsurdtbmrp1z5vo",
+      "manager_display_name": "GVand35",
+      "average_points_left": 17.666666666666668,
+      "total_points_left": 53.0,
+      "average_efficiency": 86.00585224859584,
+      "gameweeks_analyzed": 3
+    },
+    {
+      "manager_id": "qwkltl98mrp1z5vp",
+      "manager_display_name": "epatel3",
+      "average_points_left": 20.166666666666668,
+      "total_points_left": 60.5,
+      "average_efficiency": 82.03422520170132,
+      "gameweeks_analyzed": 3
+    },
+    {
+      "manager_id": "rx9bjhp3mrp1z5vo",
+      "manager_display_name": "KindComet \ud83e\udd21",
+      "average_points_left": 8.666666666666666,
+      "total_points_left": 26.0,
+      "average_efficiency": 91.42338124989921,
+      "gameweeks_analyzed": 3
+    },
+    {
+      "manager_id": "w2mnqywumrp1z5vp",
+      "manager_display_name": "tpem",
+      "average_points_left": 7.666666666666667,
+      "total_points_left": 23.0,
+      "average_efficiency": 93.78756379641335,
+      "gameweeks_analyzed": 3
+    }
+  ]
+}

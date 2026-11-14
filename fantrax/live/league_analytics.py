@@ -62,6 +62,11 @@ def league_highlights(weeks:pd.DataFrame,matchups:pd.DataFrame)->list[dict[str,A
     score="fantasy_points" if "fantasy_points" in complete else "total_score";latest_period=complete["period"].max();latest=complete[complete["period"].eq(latest_period)];scores=pd.to_numeric(latest[score],errors="coerce")
     high=latest.loc[scores.idxmax()];low=latest.loc[scores.idxmin()];manager_key="manager_name" if "manager_name" in latest else "manager"
     result=[{"label":"Manager of the Week","value":high.get(manager_key),"detail":f"GW {int(latest_period)} \u00b7 {high.get(score):.1f} pts"},{"label":"Weekly Jester","value":low.get(manager_key),"detail":f"GW {int(latest_period)} \u00b7 {low.get(score):.1f} pts"},{"label":"Highest Score","value":high.get(manager_key),"detail":f"GW{int(latest_period)} \u00b7 {high.get(score):.1f} pts"},{"label":"Lowest Score","value":low.get(manager_key),"detail":f"GW{int(latest_period)} \u00b7 {low.get(score):.1f} pts"}]
+    # Season records span every included completed week; weekly awards stay latest-only.
+    season_scores=pd.to_numeric(complete[score],errors="coerce")
+    for label,row in (("Highest Score",complete.loc[season_scores.idxmax()]),("Lowest Score",complete.loc[season_scores.idxmin()])):
+        record=next(item for item in result if item["label"]==label)
+        record.update(value=row.get(manager_key),detail=f"GW{int(row['period'])} \u00b7 {row.get(score):.1f} pts")
     if not games.empty:
         closest=games.loc[games["margin"].idxmin()];blowout=games.loc[games["margin"].idxmax()]
         def matchup(row:pd.Series)->tuple[str,str]:

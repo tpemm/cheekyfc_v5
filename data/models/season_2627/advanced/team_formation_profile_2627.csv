@@ -23,8 +23,6 @@ soccerdata:sofascore:16363252,2026-08-28,crystal_palace,manchester_city,H,mgr:69
 soccerdata:sofascore:16363252,2026-08-28,manchester_city,crystal_palace,A,mgr:dc01d928d84f,Enzo Maresca,4231,1,1.0
 soccerdata:sofascore:16363254,2026-08-29,liverpool,nottingham_forest,H,mgr:b4b8eecb310f,Andoni Iraola,4231,1,1.0
 soccerdata:sofascore:16363254,2026-08-29,nottingham_forest,liverpool,A,mgr:1058459b93f2,Oliver Glasner,3421,1,1.0
-soccerdata:sofascore:16363245,2026-08-29,aston_villa,arsenal,H,mgr:dcdf2dffc0c2,Unai Emery,4231,1,1.0
-soccerdata:sofascore:16363245,2026-08-29,arsenal,aston_villa,A,mgr:5fdd2f365fdc,Mikel Arteta,4231,1,1.0
 soccerdata:sofascore:16363247,2026-08-29,afc_bournemouth,everton,H,mgr:6fe0e0af19e4,Marco Rose,4231,1,1.0
 soccerdata:sofascore:16363247,2026-08-29,everton,afc_bournemouth,A,mgr:84316c036a2d,David Moyes,4231,1,1.0
 soccerdata:sofascore:16363250,2026-08-29,coventry_city,hull_city,H,mgr:fb84c76f2aab,Frank Lampard,4231,1,1.0
@@ -39,6 +37,8 @@ soccerdata:sofascore:16363266,2026-08-30,leeds_united,brentford,H,mgr:fa5d385e34
 soccerdata:sofascore:16363266,2026-08-30,brentford,leeds_united,A,mgr:5f487ee40c90,Keith Andrews,4231,1,1.0
 soccerdata:sofascore:16363253,2026-08-30,manchester_united,ipswich_town,H,mgr:3aa905054daf,Michael Carrick,4231,1,1.0
 soccerdata:sofascore:16363253,2026-08-30,ipswich_town,manchester_united,A,mgr:2e016582b3f8,Gary O'Neil,4231,1,1.0
+soccerdata:sofascore:16363245,2026-08-31,aston_villa,arsenal,H,mgr:dcdf2dffc0c2,Unai Emery,4231,1,1.0
+soccerdata:sofascore:16363245,2026-08-31,arsenal,aston_villa,A,mgr:5fdd2f365fdc,Mikel Arteta,4231,1,1.0
 soccerdata:sofascore:16363261,2026-09-04,ipswich_town,liverpool,H,mgr:2e016582b3f8,Gary O'Neil,4231,1,1.0
 soccerdata:sofascore:16363261,2026-09-04,liverpool,ipswich_town,A,mgr:b4b8eecb310f,Andoni Iraola,4231,1,1.0
 soccerdata:sofascore:16363637,2026-09-05,newcastle_united,afc_bournemouth,H,mgr:bdab23b1e545,Matthias Jaissle,4231,1,1.0
@@ -59,3 +59,143 @@ soccerdata:sofascore:16363259,2026-09-06,everton,manchester_united,H,mgr:84316c0
 soccerdata:sofascore:16363259,2026-09-06,manchester_united,everton,A,mgr:3aa905054daf,Michael Carrick,4231,1,1.0
 soccerdata:sofascore:16363257,2026-09-06,arsenal,chelsea,H,mgr:5fdd2f365fdc,Mikel Arteta,4231,1,1.0
 soccerdata:sofascore:16363257,2026-09-06,chelsea,arsenal,A,mgr:84bddcc0c0d7,Xabi Alonso,3421,1,1.0
+soccerdata:sofascore:16363264,2026-09-12,liverpool,fulham,H,mgr:b4b8eecb310f,Andoni Iraola,4231,1,1.0
+soccerdata:sofascore:16363264,2026-09-12,fulham,liverpool,A,mgr:c4ccacd3c126,Álvaro Arbeloa,4231,1,1.0
+soccerdata:sofascore:16363639,2026-09-12,aston_villa,nottingham_forest,H,mgr:dcdf2dffc0c2,Unai Emery,4231,1,1.0
+soccerdata:sofascore:16363639,2026-09-12,nottingham_forest,aston_villa,A,mgr:1058459b93f2,Oliver Glasner,3421,1,1.0
+soccerdata:sofascore:16363640,2026-09-12,afc_bournemouth,brentford,H,mgr:6fe0e0af19e4,Marco Rose,4231,1,1.0
+soccerdata:sofascore:16363640,2026-09-12,brentford,afc_bournemouth,A,mgr:5f487ee40c90,Keith Andrews,4231,1,1.0
+soccerdata:sofascore:16363641,2026-09-12,chelsea,hull_city,H,mgr:84bddcc0c0d7,Xabi Alonso,4231,1,1.0
+soccerdata:sofascore:16363641,2026-09-12,hull_city,chelsea,A,mgr:9f4440ec2ca8,Sergej Jakirovic,541,1,1.0
+soccerdata:sofascore:16363643,2026-09-12,crystal_palace,ipswich_town,H,mgr:698607e509b7,Pierre Sage,3421,1,1.0
+soccerdata:sofascore:16363643,2026-09-12,ipswich_town,crystal_palace,A,mgr:2e016582b3f8,Gary O'Neil,4231,1,1.0
+soccerdata:sofascore:16363647,2026-09-12,tottenham_hotspur,everton,H,mgr:b283d24885e5,Roberto De Zerbi,4231,1,1.0
+soccerdata:sofascore:16363647,2026-09-12,everton,tottenham_hotspur,A,mgr:84316c036a2d,David Moyes,4141,1,1.0
+soccerdata:sofascore:16363646,2026-09-12,sunderland,arsenal,H,mgr:1a031e232e88,Régis Le Bris,4231,1,1.0
+soccerdata:sofascore:16363646,2026-09-12,arsenal,sunderland,A,mgr:5fdd2f365fdc,Mikel Arteta,4231,1,1.0
+soccerdata:sofascore:16363642,2026-09-13,coventry_city,brighton_hove_albion,H,mgr:fb84c76f2aab,Frank Lampard,3421,1,1.0
+soccerdata:sofascore:16363642,2026-09-13,brighton_hove_albion,coventry_city,A,mgr:dfda8206a0e2,Fabian Hürzeler,4231,1,1.0
+soccerdata:sofascore:16363645,2026-09-13,manchester_united,manchester_city,H,mgr:3aa905054daf,Michael Carrick,4231,1,1.0
+soccerdata:sofascore:16363645,2026-09-13,manchester_city,manchester_united,A,mgr:dc01d928d84f,Enzo Maresca,4231,1,1.0
+soccerdata:sofascore:16363644,2026-09-14,leeds_united,newcastle_united,H,mgr:fa5d385e34dc,Daniel Farke,352,1,1.0
+soccerdata:sofascore:16363644,2026-09-14,newcastle_united,leeds_united,A,mgr:bdab23b1e545,Matthias Jaissle,4231,1,1.0
+soccerdata:sofascore:16363649,2026-09-18,brentford,chelsea,H,mgr:5f487ee40c90,Keith Andrews,4231,1,1.0
+soccerdata:sofascore:16363649,2026-09-18,chelsea,brentford,A,mgr:84bddcc0c0d7,Xabi Alonso,3421,1,1.0
+soccerdata:sofascore:16363870,2026-09-19,tottenham_hotspur,aston_villa,H,mgr:b283d24885e5,Roberto De Zerbi,4231,1,1.0
+soccerdata:sofascore:16363870,2026-09-19,aston_villa,tottenham_hotspur,A,mgr:dcdf2dffc0c2,Unai Emery,4231,1,1.0
+soccerdata:sofascore:16363650,2026-09-19,brighton_hove_albion,arsenal,H,mgr:dfda8206a0e2,Fabian Hürzeler,4231,1,1.0
+soccerdata:sofascore:16363650,2026-09-19,arsenal,brighton_hove_albion,A,mgr:5fdd2f365fdc,Mikel Arteta,4231,1,1.0
+soccerdata:sofascore:16363651,2026-09-19,everton,ipswich_town,H,mgr:84316c036a2d,David Moyes,4231,1,1.0
+soccerdata:sofascore:16363651,2026-09-19,ipswich_town,everton,A,mgr:2e016582b3f8,Gary O'Neil,4231,1,1.0
+soccerdata:sofascore:16363868,2026-09-19,newcastle_united,hull_city,H,mgr:bdab23b1e545,Matthias Jaissle,4231,1,1.0
+soccerdata:sofascore:16363868,2026-09-19,hull_city,newcastle_united,A,mgr:9f4440ec2ca8,Sergej Jakirovic,541,1,1.0
+soccerdata:sofascore:16363869,2026-09-19,nottingham_forest,coventry_city,H,mgr:1058459b93f2,Oliver Glasner,3421,1,1.0
+soccerdata:sofascore:16363869,2026-09-19,coventry_city,nottingham_forest,A,mgr:fb84c76f2aab,Frank Lampard,3421,1,1.0
+soccerdata:sofascore:16363648,2026-09-20,afc_bournemouth,liverpool,H,mgr:6fe0e0af19e4,Marco Rose,4231,1,1.0
+soccerdata:sofascore:16363648,2026-09-20,liverpool,afc_bournemouth,A,mgr:b4b8eecb310f,Andoni Iraola,4231,1,1.0
+soccerdata:sofascore:16363866,2026-09-20,leeds_united,crystal_palace,H,mgr:fa5d385e34dc,Daniel Farke,3421,1,1.0
+soccerdata:sofascore:16363866,2026-09-20,crystal_palace,leeds_united,A,mgr:698607e509b7,Pierre Sage,3421,1,1.0
+soccerdata:sofascore:16363867,2026-09-20,manchester_city,sunderland,H,mgr:dc01d928d84f,Enzo Maresca,4231,1,1.0
+soccerdata:sofascore:16363867,2026-09-20,sunderland,manchester_city,A,mgr:1a031e232e88,Régis Le Bris,4231,1,1.0
+soccerdata:sofascore:16363652,2026-09-20,fulham,manchester_united,H,mgr:c4ccacd3c126,Álvaro Arbeloa,4231,1,1.0
+soccerdata:sofascore:16363652,2026-09-20,manchester_united,fulham,A,mgr:3aa905054daf,Michael Carrick,4231,1,1.0
+soccerdata:sofascore:16363871,2026-10-10,arsenal,leeds_united,H,mgr:5fdd2f365fdc,Mikel Arteta,4231,1,1.0
+soccerdata:sofascore:16363871,2026-10-10,leeds_united,arsenal,A,mgr:fa5d385e34dc,Daniel Farke,3421,1,1.0
+soccerdata:sofascore:16363872,2026-10-10,aston_villa,brentford,H,mgr:dcdf2dffc0c2,Unai Emery,4231,1,1.0
+soccerdata:sofascore:16363872,2026-10-10,brentford,aston_villa,A,mgr:5f487ee40c90,Keith Andrews,4231,1,1.0
+soccerdata:sofascore:16363873,2026-10-10,chelsea,afc_bournemouth,H,mgr:84bddcc0c0d7,Xabi Alonso,4231,1,1.0
+soccerdata:sofascore:16363873,2026-10-10,afc_bournemouth,chelsea,A,mgr:6fe0e0af19e4,Marco Rose,4231,1,1.0
+soccerdata:sofascore:16363877,2026-10-10,ipswich_town,fulham,H,mgr:2e016582b3f8,Gary O'Neil,4231,1,1.0
+soccerdata:sofascore:16363877,2026-10-10,fulham,ipswich_town,A,mgr:c4ccacd3c126,Álvaro Arbeloa,4231,1,1.0
+soccerdata:sofascore:16363880,2026-10-10,sunderland,brighton_hove_albion,H,mgr:1a031e232e88,Régis Le Bris,4231,1,1.0
+soccerdata:sofascore:16363880,2026-10-10,brighton_hove_albion,sunderland,A,mgr:dfda8206a0e2,Fabian Hürzeler,4231,1,1.0
+soccerdata:sofascore:16363879,2026-10-10,manchester_united,tottenham_hotspur,H,mgr:3aa905054daf,Michael Carrick,4231,1,1.0
+soccerdata:sofascore:16363879,2026-10-10,tottenham_hotspur,manchester_united,A,mgr:b283d24885e5,Roberto De Zerbi,4231,1,1.0
+soccerdata:sofascore:16363875,2026-10-11,crystal_palace,nottingham_forest,H,mgr:698607e509b7,Pierre Sage,3421,1,1.0
+soccerdata:sofascore:16363875,2026-10-11,nottingham_forest,crystal_palace,A,mgr:1058459b93f2,Oliver Glasner,3421,1,1.0
+soccerdata:sofascore:16363876,2026-10-11,hull_city,everton,H,mgr:9f4440ec2ca8,Sergej Jakirovic,541,1,1.0
+soccerdata:sofascore:16363876,2026-10-11,everton,hull_city,A,mgr:84316c036a2d,David Moyes,4231,1,1.0
+soccerdata:sofascore:16363878,2026-10-11,liverpool,manchester_city,H,mgr:b4b8eecb310f,Andoni Iraola,4231,1,1.0
+soccerdata:sofascore:16363878,2026-10-11,manchester_city,liverpool,A,mgr:dc01d928d84f,Enzo Maresca,4231,1,1.0
+soccerdata:sofascore:16363874,2026-10-12,coventry_city,newcastle_united,H,mgr:fb84c76f2aab,Frank Lampard,4231,1,1.0
+soccerdata:sofascore:16363874,2026-10-12,newcastle_united,coventry_city,A,mgr:bdab23b1e545,Matthias Jaissle,4231,1,1.0
+soccerdata:sofascore:16363884,2026-10-17,everton,chelsea,H,mgr:84316c036a2d,David Moyes,4231,1,1.0
+soccerdata:sofascore:16363884,2026-10-17,chelsea,everton,A,mgr:84bddcc0c0d7,Xabi Alonso,4231,1,1.0
+soccerdata:sofascore:16363882,2026-10-17,brentford,liverpool,H,mgr:5f487ee40c90,Keith Andrews,4231,1,1.0
+soccerdata:sofascore:16363882,2026-10-17,liverpool,brentford,A,mgr:b4b8eecb310f,Andoni Iraola,4231,1,1.0
+soccerdata:sofascore:16363885,2026-10-17,fulham,hull_city,H,mgr:c4ccacd3c126,Álvaro Arbeloa,4231,1,1.0
+soccerdata:sofascore:16363885,2026-10-17,hull_city,fulham,A,mgr:9f4440ec2ca8,Sergej Jakirovic,541,1,1.0
+soccerdata:sofascore:16363887,2026-10-17,manchester_city,ipswich_town,H,mgr:dc01d928d84f,Enzo Maresca,4231,1,1.0
+soccerdata:sofascore:16363887,2026-10-17,ipswich_town,manchester_city,A,mgr:2e016582b3f8,Gary O'Neil,3421,1,1.0
+soccerdata:sofascore:16363888,2026-10-17,newcastle_united,aston_villa,H,mgr:bdab23b1e545,Matthias Jaissle,4231,1,1.0
+soccerdata:sofascore:16363888,2026-10-17,aston_villa,newcastle_united,A,mgr:dcdf2dffc0c2,Unai Emery,4231,1,1.0
+soccerdata:sofascore:16363881,2026-10-18,afc_bournemouth,sunderland,H,mgr:6fe0e0af19e4,Marco Rose,4141,1,1.0
+soccerdata:sofascore:16363881,2026-10-18,sunderland,afc_bournemouth,A,mgr:1a031e232e88,Régis Le Bris,4231,1,1.0
+soccerdata:sofascore:16363883,2026-10-18,brighton_hove_albion,crystal_palace,H,mgr:dfda8206a0e2,Fabian Hürzeler,4231,1,1.0
+soccerdata:sofascore:16363883,2026-10-18,crystal_palace,brighton_hove_albion,A,mgr:698607e509b7,Pierre Sage,3421,1,1.0
+soccerdata:sofascore:16363886,2026-10-18,leeds_united,manchester_united,H,mgr:fa5d385e34dc,Daniel Farke,3421,1,1.0
+soccerdata:sofascore:16363886,2026-10-18,manchester_united,leeds_united,A,mgr:3aa905054daf,Michael Carrick,4231,1,1.0
+soccerdata:sofascore:16363889,2026-10-18,nottingham_forest,arsenal,H,mgr:1058459b93f2,Oliver Glasner,3421,1,1.0
+soccerdata:sofascore:16363889,2026-10-18,arsenal,nottingham_forest,A,mgr:5fdd2f365fdc,Mikel Arteta,4231,1,1.0
+soccerdata:sofascore:16363890,2026-10-19,tottenham_hotspur,coventry_city,H,mgr:b283d24885e5,Roberto De Zerbi,3142,1,1.0
+soccerdata:sofascore:16363890,2026-10-19,coventry_city,tottenham_hotspur,A,mgr:fb84c76f2aab,Frank Lampard,4231,1,1.0
+soccerdata:sofascore:16363897,2026-10-23,ipswich_town,nottingham_forest,H,mgr:2e016582b3f8,Gary O'Neil,4231,1,1.0
+soccerdata:sofascore:16363897,2026-10-23,nottingham_forest,ipswich_town,A,mgr:1058459b93f2,Oliver Glasner,3421,1,1.0
+soccerdata:sofascore:16363892,2026-10-24,aston_villa,manchester_city,H,mgr:dcdf2dffc0c2,Unai Emery,4231,1,1.0
+soccerdata:sofascore:16363892,2026-10-24,manchester_city,aston_villa,A,mgr:dc01d928d84f,Enzo Maresca,4231,1,1.0
+soccerdata:sofascore:16363891,2026-10-24,arsenal,everton,H,mgr:5fdd2f365fdc,Mikel Arteta,4231,1,1.0
+soccerdata:sofascore:16363891,2026-10-24,everton,arsenal,A,mgr:84316c036a2d,David Moyes,4231,1,1.0
+soccerdata:sofascore:16363894,2026-10-24,coventry_city,fulham,H,mgr:fb84c76f2aab,Frank Lampard,4231,1,1.0
+soccerdata:sofascore:16363894,2026-10-24,fulham,coventry_city,A,mgr:c4ccacd3c126,Álvaro Arbeloa,4231,1,1.0
+soccerdata:sofascore:16363893,2026-10-24,chelsea,tottenham_hotspur,H,mgr:84bddcc0c0d7,Xabi Alonso,4231,1,1.0
+soccerdata:sofascore:16363893,2026-10-24,tottenham_hotspur,chelsea,A,mgr:b283d24885e5,Roberto De Zerbi,4231,1,1.0
+soccerdata:sofascore:16363895,2026-10-25,crystal_palace,newcastle_united,H,mgr:698607e509b7,Pierre Sage,3421,1,1.0
+soccerdata:sofascore:16363895,2026-10-25,newcastle_united,crystal_palace,A,mgr:bdab23b1e545,Matthias Jaissle,4231,1,1.0
+soccerdata:sofascore:16363896,2026-10-25,hull_city,brentford,H,mgr:9f4440ec2ca8,Sergej Jakirovic,541,1,1.0
+soccerdata:sofascore:16363896,2026-10-25,brentford,hull_city,A,mgr:5f487ee40c90,Keith Andrews,4231,1,1.0
+soccerdata:sofascore:16363898,2026-10-25,liverpool,brighton_hove_albion,H,mgr:b4b8eecb310f,Andoni Iraola,4231,1,1.0
+soccerdata:sofascore:16363898,2026-10-25,brighton_hove_albion,liverpool,A,mgr:dfda8206a0e2,Fabian Hürzeler,4231,1,1.0
+soccerdata:sofascore:16363899,2026-10-25,manchester_united,afc_bournemouth,H,mgr:3aa905054daf,Michael Carrick,4231,1,1.0
+soccerdata:sofascore:16363899,2026-10-25,afc_bournemouth,manchester_united,A,mgr:6fe0e0af19e4,Marco Rose,4231,1,1.0
+soccerdata:sofascore:16363900,2026-10-25,sunderland,leeds_united,H,mgr:1a031e232e88,Régis Le Bris,4231,1,1.0
+soccerdata:sofascore:16363900,2026-10-25,leeds_united,sunderland,A,mgr:fa5d385e34dc,Daniel Farke,3421,1,1.0
+soccerdata:sofascore:16363904,2026-10-31,chelsea,manchester_united,H,mgr:84bddcc0c0d7,Xabi Alonso,4231,1,1.0
+soccerdata:sofascore:16363904,2026-10-31,manchester_united,chelsea,A,mgr:3aa905054daf,Michael Carrick,4231,1,1.0
+soccerdata:sofascore:16363902,2026-10-31,afc_bournemouth,leeds_united,H,mgr:6fe0e0af19e4,Marco Rose,4231,1,1.0
+soccerdata:sofascore:16363902,2026-10-31,leeds_united,afc_bournemouth,A,mgr:fa5d385e34dc,Daniel Farke,3421,1,1.0
+soccerdata:sofascore:16363903,2026-10-31,brentford,nottingham_forest,H,mgr:5f487ee40c90,Keith Andrews,433,1,1.0
+soccerdata:sofascore:16363903,2026-10-31,nottingham_forest,brentford,A,mgr:1058459b93f2,Oliver Glasner,3421,1,1.0
+soccerdata:sofascore:16363905,2026-10-31,coventry_city,sunderland,H,mgr:fb84c76f2aab,Frank Lampard,4231,1,1.0
+soccerdata:sofascore:16363905,2026-10-31,sunderland,coventry_city,A,mgr:1a031e232e88,Régis Le Bris,4231,1,1.0
+soccerdata:sofascore:16363906,2026-10-31,hull_city,ipswich_town,H,mgr:9f4440ec2ca8,Sergej Jakirovic,541,1,1.0
+soccerdata:sofascore:16363906,2026-10-31,ipswich_town,hull_city,A,mgr:2e016582b3f8,Gary O'Neil,4231,1,1.0
+soccerdata:sofascore:16363908,2026-10-31,manchester_city,brighton_hove_albion,H,mgr:dc01d928d84f,Enzo Maresca,433,1,1.0
+soccerdata:sofascore:16363908,2026-10-31,brighton_hove_albion,manchester_city,A,mgr:dfda8206a0e2,Fabian Hürzeler,4231,1,1.0
+soccerdata:sofascore:16363910,2026-10-31,tottenham_hotspur,crystal_palace,H,mgr:b283d24885e5,Roberto De Zerbi,4231,1,1.0
+soccerdata:sofascore:16363910,2026-10-31,crystal_palace,tottenham_hotspur,A,mgr:698607e509b7,Pierre Sage,3421,1,1.0
+soccerdata:sofascore:16363901,2026-10-31,aston_villa,fulham,H,mgr:dcdf2dffc0c2,Unai Emery,4231,1,1.0
+soccerdata:sofascore:16363901,2026-10-31,fulham,aston_villa,A,mgr:c4ccacd3c126,Álvaro Arbeloa,4231,1,1.0
+soccerdata:sofascore:16363907,2026-11-01,liverpool,arsenal,H,mgr:b4b8eecb310f,Andoni Iraola,4231,1,1.0
+soccerdata:sofascore:16363907,2026-11-01,arsenal,liverpool,A,mgr:5fdd2f365fdc,Mikel Arteta,4231,1,1.0
+soccerdata:sofascore:16363909,2026-11-02,newcastle_united,everton,H,mgr:bdab23b1e545,Matthias Jaissle,4231,1,1.0
+soccerdata:sofascore:16363909,2026-11-02,everton,newcastle_united,A,mgr:84316c036a2d,David Moyes,4231,1,1.0
+soccerdata:sofascore:16363914,2026-11-06,everton,coventry_city,H,mgr:84316c036a2d,David Moyes,4231,1,1.0
+soccerdata:sofascore:16363914,2026-11-06,coventry_city,everton,A,mgr:fb84c76f2aab,Frank Lampard,4231,1,1.0
+soccerdata:sofascore:16363917,2026-11-07,leeds_united,tottenham_hotspur,H,mgr:fa5d385e34dc,Daniel Farke,3421,1,1.0
+soccerdata:sofascore:16363917,2026-11-07,tottenham_hotspur,leeds_united,A,mgr:b283d24885e5,Roberto De Zerbi,433,1,1.0
+soccerdata:sofascore:16363911,2026-11-07,arsenal,hull_city,H,mgr:5fdd2f365fdc,Mikel Arteta,4231,1,1.0
+soccerdata:sofascore:16363911,2026-11-07,hull_city,arsenal,A,mgr:9f4440ec2ca8,Sergej Jakirovic,532,1,1.0
+soccerdata:sofascore:16363915,2026-11-07,fulham,newcastle_united,H,mgr:c4ccacd3c126,Álvaro Arbeloa,4231,1,1.0
+soccerdata:sofascore:16363915,2026-11-07,newcastle_united,fulham,A,mgr:bdab23b1e545,Matthias Jaissle,4231,1,1.0
+soccerdata:sofascore:16363919,2026-11-07,nottingham_forest,manchester_city,H,mgr:1058459b93f2,Oliver Glasner,3421,1,1.0
+soccerdata:sofascore:16363919,2026-11-07,manchester_city,nottingham_forest,A,mgr:dc01d928d84f,Enzo Maresca,4231,1,1.0
+soccerdata:sofascore:16363912,2026-11-08,brighton_hove_albion,brentford,H,mgr:dfda8206a0e2,Fabian Hürzeler,4231,1,1.0
+soccerdata:sofascore:16363912,2026-11-08,brentford,brighton_hove_albion,A,mgr:5f487ee40c90,Keith Andrews,442,1,1.0
+soccerdata:sofascore:16363913,2026-11-08,crystal_palace,liverpool,H,mgr:698607e509b7,Pierre Sage,3421,1,1.0
+soccerdata:sofascore:16363913,2026-11-08,liverpool,crystal_palace,A,mgr:b4b8eecb310f,Andoni Iraola,4231,1,1.0
+soccerdata:sofascore:16363916,2026-11-08,ipswich_town,afc_bournemouth,H,mgr:2e016582b3f8,Gary O'Neil,4231,1,1.0
+soccerdata:sofascore:16363916,2026-11-08,afc_bournemouth,ipswich_town,A,mgr:6fe0e0af19e4,Marco Rose,4231,1,1.0
+soccerdata:sofascore:16363920,2026-11-08,sunderland,chelsea,H,mgr:1a031e232e88,Régis Le Bris,4231,1,1.0
+soccerdata:sofascore:16363920,2026-11-08,chelsea,sunderland,A,mgr:84bddcc0c0d7,Xabi Alonso,4321,1,1.0
+soccerdata:sofascore:16363918,2026-11-08,manchester_united,aston_villa,H,mgr:3aa905054daf,Michael Carrick,4231,1,1.0
+soccerdata:sofascore:16363918,2026-11-08,aston_villa,manchester_united,A,mgr:dcdf2dffc0c2,Unai Emery,4231,1,1.0

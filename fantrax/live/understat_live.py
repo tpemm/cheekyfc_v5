@@ -53,7 +53,11 @@ def build_understat_match_products(
     sched["home_club_id"]=sched["home_team"].map(lambda x: aliases.get(_team_key(x)))
     sched["away_club_id"]=sched["away_team"].map(lambda x: aliases.get(_team_key(x)))
     sched["date"]=pd.to_datetime(sched["kickoff_datetime"],errors="coerce",utc=True).dt.strftime("%Y-%m-%d")
-    fixtures=fixture_manifest[["canonical_match_id","date","home_club_id","away_club_id"]].copy()
+    canonical=fixture_manifest.rename(columns={"match_id":"canonical_match_id"}) if "canonical_match_id" not in fixture_manifest else fixture_manifest
+    if "fantrax_period" not in canonical:
+        raise ValueError("Canonical fixture scoring periods are required")
+    if canonical.canonical_match_id.duplicated().any():raise ValueError("Duplicate canonical match identity")
+    fixtures=canonical[["canonical_match_id","date","home_club_id","away_club_id"]].copy()
     fixtures["date"]=pd.to_datetime(fixtures["date"],errors="coerce").dt.strftime("%Y-%m-%d")
     identity=sched.merge(fixtures,on=["date","home_club_id","away_club_id"],how="left",validate="one_to_one")
     unresolved=identity["canonical_match_id"].isna()
@@ -69,7 +73,7 @@ def build_understat_match_products(
     home=sched[["game_id","gameweek","date","home_club_id","away_club_id","home_xg","away_xg"]].rename(columns={"home_club_id":"canonical_club_id","away_club_id":"opponent_id","home_xg":"xg","away_xg":"xga"}).assign(venue="HOME")
     away=sched[["game_id","gameweek","date","home_club_id","away_club_id","home_xg","away_xg"]].rename(columns={"away_club_id":"canonical_club_id","home_club_id":"opponent_id","away_xg":"xg","home_xg":"xga"}).assign(venue="AWAY")
     team=pd.concat([home,away],ignore_index=True).merge(identity[["understat_match_id","canonical_match_id"]],left_on="game_id",right_on="understat_match_id",how="left",validate="many_to_one")
-    team["season_id"]=season_id;team["period"]=pd.to_numeric(team["gameweek"],errors="coerce").astype("Int64");team["source"]="understat";team["retrieved_at"]=retrieved_at
+    team["season_id"]=season_id;team["period"]=pd.to_numeric(team.canonical_match_id.map(canonical.set_index("canonical_match_id").fantrax_period),errors="coerce").astype("Int64");team["source"]="understat";team["retrieved_at"]=retrieved_at
     team=team[["season_id","period","canonical_match_id","understat_match_id","canonical_club_id","opponent_id","date","venue","xg","xga","source","retrieved_at"]]
 
     players=player_matches.copy()
@@ -79,12 +83,24 @@ def build_understat_match_products(
     reg["understat_player_id"]=pd.to_numeric(reg["understat_player_id"],errors="coerce").astype("Int64").astype("string")
     reg=reg.dropna(subset=["understat_player_id"]).drop_duplicates("understat_player_id",keep=False)
     players=players.merge(reg,on="understat_player_id",how="left",validate="many_to_one")
-    players=players.merge(team[["understat_match_id","canonical_match_id","canonical_club_id","opponent_id","date","venue","period"]],left_on=["understat_match_id",players["team_name"].map(lambda x: aliases.get(_team_key(x)))],right_on=["understat_match_id","canonical_club_id"],how="left",validate="many_to_one")
+    # Match-roster IDs, not season affiliation, determine historical perspective.
+    side_ids=pd.concat([
+        sched[["game_id","home_team_id"]].rename(columns={"home_team_id":"_match_team_id"}).assign(venue="HOME"),
+        sched[["game_id","away_team_id"]].rename(columns={"away_team_id":"_match_team_id"}).assign(venue="AWAY"),
+    ],ignore_index=True).rename(columns={"game_id":"understat_match_id"})
+    for column in ("understat_match_id","_match_team_id"):
+        side_ids[column]=pd.to_numeric(side_ids[column],errors="coerce").astype("Int64")
+    perspectives=team.merge(side_ids,on=["understat_match_id","venue"],validate="one_to_one")
+    perspectives=perspectives.dropna(subset=["understat_match_id","_match_team_id"])
+    players["_match_team_id"]=pd.to_numeric(players["team_id"],errors="coerce").astype("Int64")
+    players=players.merge(perspectives[["understat_match_id","_match_team_id","canonical_match_id","canonical_club_id","opponent_id","date","venue","period"]],on=["understat_match_id","_match_team_id"],how="left",validate="many_to_one",indicator="_match_assignment")
+    assignment_quality={"match_team_mismatch":int(players._match_assignment.eq("left_only").sum())}
     players["canonical_player_id"]=players["registry_player_id"]
     players["identity_status"]=players["canonical_player_id"].notna().map({True:"RESOLVED_EXACT_ID",False:"UNRESOLVED"})
     for metric in ("minutes","goals","assists","shots","key_passes","xg","xa"): players[metric]=pd.to_numeric(players.get(metric),errors="coerce")
     players["xgi"]=players["xg"]+players["xa"];players["season_id"]=season_id;players["source"]="understat";players["retrieved_at"]=retrieved_at
     players=players.reindex(columns=UNDERSTAT_PLAYER_MATCH_COLUMNS)
+    players.attrs["assignment_quality"]=assignment_quality
     unresolved=players.loc[players.identity_status.eq("UNRESOLVED"),["understat_player_id","player_name","canonical_club_id"]].drop_duplicates()
     unresolved["reason"]="No exact Understat ID in Player Registry"
     return identity,players,team,unresolved
@@ -128,7 +144,7 @@ def normalize_understat_matches(matches: pd.DataFrame, periods: pd.DataFrame, re
     """Build player-period facts using only an exact curated Understat ID join."""
     if matches.empty: return empty_understat_weekly(), pd.DataFrame(columns=("understat_player_id", "player_name", "club", "reason"))
     frame=matches.copy()
-    rename={"understat_player_id":"player_id", "team_name":"club", "team":"club"}
+    rename={"understat_player_id":"player_id", "team":"club", "team_name":"club"}
     for old,new in rename.items():
         if old in frame and new not in frame: frame=frame.rename(columns={old:new})
     required={"player_id", "game_id", "kickoff_datetime"}; missing=required-set(frame)
@@ -155,13 +171,31 @@ def normalize_understat_matches(matches: pd.DataFrame, periods: pd.DataFrame, re
     return grouped.reindex(columns=UNDERSTAT_WEEKLY_COLUMNS),unresolved
 
 
-def load_cached_understat(raw_root: Path, periods: pd.DataFrame, registry: pd.DataFrame, *, season_id: str="2627") -> tuple[pd.DataFrame,pd.DataFrame]:
+def load_cached_understat(raw_root: Path, periods: pd.DataFrame, registry: pd.DataFrame, *, season_id: str="2627", canonical_fixtures: pd.DataFrame|None=None) -> tuple[pd.DataFrame,pd.DataFrame]:
     """Read canonical raw cache only. Empty/missing preseason caches are valid."""
     candidates=(raw_root/f"understat_player_match_stats_{season_id}_ENG-Premier_League.csv",raw_root/f"understat_player_match_stats_{season_id}.csv", raw_root/"player_match_stats.csv")
     path=next((item for item in candidates if item.exists() and item.stat().st_size>0),None)
     if path is None: return empty_understat_weekly(),pd.DataFrame(columns=("understat_player_id","player_name","club","reason"))
     try: frame=pd.read_csv(path)
     except pd.errors.EmptyDataError: return empty_understat_weekly(),pd.DataFrame(columns=("understat_player_id","player_name","club","reason"))
+    if canonical_fixtures is not None and not frame.empty:
+        schedule_path=raw_root/f"understat_schedule_{season_id}_ENG-Premier_League.csv"
+        schedule=pd.read_csv(schedule_path)
+        canonical=canonical_fixtures.copy()
+        canonical['_home']=canonical.home_club_id.map(_team_key)
+        canonical['_away']=canonical.away_club_id.map(_team_key)
+        schedule['_home']=schedule.home_team.map(_team_key)
+        schedule['_away']=schedule.away_team.map(_team_key)
+        if 'schedule_state' in canonical:
+            from analytics.teams.schedule_sync import ACCEPTED
+            blocked=canonical.loc[~canonical.schedule_state.isin(ACCEPTED),['_home','_away']]
+            quarantined=schedule.merge(blocked,on=['_home','_away'],how='inner').game_id
+            frame=frame.loc[~frame.game_id.isin(quarantined)].copy()
+        if canonical.duplicated(['_home','_away']).any():raise ValueError('Ambiguous canonical Understat fixture pair')
+        assigned=schedule.merge(canonical[['_home','_away','kickoff_time']],on=['_home','_away'],how='left',validate='many_to_one')
+        accepted=frame.game_id.map(assigned.set_index('game_id').kickoff_time)
+        if accepted.isna().any():raise ValueError('Understat fixture lacks accepted kickoff')
+        frame['kickoff_datetime']=accepted
     retrieved=datetime.fromtimestamp(path.stat().st_mtime,timezone.utc).isoformat()
     return normalize_understat_matches(frame,periods,registry,retrieved_at=retrieved,season_id=season_id)
 

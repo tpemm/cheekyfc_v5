@@ -1,0 +1,11 @@
+metric,fantrax_field,whoscored_field,sample_size,exact_agreement,mae,fantrax_total,derived_total,mismatches
+cross_attempts,accurate_crosses,ws_cross_attempts,156,0.5192307692307693,1.2307692307692308,59.0,251.0,75
+accurate_crosses,accurate_crosses,ws_cross_successful,156,1.0,0.0,59.0,59.0,0
+sot_goal_saved,shots_on_target,ws_sot_goal_saveds,168,0.7559523809523809,0.2916666666666667,51.0,100.0,41
+sot_goal_saved_unblocked,shots_on_target,ws_sot_goal_saved_unblockeds,168,0.9821428571428571,0.017857142857142856,51.0,50.0,3
+sot_successful_shot,shots_on_target,ws_sot_successful_shots,168,0.5238095238095238,0.7321428571428571,51.0,174.0,80
+tackle_attempts,tackles_won,ws_tackle_attempts,168,0.6726190476190477,0.44642857142857145,115.0,190.0,55
+tackles_successful,tackles_won,ws_tackle_successful,168,1.0,0.0,115.0,115.0,0
+clearances,clearances,ws_clearances,168,0.8988095238095238,0.13095238095238096,297.0,293.0,17
+goals,goals,ws_goals,168,0.9940476190476191,0.005952380952380952,14.0,15.0,1
+official_assists,assists,ws_official_assists,168,0.9821428571428571,0.017857142857142856,12.0,9.0,3

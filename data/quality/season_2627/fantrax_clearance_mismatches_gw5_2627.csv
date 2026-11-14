@@ -1,0 +1,19 @@
+fantrax_player_id,player_name,club,canonical_match_id,minutes,start,clearances,ws_clearances,explanation
+032f9,Jordan Pickford,EVE,soccerdata:sofascore:16363651,90.0,1.0,1.0,0.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+03rzp,Antonee Robinson,FUL,soccerdata:sofascore:16363652,90.0,1.0,1.0,3.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+04qr9,Morgan Gibbs-White,NOT,soccerdata:sofascore:16363869,90.0,1.0,0.0,1.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+04sjt,Alisson Becker,LIV,soccerdata:sofascore:16363648,90.0,1.0,4.0,2.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+05nzu,Gabriel dos Santos Magalhães,ARS,soccerdata:sofascore:16363650,90.0,1.0,5.0,6.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+05o8o,Jayden Bogle,LEE,soccerdata:sofascore:16363866,66.0,1.0,1.0,2.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+067zv,Kevin Schade,BRF,soccerdata:sofascore:16363649,90.0,1.0,2.0,3.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+068y0,Antoine Semenyo,MCI,soccerdata:sofascore:16363867,90.0,1.0,1.0,2.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+06fwz,Murillo Costa dos Santos,NOT,soccerdata:sofascore:16363869,90.0,1.0,7.0,8.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+06mnc,Daichi Kamada,CRY,soccerdata:sofascore:16363866,90.0,1.0,0.0,1.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+06phe,Ferdi Kadıoğlu,BHA,soccerdata:sofascore:16363650,75.0,1.0,2.0,3.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+06v0y,Luka Vušković,BHA,soccerdata:sofascore:16363650,90.0,1.0,8.0,9.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+06y26,Olivier Boscagli,BHA,soccerdata:sofascore:16363650,90.0,1.0,2.0,3.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+06ybp,Thierno Barry,EVE,soccerdata:sofascore:16363651,90.0,1.0,1.0,2.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+0703c,Nordi Mukiele,SUN,soccerdata:sofascore:16363867,90.0,1.0,0.0,2.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+0788g,Lukas Hornicek,NEW,soccerdata:sofascore:16363868,90.0,1.0,3.0,1.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+078qg,Anan Khalaili,CRY,soccerdata:sofascore:16363866,90.0,1.0,3.0,5.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+078wl,Zion Suzuki,AVL,soccerdata:sofascore:16363870,90.0,1.0,3.0,1.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION

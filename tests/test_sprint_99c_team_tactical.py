@@ -13,7 +13,8 @@ def read(key,season="2526"):return pd.read_csv(ROOT/f"data/models/season_{season
 def test_match_product_grain_current_and_historical():
     h=read("team_tactical_match_features");c=read("team_tactical_match_features","2627")
     assert (len(h),h.canonical_match_id.nunique(),h.club_id.nunique())==(760,380,20)
-    assert (len(c),c.canonical_match_id.nunique(),c.club_id.nunique())==(60,30,20)
+    expected=read('team_match_analytics','2627')
+    assert (len(c),c.canonical_match_id.nunique(),c.club_id.nunique())==(len(expected),expected.canonical_match_id.nunique(),20)
     assert not h.duplicated(["canonical_match_id","club_id"]).any() and not c.duplicated(["canonical_match_id","club_id"]).any()
     assert h.opponent_id.notna().all() and c.opponent_id.notna().all()
 
@@ -38,8 +39,8 @@ def test_methodology_config_thresholds_and_no_primary_archetype():
 def test_current_is_observation_only_and_history_established():
     h=read("team_tactical_profile");c=read("team_tactical_profile","2627");traits=[x for x in c if x.endswith("_trait")]
     assert h.matches.eq(38).all() and h.confidence.eq("Established").all()
-    assert c.matches.eq(3).all() and c.confidence.eq("Emerging").all()
-    assert all(c[x].eq("Observation only").all() for x in traits)
+    assert c.confidence.eq(c.matches.map(confidence_state)).all()
+    assert all(c.loc[c.matches.lt(5),x].eq("Observation only").all() for x in traits)
     assert all(~h[x].eq("Observation only").any() for x in traits)
 
 def test_threshold_high_low_balanced_missing_and_zero():
@@ -69,8 +70,8 @@ def test_correlation_stability_and_sample_size_evidence():
 
 def test_opponent_player_and_fantasy_join_hooks():
     context=read("team_opponent_tactical_context");players=pd.read_csv(ROOT/"data/models/season_2627/current_player_match_log_2627.csv",low_memory=False);current=read("team_opponent_tactical_context","2627");joined=join_player_opponent_context(players,current)
-    assert len(context)==760 and len(current)==60 and joined.filter(like="opponent_").notna().any().any()
-    fantasy=pd.read_csv(ROOT/"data/models/season_2627/team_fantasy_allowed_match_2627.csv");fj=join_fantasy_allowed_tactical(fantasy,current);assert len(fj)==60 and fj.filter(like="opponent_").notna().any().any()
+    assert len(context)==760 and len(current)==len(read('team_match_analytics','2627')) and joined.filter(like="opponent_").notna().any().any()
+    fantasy=pd.read_csv(ROOT/"data/models/season_2627/team_fantasy_allowed_match_2627.csv");fj=join_fantasy_allowed_tactical(fantasy,current);assert len(fj)==len(fantasy) and fj.filter(like="opponent_").notna().any().any()
 
 def test_registry_refresh_and_cache_only_contract():
     keys={x.key for x in DatasetRegistry().list_all()};assert {"team_tactical_match_features","team_tactical_profile","team_manager_tactical_profile","team_formation_tactical_profile","team_venue_tactical_profile","team_opponent_tactical_context"}<=keys
@@ -88,6 +89,8 @@ def test_no_predictions_possession_directness_or_high_press_traits():
 def test_teams_fingerprint_apptest_and_promoted_state():
     app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=60).run();app.sidebar.radio(key="page_nav").set_value("Teams").run();assert not app.exception
     rendered=" ".join(x.value for x in app.markdown);assert "Tactical Fingerprint" in rendered and "team_tactical_v1" in " ".join(x.value for x in app.caption)
-    tables=[x.value for x in app.dataframe if {"Season","Dimension","Trait","Percentile","Underlying Metric","Value","Confidence","Why","Caveat"}<=set(getattr(x.value,"columns",[]))];assert len(tables)>=2 and tables[0][tables[0].Season.eq("2026/27 Current")].Trait.eq("Observation only").all()
+    tables=[x.value for x in app.dataframe if {"Season","Dimension","Trait","Percentile","Underlying Metric","Value","Confidence","Why","Caveat"}<=set(getattr(x.value,"columns",[]))];assert len(tables)>=2
+    current=tables[0][tables[0].Season.eq('2026/27 Current')]
+    assert not current.empty and current.Confidence.notna().all()
     selector=next(x for x in app.selectbox if x.label=="Club");selector.set_value("Coventry City").run();assert not app.exception
     tables=[x.value for x in app.dataframe if {"Season","Dimension","Trait"}<=set(getattr(x.value,"columns",[]))];assert all("2025/26 Reference" not in set(x.Season) for x in tables)

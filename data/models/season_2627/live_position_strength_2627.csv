@@ -1,40 +1,39 @@
 season_id,manager_id,position_group,player_count,raw_value,league_rank
-2627,2dxfjlk0mrp1z5vo,Bench,2,,
-2627,2dxfjlk0mrp1z5vo,Defense + Goalkeeper,5,53.358000000000004,9.0
-2627,2dxfjlk0mrp1z5vo,Forwards,3,28.02,9.0
-2627,2dxfjlk0mrp1z5vo,Midfield,6,47.815,10.0
-2627,61fz0pmkmrp1z5vo,Bench,1,,
-2627,61fz0pmkmrp1z5vo,Defense + Goalkeeper,8,60.6825,2.0
-2627,61fz0pmkmrp1z5vo,Midfield,7,60.52714285714285,6.0
-2627,acjx0vg4mrp1z5vo,Bench,3,,
-2627,acjx0vg4mrp1z5vo,Defense + Goalkeeper,3,53.76,7.0
-2627,acjx0vg4mrp1z5vo,Midfield,10,62.129999999999995,2.0
-2627,aup99ojzmrp1z5vp,Defense + Goalkeeper,9,53.45777777777778,8.0
-2627,aup99ojzmrp1z5vp,Forwards,2,61.114999999999995,3.0
-2627,aup99ojzmrp1z5vp,Midfield,5,68.792,1.0
-2627,ayk8m85amrp1z5vo,Defense + Goalkeeper,5,53.988,6.0
-2627,ayk8m85amrp1z5vo,Forwards,3,43.583333333333336,6.0
-2627,ayk8m85amrp1z5vo,Midfield,8,61.87625,4.0
-2627,cjn4stydmrp1z5vp,Defense + Goalkeeper,9,41.43666666666666,12.0
-2627,cjn4stydmrp1z5vp,Midfield,6,39.24666666666667,12.0
+2627,2dxfjlk0mrp1z5vo,Bench,1,,
+2627,2dxfjlk0mrp1z5vo,Defense + Goalkeeper,5,44.216,9.0
+2627,2dxfjlk0mrp1z5vo,Forwards,2,22.720000000000002,8.0
+2627,2dxfjlk0mrp1z5vo,Midfield,8,48.56625,10.0
+2627,61fz0pmkmrp1z5vo,Defense + Goalkeeper,7,59.34857142857142,2.0
+2627,61fz0pmkmrp1z5vo,Forwards,1,54.05,5.0
+2627,61fz0pmkmrp1z5vo,Midfield,8,61.39125,5.0
+2627,acjx0vg4mrp1z5vo,Bench,6,,
+2627,acjx0vg4mrp1z5vo,Defense + Goalkeeper,1,61.24,1.0
+2627,acjx0vg4mrp1z5vo,Midfield,9,63.38000000000001,4.0
+2627,aup99ojzmrp1z5vp,Defense + Goalkeeper,10,52.924000000000014,6.0
+2627,aup99ojzmrp1z5vp,Forwards,2,61.114999999999995,2.0
+2627,aup99ojzmrp1z5vp,Midfield,4,57.489999999999995,6.0
+2627,ayk8m85amrp1z5vo,Defense + Goalkeeper,5,49.751999999999995,8.0
+2627,ayk8m85amrp1z5vo,Forwards,4,42.8975,6.0
+2627,ayk8m85amrp1z5vo,Midfield,7,64.86142857142856,3.0
+2627,cjn4stydmrp1z5vp,Defense + Goalkeeper,8,32.2475,12.0
+2627,cjn4stydmrp1z5vp,Midfield,7,43.307142857142864,12.0
 2627,h1vdt8ynmrp1z5vp,Defense + Goalkeeper,6,57.76333333333333,3.0
-2627,h1vdt8ynmrp1z5vp,Forwards,3,52.830000000000005,5.0
-2627,h1vdt8ynmrp1z5vp,Midfield,7,62.01857142857143,3.0
+2627,h1vdt8ynmrp1z5vp,Forwards,5,28.336000000000002,7.0
+2627,h1vdt8ynmrp1z5vp,Midfield,5,66.002,1.0
 2627,h2e8dn5dmrp1z5vp,Bench,4,,
-2627,h2e8dn5dmrp1z5vp,Defense + Goalkeeper,6,44.873333333333335,11.0
-2627,h2e8dn5dmrp1z5vp,Forwards,1,40.84,8.0
-2627,h2e8dn5dmrp1z5vp,Midfield,5,42.698,11.0
-2627,hpsurdtbmrp1z5vo,Defense + Goalkeeper,9,54.077777777777776,5.0
-2627,hpsurdtbmrp1z5vo,Forwards,3,42.053333333333335,7.0
-2627,hpsurdtbmrp1z5vo,Midfield,4,61.370000000000005,5.0
-2627,qwkltl98mrp1z5vp,Defense + Goalkeeper,7,63.98285714285714,1.0
-2627,qwkltl98mrp1z5vp,Forwards,4,56.272499999999994,4.0
-2627,qwkltl98mrp1z5vp,Midfield,5,53.181999999999995,9.0
-2627,rx9bjhp3mrp1z5vo,Bench,2,,
-2627,rx9bjhp3mrp1z5vo,Defense + Goalkeeper,5,54.3,4.0
-2627,rx9bjhp3mrp1z5vo,Forwards,1,73.07,2.0
-2627,rx9bjhp3mrp1z5vo,Midfield,8,56.42125,8.0
-2627,w2mnqywumrp1z5vp,Bench,1,,
-2627,w2mnqywumrp1z5vp,Defense + Goalkeeper,6,47.76499999999999,10.0
+2627,h2e8dn5dmrp1z5vp,Defense + Goalkeeper,6,40.85833333333333,11.0
+2627,h2e8dn5dmrp1z5vp,Midfield,6,46.288333333333334,11.0
+2627,hpsurdtbmrp1z5vo,Defense + Goalkeeper,8,53.646249999999995,5.0
+2627,hpsurdtbmrp1z5vo,Forwards,3,54.65333333333333,4.0
+2627,hpsurdtbmrp1z5vo,Midfield,5,54.722,8.0
+2627,qwkltl98mrp1z5vp,Bench,1,,
+2627,qwkltl98mrp1z5vp,Defense + Goalkeeper,8,56.98375,4.0
+2627,qwkltl98mrp1z5vp,Forwards,3,56.46,3.0
+2627,qwkltl98mrp1z5vp,Midfield,4,49.1325,9.0
+2627,rx9bjhp3mrp1z5vo,Bench,1,,
+2627,rx9bjhp3mrp1z5vo,Defense + Goalkeeper,5,51.964,7.0
+2627,rx9bjhp3mrp1z5vo,Midfield,10,56.31099999999999,7.0
+2627,w2mnqywumrp1z5vp,Bench,2,,
+2627,w2mnqywumrp1z5vp,Defense + Goalkeeper,6,43.76333333333333,10.0
 2627,w2mnqywumrp1z5vp,Forwards,1,86.57,1.0
-2627,w2mnqywumrp1z5vp,Midfield,8,59.88875,7.0
+2627,w2mnqywumrp1z5vp,Midfield,6,65.28666666666668,2.0

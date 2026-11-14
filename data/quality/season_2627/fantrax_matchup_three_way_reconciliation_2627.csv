@@ -1,37 +1,121 @@
 period,fantrax_team_id,manager,matchup_api_total,live_scoring_sum,manager_csv_active_sum,diff_matchup_vs_live,diff_matchup_vs_csv,diff_live_vs_csv,status
 1,qwkltl98mrp1z5vp,epatel3,91.0,91.0,91.0,0.0,0.0,0.0,EXACT_ALL
-1,h2e8dn5dmrp1z5vp,Berkshire’s Club,91.5,91.5,84.0,0.0,7.5,7.5,SOURCE_STATE_DIFFERENCE
+1,h2e8dn5dmrp1z5vp,Berkshire’s Club,91.5,91.5,91.5,0.0,0.0,0.0,EXACT_ALL
 1,h1vdt8ynmrp1z5vp,Pot Splashers,121.5,121.5,121.5,0.0,0.0,0.0,EXACT_ALL
 1,ayk8m85amrp1z5vo,Up the Arse-nal,90.5,90.5,90.5,0.0,0.0,0.0,EXACT_ALL
-1,61fz0pmkmrp1z5vo,wmuck1,68.0,68.0,65.0,0.0,3.0,3.0,SOURCE_STATE_DIFFERENCE
+1,61fz0pmkmrp1z5vo,wmuck1,68.0,68.0,68.0,0.0,0.0,0.0,EXACT_ALL
 1,w2mnqywumrp1z5vp,tpem,101.5,101.5,101.5,0.0,0.0,0.0,EXACT_ALL
-1,rx9bjhp3mrp1z5vo,KindComet,123.5,123.5,129.5,0.0,-6.0,-6.0,SOURCE_STATE_DIFFERENCE
+1,rx9bjhp3mrp1z5vo,KindComet,123.5,123.5,123.5,0.0,0.0,0.0,EXACT_ALL
 1,aup99ojzmrp1z5vp,The Facerockers,84.0,84.0,84.0,0.0,0.0,0.0,EXACT_ALL
 1,cjn4stydmrp1z5vp,Robertske,83.0,83.0,83.0,0.0,0.0,0.0,EXACT_ALL
 1,hpsurdtbmrp1z5vo,Count Doku,100.5,100.5,100.5,0.0,0.0,0.0,EXACT_ALL
 1,acjx0vg4mrp1z5vo,yudesh,88.5,88.5,88.5,0.0,0.0,0.0,EXACT_ALL
-1,2dxfjlk0mrp1z5vo,nhauptma,90.5,90.5,87.5,0.0,3.0,3.0,SOURCE_STATE_DIFFERENCE
-2,ayk8m85amrp1z5vo,Up the Arse-nal,107.0,,107.0,,0.0,,LIVE_SCORING_MISMATCH
-2,qwkltl98mrp1z5vp,epatel3,119.5,,119.5,,0.0,,LIVE_SCORING_MISMATCH
-2,w2mnqywumrp1z5vp,tpem,167.5,,162.0,,5.5,,LIVE_SCORING_MISMATCH
-2,h2e8dn5dmrp1z5vp,Berkshire’s Club,110.5,,116.0,,-5.5,,LIVE_SCORING_MISMATCH
-2,aup99ojzmrp1z5vp,The Facerockers,145.0,,145.0,,0.0,,LIVE_SCORING_MISMATCH
-2,h1vdt8ynmrp1z5vp,Pot Splashers,125.0,,125.0,,0.0,,LIVE_SCORING_MISMATCH
-2,hpsurdtbmrp1z5vo,GVand35,102.5,,107.5,,-5.0,,LIVE_SCORING_MISMATCH
-2,61fz0pmkmrp1z5vo,wmuck1 🤡,93.0,,92.0,,1.0,,LIVE_SCORING_MISMATCH
-2,2dxfjlk0mrp1z5vo,nhauptma,86.0,,91.0,,-5.0,,LIVE_SCORING_MISMATCH
-2,rx9bjhp3mrp1z5vo,KindComet 🤡,71.0,,73.5,,-2.5,,LIVE_SCORING_MISMATCH
-2,acjx0vg4mrp1z5vo,yudesh,99.0,,100.0,,-1.0,,LIVE_SCORING_MISMATCH
-2,cjn4stydmrp1z5vp,Robertske,125.5,,125.5,,0.0,,LIVE_SCORING_MISMATCH
+1,2dxfjlk0mrp1z5vo,nhauptma,90.5,90.5,90.5,0.0,0.0,0.0,EXACT_ALL
+2,hpsurdtbmrp1z5vo,GVand35,102.5,102.5,102.5,0.0,0.0,0.0,EXACT_ALL
+2,61fz0pmkmrp1z5vo,wmuck1 🤡,93.0,93.0,93.0,0.0,0.0,0.0,EXACT_ALL
+2,acjx0vg4mrp1z5vo,yudesh,99.0,99.0,99.0,0.0,0.0,0.0,EXACT_ALL
+2,cjn4stydmrp1z5vp,Robertske 🤡🤡🤡,125.5,125.5,125.5,0.0,0.0,0.0,EXACT_ALL
+2,aup99ojzmrp1z5vp,The Facerockers 🤡,145.0,145.0,145.0,0.0,0.0,0.0,EXACT_ALL
+2,h1vdt8ynmrp1z5vp,Pot Splashers,125.0,125.0,125.0,0.0,0.0,0.0,EXACT_ALL
+2,w2mnqywumrp1z5vp,tpem,167.5,167.5,167.5,0.0,0.0,0.0,EXACT_ALL
+2,h2e8dn5dmrp1z5vp,Berkshire’s Club,110.5,110.5,110.5,0.0,0.0,0.0,EXACT_ALL
+2,ayk8m85amrp1z5vo,Up the Arse-nal,107.0,107.0,107.0,0.0,0.0,0.0,EXACT_ALL
+2,qwkltl98mrp1z5vp,epatel3 🤡🤡 🤡,119.5,119.5,119.5,0.0,0.0,0.0,EXACT_ALL
+2,2dxfjlk0mrp1z5vo,nhauptma 🤡,86.0,86.0,86.0,0.0,0.0,0.0,EXACT_ALL
+2,rx9bjhp3mrp1z5vo,KindComet 🤡,71.0,71.0,71.0,0.0,0.0,0.0,EXACT_ALL
 3,h1vdt8ynmrp1z5vp,Pot Splashers,92.0,92.0,92.0,0.0,0.0,0.0,EXACT_ALL
-3,2dxfjlk0mrp1z5vo,nhauptma 🤡,65.0,65.0,66.5,0.0,-1.5,-1.5,SOURCE_STATE_DIFFERENCE
-3,61fz0pmkmrp1z5vo,wmuck1 🤡,113.5,113.5,112.5,0.0,1.0,1.0,SOURCE_STATE_DIFFERENCE
+3,2dxfjlk0mrp1z5vo,nhauptma 🤡,65.0,65.0,65.0,0.0,0.0,0.0,EXACT_ALL
+3,61fz0pmkmrp1z5vo,wmuck1 🤡,113.5,113.5,113.5,0.0,0.0,0.0,EXACT_ALL
 3,acjx0vg4mrp1z5vo,yudesh,72.5,72.5,72.5,0.0,0.0,0.0,EXACT_ALL
-3,ayk8m85amrp1z5vo,Up the Arse-nal,130.5,130.5,128.5,0.0,2.0,2.0,SOURCE_STATE_DIFFERENCE
-3,aup99ojzmrp1z5vp,The Facerockers,103.0,103.0,103.0,0.0,0.0,0.0,EXACT_ALL
-3,rx9bjhp3mrp1z5vo,KindComet 🤡,139.0,139.0,133.0,0.0,6.0,6.0,SOURCE_STATE_DIFFERENCE
-3,cjn4stydmrp1z5vp,Robertske,96.0,96.0,96.0,0.0,0.0,0.0,EXACT_ALL
+3,ayk8m85amrp1z5vo,Up the Arse-nal,130.5,130.5,130.5,0.0,0.0,0.0,EXACT_ALL
+3,aup99ojzmrp1z5vp,The Facerockers 🤡,103.0,103.0,103.0,0.0,0.0,0.0,EXACT_ALL
+3,rx9bjhp3mrp1z5vo,KindComet 🤡,139.0,139.0,139.0,0.0,0.0,0.0,EXACT_ALL
+3,cjn4stydmrp1z5vp,Robertske 🤡🤡🤡,96.0,96.0,96.0,0.0,0.0,0.0,EXACT_ALL
 3,h2e8dn5dmrp1z5vp,Berkshire’s Club,80.0,80.0,80.0,0.0,0.0,0.0,EXACT_ALL
-3,hpsurdtbmrp1z5vo,GVand35,115.5,115.5,110.5,0.0,5.0,5.0,SOURCE_STATE_DIFFERENCE
-3,qwkltl98mrp1z5vp,epatel3,72.0,72.0,72.0,0.0,0.0,0.0,EXACT_ALL
-3,w2mnqywumrp1z5vp,tpem,105.0,105.0,107.0,0.0,-2.0,-2.0,SOURCE_STATE_DIFFERENCE
+3,hpsurdtbmrp1z5vo,GVand35,115.5,115.5,115.5,0.0,0.0,0.0,EXACT_ALL
+3,qwkltl98mrp1z5vp,epatel3 🤡🤡 🤡,72.0,72.0,72.0,0.0,0.0,0.0,EXACT_ALL
+3,w2mnqywumrp1z5vp,tpem,105.0,105.0,105.0,0.0,0.0,0.0,EXACT_ALL
+4,rx9bjhp3mrp1z5vo,KindComet 🤡,134.5,134.5,134.5,0.0,0.0,0.0,EXACT_ALL
+4,61fz0pmkmrp1z5vo,wmuck1 🤡,99.5,99.5,99.5,0.0,0.0,0.0,EXACT_ALL
+4,2dxfjlk0mrp1z5vo,nhauptma 🤡,96.0,96.0,96.0,0.0,0.0,0.0,EXACT_ALL
+4,ayk8m85amrp1z5vo,Up the Arse-nal,97.0,97.0,97.0,0.0,0.0,0.0,EXACT_ALL
+4,cjn4stydmrp1z5vp,Robertske 🤡🤡🤡,79.0,79.0,79.0,0.0,0.0,0.0,EXACT_ALL
+4,h1vdt8ynmrp1z5vp,Pot Splashers,104.0,104.0,104.0,0.0,0.0,0.0,EXACT_ALL
+4,acjx0vg4mrp1z5vo,yudesh,82.0,82.0,82.0,0.0,0.0,0.0,EXACT_ALL
+4,h2e8dn5dmrp1z5vp,Berkshire’s Club,121.0,121.0,121.0,0.0,0.0,0.0,EXACT_ALL
+4,aup99ojzmrp1z5vp,The Facerockers 🤡,132.5,132.5,132.5,0.0,0.0,0.0,EXACT_ALL
+4,qwkltl98mrp1z5vp,epatel3 🤡🤡 🤡,89.5,89.5,89.5,0.0,0.0,0.0,EXACT_ALL
+4,hpsurdtbmrp1z5vo,GVand35,94.5,94.5,94.5,0.0,0.0,0.0,EXACT_ALL
+4,w2mnqywumrp1z5vp,tpem,105.0,105.0,105.0,0.0,0.0,0.0,EXACT_ALL
+5,aup99ojzmrp1z5vp,The Facerockers 🤡,97.0,97.0,97.0,0.0,0.0,0.0,EXACT_ALL
+5,2dxfjlk0mrp1z5vo,nhauptma 🤡,106.5,106.5,106.5,0.0,0.0,0.0,EXACT_ALL
+5,h1vdt8ynmrp1z5vp,Pot Splashers,95.5,95.5,95.5,0.0,0.0,0.0,EXACT_ALL
+5,61fz0pmkmrp1z5vo,wmuck1 🤡,112.0,112.0,112.0,0.0,0.0,0.0,EXACT_ALL
+5,w2mnqywumrp1z5vp,tpem,111.0,111.0,111.0,0.0,0.0,0.0,EXACT_ALL
+5,acjx0vg4mrp1z5vo,yudesh,122.0,122.0,122.0,0.0,0.0,0.0,EXACT_ALL
+5,ayk8m85amrp1z5vo,Up the Arse-nal,101.5,101.5,101.5,0.0,0.0,0.0,EXACT_ALL
+5,cjn4stydmrp1z5vp,Robertske 🤡🤡🤡,108.5,108.5,108.5,0.0,0.0,0.0,EXACT_ALL
+5,qwkltl98mrp1z5vp,epatel3 🤡🤡 🤡,77.0,77.0,77.0,0.0,0.0,0.0,EXACT_ALL
+5,hpsurdtbmrp1z5vo,GVand35,112.0,112.0,112.0,0.0,0.0,0.0,EXACT_ALL
+5,h2e8dn5dmrp1z5vp,Berkshire’s Club,104.5,104.5,104.5,0.0,0.0,0.0,EXACT_ALL
+5,rx9bjhp3mrp1z5vo,KindComet 🤡,83.0,83.0,83.0,0.0,0.0,0.0,EXACT_ALL
+6,cjn4stydmrp1z5vp,Robertske 🤡🤡🤡,47.5,47.5,47.5,0.0,0.0,0.0,EXACT_ALL
+6,aup99ojzmrp1z5vp,The Facerockers 🤡,109.0,109.0,109.0,0.0,0.0,0.0,EXACT_ALL
+6,61fz0pmkmrp1z5vo,wmuck1 🤡,88.0,88.0,88.0,0.0,0.0,0.0,EXACT_ALL
+6,ayk8m85amrp1z5vo,Up the Arse-nal,73.5,73.5,73.5,0.0,0.0,0.0,EXACT_ALL
+6,h1vdt8ynmrp1z5vp,Pot Splashers,74.0,74.0,74.0,0.0,0.0,0.0,EXACT_ALL
+6,h2e8dn5dmrp1z5vp,Berkshire’s Club,89.5,89.5,89.5,0.0,0.0,0.0,EXACT_ALL
+6,acjx0vg4mrp1z5vo,yudesh,107.5,107.5,107.5,0.0,0.0,0.0,EXACT_ALL
+6,hpsurdtbmrp1z5vo,GVand35,74.0,74.0,74.0,0.0,0.0,0.0,EXACT_ALL
+6,2dxfjlk0mrp1z5vo,nhauptma 🤡,75.5,75.5,75.5,0.0,0.0,0.0,EXACT_ALL
+6,qwkltl98mrp1z5vp,epatel3 🤡🤡 🤡,140.5,140.5,140.5,0.0,0.0,0.0,EXACT_ALL
+6,rx9bjhp3mrp1z5vo,KindComet 🤡,62.0,62.0,62.0,0.0,0.0,0.0,EXACT_ALL
+6,w2mnqywumrp1z5vp,tpem,106.0,106.0,106.0,0.0,0.0,0.0,EXACT_ALL
+7,aup99ojzmrp1z5vp,The Facerockers 🤡,133.0,133.0,133.0,0.0,0.0,0.0,EXACT_ALL
+7,61fz0pmkmrp1z5vo,wmuck1 🤡,100.0,100.0,100.0,0.0,0.0,0.0,EXACT_ALL
+7,qwkltl98mrp1z5vp,epatel3 🤡🤡 🤡,133.5,133.5,133.5,0.0,0.0,0.0,EXACT_ALL
+7,acjx0vg4mrp1z5vo,yudesh,89.0,89.0,89.0,0.0,0.0,0.0,EXACT_ALL
+7,2dxfjlk0mrp1z5vo,nhauptma 🤡,101.0,101.0,101.0,0.0,0.0,0.0,EXACT_ALL
+7,cjn4stydmrp1z5vp,Robertske 🤡🤡🤡,58.0,58.0,58.0,0.0,0.0,0.0,EXACT_ALL
+7,w2mnqywumrp1z5vp,tpem,102.5,102.5,102.5,0.0,0.0,0.0,EXACT_ALL
+7,h1vdt8ynmrp1z5vp,Pot Splashers,91.0,91.0,91.0,0.0,0.0,0.0,EXACT_ALL
+7,ayk8m85amrp1z5vo,Up the Arse-nal,93.0,93.0,93.0,0.0,0.0,0.0,EXACT_ALL
+7,h2e8dn5dmrp1z5vp,Berkshire’s Club,127.0,127.0,127.0,0.0,0.0,0.0,EXACT_ALL
+7,hpsurdtbmrp1z5vo,GVand35,76.0,76.0,76.0,0.0,0.0,0.0,EXACT_ALL
+7,rx9bjhp3mrp1z5vo,KindComet 🤡,143.5,143.5,143.5,0.0,0.0,0.0,EXACT_ALL
+8,61fz0pmkmrp1z5vo,wmuck1 🤡,105.0,105.0,105.0,0.0,0.0,0.0,EXACT_ALL
+8,2dxfjlk0mrp1z5vo,nhauptma 🤡,81.0,81.0,81.0,0.0,0.0,0.0,EXACT_ALL
+8,rx9bjhp3mrp1z5vo,KindComet 🤡,98.5,98.5,98.5,0.0,0.0,0.0,EXACT_ALL
+8,acjx0vg4mrp1z5vo,yudesh,101.5,101.5,101.5,0.0,0.0,0.0,EXACT_ALL
+8,h2e8dn5dmrp1z5vp,Berkshire’s Club,122.0,122.0,122.0,0.0,0.0,0.0,EXACT_ALL
+8,aup99ojzmrp1z5vp,The Facerockers 🤡,70.5,70.5,70.5,0.0,0.0,0.0,EXACT_ALL
+8,h1vdt8ynmrp1z5vp,Pot Splashers,87.0,87.0,87.0,0.0,0.0,0.0,EXACT_ALL
+8,hpsurdtbmrp1z5vo,GVand35,85.0,85.0,85.0,0.0,0.0,0.0,EXACT_ALL
+8,cjn4stydmrp1z5vp,Robertske 🤡🤡🤡,138.0,138.0,138.0,0.0,0.0,0.0,EXACT_ALL
+8,qwkltl98mrp1z5vp,epatel3 🤡🤡 🤡,74.0,74.0,74.0,0.0,0.0,0.0,EXACT_ALL
+8,ayk8m85amrp1z5vo,Up the Arse-nal,134.0,134.0,134.0,0.0,0.0,0.0,EXACT_ALL
+8,w2mnqywumrp1z5vp,tpem,116.0,116.0,116.0,0.0,0.0,0.0,EXACT_ALL
+9,cjn4stydmrp1z5vp,Robertske 🤡🤡🤡,100.0,100.0,100.0,0.0,0.0,0.0,EXACT_ALL
+9,61fz0pmkmrp1z5vo,wmuck1 🤡,82.0,82.0,82.0,0.0,0.0,0.0,EXACT_ALL
+9,hpsurdtbmrp1z5vo,GVand35,118.0,118.0,118.0,0.0,0.0,0.0,EXACT_ALL
+9,ayk8m85amrp1z5vo,Up the Arse-nal,118.0,118.0,118.0,0.0,0.0,0.0,EXACT_ALL
+9,acjx0vg4mrp1z5vo,yudesh,104.5,104.5,104.5,0.0,0.0,0.0,EXACT_ALL
+9,h1vdt8ynmrp1z5vp,Pot Splashers,101.5,101.5,101.5,0.0,0.0,0.0,EXACT_ALL
+9,2dxfjlk0mrp1z5vo,nhauptma 🤡,101.5,101.5,101.5,0.0,0.0,0.0,EXACT_ALL
+9,h2e8dn5dmrp1z5vp,Berkshire’s Club,126.5,126.5,126.5,0.0,0.0,0.0,EXACT_ALL
+9,qwkltl98mrp1z5vp,epatel3 🤡🤡 🤡,79.0,79.0,79.0,0.0,0.0,0.0,EXACT_ALL
+9,rx9bjhp3mrp1z5vo,KindComet 🤡,106.5,106.5,106.5,0.0,0.0,0.0,EXACT_ALL
+9,aup99ojzmrp1z5vp,The Facerockers 🤡,109.0,109.0,109.0,0.0,0.0,0.0,EXACT_ALL
+9,w2mnqywumrp1z5vp,tpem,86.5,86.5,86.5,0.0,0.0,0.0,EXACT_ALL
+10,w2mnqywumrp1z5vp,tpem,108.5,108.5,108.5,0.0,0.0,0.0,EXACT_ALL
+10,2dxfjlk0mrp1z5vo,nhauptma 🤡,102.5,102.5,102.5,0.0,0.0,0.0,EXACT_ALL
+10,ayk8m85amrp1z5vo,Up the Arse-nal,140.0,140.0,140.0,0.0,0.0,0.0,EXACT_ALL
+10,acjx0vg4mrp1z5vo,yudesh,75.5,75.5,75.5,0.0,0.0,0.0,EXACT_ALL
+10,h2e8dn5dmrp1z5vp,Berkshire’s Club,96.0,96.0,96.0,0.0,0.0,0.0,EXACT_ALL
+10,cjn4stydmrp1z5vp,Robertske 🤡🤡🤡,128.0,128.0,128.0,0.0,0.0,0.0,EXACT_ALL
+10,aup99ojzmrp1z5vp,The Facerockers 🤡,103.5,103.5,103.5,0.0,0.0,0.0,EXACT_ALL
+10,hpsurdtbmrp1z5vo,GVand35,71.0,71.0,71.0,0.0,0.0,0.0,EXACT_ALL
+10,61fz0pmkmrp1z5vo,wmuck1 🤡,99.5,99.5,99.5,0.0,0.0,0.0,EXACT_ALL
+10,qwkltl98mrp1z5vp,epatel3 🤡🤡 🤡,66.5,66.5,66.5,0.0,0.0,0.0,EXACT_ALL
+10,h1vdt8ynmrp1z5vp,Pot Splashers,119.5,119.5,119.5,0.0,0.0,0.0,EXACT_ALL
+10,rx9bjhp3mrp1z5vo,KindComet 🤡,130.5,130.5,130.5,0.0,0.0,0.0,EXACT_ALL

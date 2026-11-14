@@ -1,0 +1,10 @@
+{
+  "period": 9,
+  "snapshot_count": 2,
+  "previous_snapshot": "20261111T0022510000",
+  "new_snapshot": "20261113T2329270000",
+  "players_changed": 0,
+  "stat_fields_changed": 0,
+  "managers_affected": 0,
+  "period_state": "COMPLETE_PENDING_CORRECTIONS"
+}

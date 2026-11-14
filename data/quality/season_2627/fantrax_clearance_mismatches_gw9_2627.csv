@@ -1,0 +1,18 @@
+fantrax_player_id,player_name,club,canonical_match_id,minutes,start,clearances,ws_clearances,explanation
+02lsa,Dan Burn,NEW,soccerdata:sofascore:16363909,90.0,1.0,6.0,7.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+032f9,Jordan Pickford,EVE,soccerdata:sofascore:16363909,90.0,1.0,3.0,1.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+03rzp,Antonee Robinson,FUL,soccerdata:sofascore:16363901,90.0,1.0,7.0,8.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+04qfz,Diogo Dalot Teixeira,MUN,soccerdata:sofascore:16363904,90.0,1.0,2.0,3.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+0521z,James Justin,LEE,soccerdata:sofascore:16363902,83.0,1.0,2.0,3.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+05a6e,Neco Williams,NOT,soccerdata:sofascore:16363903,90.0,1.0,4.0,5.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+05akv,Tyrick Mitchell,CRY,soccerdata:sofascore:16363910,90.0,1.0,6.0,7.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+05tqx,David Raya Martín,ARS,soccerdata:sofascore:16363907,90.0,1.0,4.0,3.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+05ye7,Oscar Bobb,FUL,soccerdata:sofascore:16363901,78.0,1.0,0.0,1.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+068n8,Noni Madueke,ARS,soccerdata:sofascore:16363907,90.0,1.0,2.0,3.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+06cms,Sandro Tonali,TOT,soccerdata:sofascore:16363910,90.0,1.0,0.0,1.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+06fuw,Đorđe Petrović,BOU,soccerdata:sofascore:16363902,90.0,1.0,1.0,0.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+070hs,Gianluigi Donnarumma,MCI,soccerdata:sofascore:16363908,90.0,1.0,1.0,0.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+072wq,Rayan Vitor Simplício Rocha,BOU,soccerdata:sofascore:16363902,87.0,1.0,3.0,4.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+076d0,Milan van Ewijk,COV,soccerdata:sofascore:16363905,90.0,1.0,3.0,4.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+076dq,Mohamed Belloumi,HUL,soccerdata:sofascore:16363906,90.0,1.0,1.0,2.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+078qg,Anan Khalaili,CRY,soccerdata:sofascore:16363910,30.0,0.0,0.0,1.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION

@@ -20,6 +20,7 @@ from __future__ import annotations
 import sys
 
 import argparse
+import json
 import re
 from pathlib import Path
 from typing import List, Optional, Set
@@ -31,6 +32,16 @@ import soccerdata as sd
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:sys.path.insert(0,str(PROJECT_ROOT))
 from core.services.machine_role import require_commissioner_writer
+from integrations.understat_responses import ValidatedUnderstatRequests, ProviderUnavailable
+from soccerdata.understat import UNDERSTAT_HEADERS
+
+
+class Understat(ValidatedUnderstatRequests, sd.Understat):
+    response_headers = UNDERSTAT_HEADERS
+
+# soccerdata resolves league configuration by the concrete class name.
+SafeUnderstat = Understat
+
 DEFAULT_OUT_DIR = str(PROJECT_ROOT / "data" / "raw" / "understat")
 DEFAULT_LEAGUE = "ENG-Premier League"
 DEFAULT_SEASON = "2025/26"
@@ -231,6 +242,8 @@ def main():
     parser.add_argument("--gws", default="ALL", help='Understat gameweeks to filter: "ALL" or "1-5,8,10-12"')
     parser.add_argument("--mode", default="upsert", choices=["upsert", "overwrite"], help="Write mode")
     parser.add_argument("--missing-only", action="store_true", help="Acquire only matches lacking usable cached player/team data")
+    parser.add_argument('--recheck-match-ids',default='',help='Explicit provider IDs due for correction checks; used with missing-only')
+    parser.add_argument('--allowed-pairs',default=None,help='JSON canonical home/away pairs authorized by the schedule guard')
 
     args = parser.parse_args()
     require_commissioner_writer("Understat provider-cache write")
@@ -250,15 +263,22 @@ def main():
     print(f"  gws:    {'ALL' if gws_set is None else sorted(list(gws_set))}")
     print(f"  mode:   {'APPEND/UPSERT' if args.mode == 'upsert' else 'OVERWRITE'}")
 
-    us = sd.Understat(leagues=league, seasons=start_year)
+    us = SafeUnderstat(leagues=league, seasons=start_year)
 
     # Pull data (may come back as MultiIndex)
     schedule_raw = us.read_schedule()
     schedule = standardize_schedule_columns(ensure_game_id(schedule_raw, "schedule"))
+    if args.allowed_pairs is not None:
+        from fantrax.live.understat_live import _team_key
+        allowed={tuple(pair) for pair in json.loads(args.allowed_pairs)}
+        schedule=schedule[schedule.apply(lambda r:(_team_key(r.home_team),_team_key(r.away_team)) in allowed,axis=1)].copy()
     if gws_set is not None:
         schedule = schedule[schedule.gameweek.isin(gws_set)].copy()
     if args.missing_only:
-        schedule = missing_match_schedule(schedule,out_dir,season_id,league_slug)
+        missing = missing_match_schedule(schedule,out_dir,season_id,league_slug)
+        recheck_ids={int(value) for value in args.recheck_match_ids.split(',') if value.strip()}
+        rechecks=schedule[pd.to_numeric(schedule.game_id,errors='coerce').isin(recheck_ids)]
+        schedule=pd.concat([missing,rechecks],ignore_index=True).drop_duplicates('game_id')
         if schedule.empty:
             print("NO_ACTION_REQUIRED: provider has no missing completed match payloads available.")
             return
@@ -349,6 +369,41 @@ def main():
     pms_path = out_dir / f"understat_player_match_stats_{season_id}_{league_slug}.csv"
     players_path = out_dir / f"understat_players_season_{season_id}_{league_slug}.csv"
 
+    # Validate before replacing any usable cached match. Missing/partial
+    # corrections must not erase the prior provider observations.
+    selected_ids=set(pd.to_numeric(schedule.game_id,errors='raise').astype(int))
+    observed_ids=set(pd.to_numeric(pms.game_id,errors='raise').astype(int))
+    if selected_ids-observed_ids or pms.empty:
+        raise ValueError('Understat returned incomplete player data; existing caches retained')
+    if 'player_id' not in pms or pms.duplicated(['game_id','player_id']).any():
+        raise ValueError('Understat returned duplicate or unidentified player-match observations')
+    if 'team_id' not in pms or pms.groupby('game_id').team_id.nunique().ne(2).any() or pms.groupby(['game_id','team_id']).player_id.nunique().lt(11).any():
+        raise ValueError('Understat returned incomplete match-side player coverage; existing caches retained')
+    for metric in ('home_xg','away_xg'):
+        if metric not in schedule or pd.to_numeric(schedule[metric],errors='coerce').isna().any():
+            raise ValueError('Understat returned incomplete team metrics; existing caches retained')
+    prior=pd.read_csv(pms_path) if pms_path.exists() else pd.DataFrame()
+    prior_schedule=pd.read_csv(schedule_path) if schedule_path.exists() else pd.DataFrame()
+    schedule['maturity']='PRELIMINARY'
+    schedule['retrieved_at']=pd.Timestamp.now(tz='UTC').isoformat()
+    for index,row in schedule.iterrows():
+        if prior.empty or prior_schedule.empty:continue
+        old=prior[pd.to_numeric(prior.game_id,errors='coerce').eq(int(row.game_id))]
+        new=pms[pd.to_numeric(pms.game_id,errors='coerce').eq(int(row.game_id))]
+        columns=sorted(set(new.columns)&set(old.columns)-{'retrieved_at','maturity'})
+        equal=False
+        if len(old)==len(new) and columns and set(old.columns)-{'retrieved_at','maturity'}==set(new.columns)-{'retrieved_at','maturity'}:
+            try:
+                # CSV inference can turn identical integer-valued metrics into
+                # floats. Compare values, not the strings "1" and "1.0".
+                pd.testing.assert_frame_equal(old[columns].sort_values('player_id').reset_index(drop=True),new[columns].sort_values('player_id').reset_index(drop=True),check_dtype=False,check_exact=True)
+                equal=True
+            except AssertionError:
+                pass
+        old_team=prior_schedule[pd.to_numeric(prior_schedule.game_id,errors='coerce').eq(int(row.game_id))]
+        equal=equal and len(old_team)==1 and all(float(old_team.iloc[0][m])==float(row[m]) for m in ('home_xg','away_xg'))
+        if equal:schedule.at[index,'maturity']='STABLE'
+
     # Write
     if args.mode == "overwrite":
         schedule_out = overwrite_csv(schedule, schedule_path)
@@ -373,4 +428,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except ProviderUnavailable as exc:
+        print('UNDERSTAT_RESULT=' + json.dumps(exc.result()))
+        raise SystemExit(75)

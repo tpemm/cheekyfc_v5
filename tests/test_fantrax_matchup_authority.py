@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 from uuid import uuid4
 
-from fantrax.live.matchup_acquisition import commit_live_scoring, normalize_live_scoring, three_way_reconciliation
+from fantrax.live.matchup_acquisition import apply_verified_active_scores, commit_live_scoring, normalize_live_scoring, three_way_reconciliation
 from fantrax.live.pipeline import _apply_live_matchup_scores
 
 
@@ -40,6 +40,28 @@ def test_three_way_reconciliation_separates_authority_states():
     managers,players=three_way_reconciliation(matchups,live,csv)
     assert managers.loc[managers.fantrax_team_id.eq("t1"),"status"].iat[0]=="SOURCE_STATE_DIFFERENCE"
     assert managers.diff_matchup_vs_live.abs().max()==0 and players.status.eq("review").sum()==1
+
+
+def test_verified_live_scores_correct_active_csv_and_preserve_original():
+    matchups,live=normalize_live_scoring(payload(),season_id="2627",period=1,acquired_at="now")
+    csv=live.rename(columns={"fantrax_team_id":"current_manager_id","live_scoring_fpts":"fantasy_points"}).copy()
+    csv["current_manager_name"]=csv.manager;csv["player_name"]=csv.player_name
+    csv.loc[csv.current_manager_id.eq("t1"),"fantasy_points"]+=2
+    corrected,audit=apply_verified_active_scores(csv,matchups,live)
+    assert corrected.loc[corrected.current_manager_id.eq("t1"),"fantasy_points"].iat[0]==81
+    assert corrected.loc[corrected.current_manager_id.eq("t1"),"fantasy_points_csv_original"].iat[0]==83
+    assert len(audit)==1 and audit.difference.iat[0]==-2
+    managers,_=three_way_reconciliation(matchups,live,corrected)
+    assert managers.status.eq("EXACT_ALL").all()
+
+
+def test_verified_score_overlay_refuses_disagreeing_authorities():
+    matchups,live=normalize_live_scoring(payload(),season_id="2627",period=1,acquired_at="now")
+    csv=live.rename(columns={"fantrax_team_id":"current_manager_id","live_scoring_fpts":"fantasy_points"}).copy()
+    csv["current_manager_name"]=csv.manager;csv["player_name"]=csv.player_name
+    matchups.loc[0,"home_score"]+=1
+    with pytest.raises(ValueError,match="do not agree"):
+        apply_verified_active_scores(csv,matchups,live)
 
 
 def test_failed_commit_preserves_prior_valid_cache():

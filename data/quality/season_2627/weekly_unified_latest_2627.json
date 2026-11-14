@@ -1,12 +1,12 @@
 {
   "status": "CURRENT",
-  "unified_rows": 1950,
-  "all_player_unique": 668,
-  "rostered": 571,
-  "all_player_only": 1379,
-  "waiver_rows": 1379,
-  "whoscored": 1179,
-  "understat": 790,
+  "unified_rows": 7016,
+  "all_player_unique": 711,
+  "rostered": 1903,
+  "all_player_only": 5113,
+  "waiver_rows": 5113,
+  "whoscored": 3973,
+  "understat": 1061,
   "fantasy_allowed_rows": 80,
-  "elapsed_seconds": 0.205
+  "elapsed_seconds": 0.591
 }

@@ -14,14 +14,15 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 06f8y,pr_adf9492293f2d2b3,Alex Scott,BOU,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 072pc,pr_69ecf977547f6e56,Alex Tóth,BOU,False,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 0646f,pr_9648b8844d3d1944,Alexander Isak,LIV,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
-0522h,pr_9dffcfe274072c9c,Alexis Mac Allister,LIV,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+0522h,pr_9dffcfe274072c9c,Alexis Mac Allister,LIV,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 075zi,pr_ac27de8bd8975535,Alfie Cresswell,LEE,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 04sjt,pr_883ca333cedd9e1d,Alisson Becker,LIV,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 072j3,pr_54c7256afba4d21a,Alysson,AVL,False,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
-05r34,pr_9a13c659886b570d,Amad Diallo,MUN,True,True,True,True,False,True,False,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
+05r34,pr_9a13c659886b570d,Amad Diallo,MUN,True,True,True,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 063hu,pr_99f943869296d19a,Amadou Onana,AVL,True,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 070ci,pr_73ff6a76b2d4d0f1,Amine Adli,BOU,True,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-03gu5,pr_69f760b81327318e,Andrew Robertson,TOT,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+06zbq,pr_a6973b9490ccd905,Andre Harriman-Annous,ARS,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+03gu5,pr_69f760b81327318e,Andrew Robertson,TOT,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 068a0,pr_9e304676b4df73b8,Andrey Nascimento dos Santos,MUN,False,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 076dw,pr_1e8ff68f8813db76,Anis Mehmeti,IPS,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 05ogb,pr_8493b45afe280328,Anthony Elanga,NEW,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
@@ -30,7 +31,7 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 03rzp,pr_bcba710d6cc43263,Antonee Robinson,FUL,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 06y4g,pr_d744dad9244199c1,Antoni Milambo,BRF,False,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06r6s,pr_338677b0fe674e21,Antonín Kinský,TOT,True,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
-06uzy,pr_6a464e0bcff04ad8,Tanaka Ao,LEE,False,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+06uzy,pr_6a464e0bcff04ad8,Tanaka Ao,LEE,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 05y7c,pr_f91c6aa94afb5d40,Archie Gray,TOT,False,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 076df,,Archie Howard,HUL,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06kqy,pr_2677baa48032bbaf,Ayden Heaven,MUN,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
@@ -44,7 +45,7 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 06zbw,pr_cd36c91775a4d330,Benjamin Lecomte,FUL,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06zxy,pr_df2652bcd562672c,Benjamin Sesko,MUN,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 06804,pr_cca5072fcdc2d6be,Benoît Badiashile Mukinayi,CHE,False,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-04qor,pr_d28fd72b75e43f2e,Bernd Leno,FUL,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+04qor,pr_d28fd72b75e43f2e,Bernd Leno,FUL,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 06fvn,pr_3d47d472fd72a71a,Beto,EVE,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 05l2z,pr_cd2d216755538e53,Bobby Thomas,COV,True,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 06yey,pr_d3c6d9758c0d58f0,Borna Sosa,CRY,False,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
@@ -52,7 +53,7 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 06r7l,,Bradley Burrowes,AVL,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 072iu,,Braiden Graham,EVE,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 04gyd,pr_4b0a795381846473,Brandon Austin,TOT,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-076db,pr_93aaa65524dc1a19,Brandon Thomas-Asante,COV,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+076db,pr_93aaa65524dc1a19,Brandon Thomas-Asante,COV,True,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 061vp,pr_e6ad775ebcbdd929,Brenden Aaronson,LEE,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 061ya,pr_8dd827936e2d9efa,Brennan Johnson,CRY,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 070hc,pr_3d7f59e97baad57a,Brian Brobbey,SUN,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
@@ -61,17 +62,20 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 05ylj,pr_ed3f6fe23a1573ef,Bruno Guimarães Rodriguez Moura,NEW,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 05trb,pr_13d2678f20f4b4d8,Bryan Mbeumo,MUN,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 04y92,pr_349e8b56152838e2,Bukayo Saka,ARS,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
+06nvb,,Caleb Kporha,CRY,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 04mi4,pr_6b4ee8cc0a3a552a,Callum Hudson-Odoi,NOT,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+06qq8,,Callum Olusesi,TOT,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 03r8x,pr_0c89d789a87ac7de,Callum Wilson,BRF,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
-0554g,pr_02b8492ea4da17a2,Calvin Bassey,FUL,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+0554g,pr_02b8492ea4da17a2,Calvin Bassey,FUL,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 061z5,pr_91ff980aa0d566ac,Calvin Ramsay,LIV,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 045ob,pr_6758ee2f9c6c5ea3,Caoimhín Kelleher,BRF,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 062ct,pr_5e49c1cd91f1f34d,Carl Rushworth,COV,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 0687c,pr_8d3f0ea5951aca59,Carlos Alcaraz Durán,EVE,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 06fwi,pr_f75241e3fdbbceee,Carlos Baleba,BHA,True,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+073ac,pr_ea7e5bbc6bc7c152,Ceadach O'Neill,ARS,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 05o6g,pr_a0302c0007a9a423,Cédric Kipré,IPS,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06mnn,,Chadi Riad,CRY,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
-06xzd,pr_843d241b1c35a592,Charalampos Kostoulas,BHA,False,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+06xzd,pr_843d241b1c35a592,Charalampos Kostoulas,BHA,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 076dh,pr_2496a21ed1877ded,Charlie Hughes,HUL,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06rwp,,Charlie Tasker,BHA,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 062ot,pr_7edff555774d7c8e,Cheick Doucouré,CRY,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
@@ -91,15 +95,15 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 076kd,pr_82f652c51bb536fc,Costinha,BHA,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06zbm,pr_1e3bcfa8d017dca2,Cristhian Mosquera,ARS,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 04o82,pr_8e1c01c626f74500,Curtis Jones,LIV,True,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-06mnc,pr_5d553e6120b9bf92,Daichi Kamada,CRY,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
-02lsa,pr_e498483dbe5f9df9,Dan Burn,NEW,True,True,True,True,False,True,False,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
+06mnc,pr_5d553e6120b9bf92,Daichi Kamada,CRY,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+02lsa,pr_e498483dbe5f9df9,Dan Burn,NEW,True,True,True,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 06zna,pr_0ba804aa25588fd7,Dan Ndoye,NOT,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 068lx,pr_bbe3dd6e230317d6,Dango Ouattara,BRF,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 03yr0,pr_9408d0ec5ea4f903,Daniel James,LEE,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 06jgi,pr_d97faf00cf6a46e9,Daniel Muñoz Mejía,CRY,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 05nns,pr_16e9fdda80585024,Daniel Ballard,SUN,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 02lnx,pr_bb63dba0111b5f09,Danny Welbeck,BHA,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
-04gpx,pr_73bc3e2e40864d74,Dara O'Shea,IPS,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+04gpx,pr_73bc3e2e40864d74,Dara O'Shea,IPS,True,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 06uzv,pr_8d7bd2aa76dc604e,Dário Luís Essugo,CHE,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 062du,pr_c3e918a39e04702e,Darko Gyabi,HUL,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 03mga,pr_e3de58b125594a8f,Darnell Furlong,IPS,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
@@ -107,9 +111,10 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 04rh9,pr_a892ecc8ca451d68,David Brooks,BOU,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 02t13,pr_1f29f11d0ef579ad,David Button,IPS,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 05tqx,pr_3b1295b024803db9,David Raya Martín,ARS,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
+06zod,pr_dd37029a24e9d4f9,Dean Benamar,CRY,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 03yww,pr_5987c098c6f749a3,Dean Henderson,CRY,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 04agz,pr_45805a2b75c1e96f,Declan Rice,ARS,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
-05ylx,pr_ea00cb9668884e19,Dejan Kulusevski,TOT,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+05ylx,pr_ea00cb9668884e19,Dejan Kulusevski,TOT,True,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 063y7,pr_ac6230daea5d3858,Destiny Udogie,TOT,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 06r5b,pr_329559eeac9e3565,Diego Gómez Amarilla,BHA,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 070hn,pr_7affe6c8600663d1,Dilane Bakwa,NOT,False,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
@@ -117,13 +122,13 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 04qfz,pr_e7b617b33cb1864c,Diogo Dalot Teixeira,MUN,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 06fuw,pr_b03c7ea777cad526,Đorđe Petrović,BOU,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 049tq,pr_750d10429982dc3b,Dominic Calvert-Lewin,LEE,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
-03fgo,pr_91cf519182d6d59f,Dominic Solanke-Mitchell,TOT,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+03fgo,pr_91cf519182d6d59f,Dominic Solanke-Mitchell,TOT,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 06cmm,pr_fab432a2d50fcc13,Dominik Szoboszlai,LIV,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 04p0d,pr_251f689ab7952402,Dwight McNeil,EVE,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 05nt6,pr_cfdf3245ca15b1b5,Eberechi Eze,ARS,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 04ge9,pr_bb928273cdae7eea,Eddie Nketiah,CRY,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 066r9,pr_3cf050eefa7ee764,Yehor Yarmoliuk,BRF,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
-06xza,pr_d2e3bb4c285697a7,Junior Kroupi,BOU,True,True,True,True,False,True,False,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
+06xza,pr_d2e3bb4c285697a7,Junior Kroupi,BOU,True,True,True,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 076dl,pr_070e3e67919b4412,Eliot Matazo,HUL,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 05u40,pr_4dfedf6e2920efb8,Ellery Balcombe,BRF,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 05opj,pr_55592e1b99371400,Elliot Anderson,MCI,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
@@ -139,7 +144,7 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 061vq,pr_64e2084ca1afac52,Erling Haaland,MCI,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 06yxe,pr_c56dfb7c82cbcc0b,Estêvão Almeida de Oliveira Gonçalves,CHE,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 04lav,pr_45275615e21639d9,Ethan Ampadu,LEE,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
-05tr1,pr_0d497f94993867ad,Ethan Pinnock,BRF,False,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+05tr1,pr_0d497f94993867ad,Ethan Pinnock,BRF,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 06p6j,pr_76f14d795dac1626,Francisco Evanilson de Lima Barbosa,BOU,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 06zwj,pr_665420f3d472e10f,Evann Guessand,AVL,False,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 076ki,pr_99b2c4f6bac759dc,Ewen Jaouen,NEW,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
@@ -154,12 +159,13 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 02ltw,pr_e25a0fd8f803e984,Fraser Forster,BOU,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06s7r,,Freddie Simmonds,BHA,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 03m5i,pr_b334a8f437b9649d,Freddie Woodman,LIV,True,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-06yb7,pr_870dfbdf3b841502,Gabriel Gudmundsson,LEE,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+06yb7,pr_870dfbdf3b841502,Gabriel Gudmundsson,LEE,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 045c8,pr_284e4e94d5730715,Gabriel Fernando de Jesus,ARS,True,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 05nzu,pr_244b54d86191f031,Gabriel dos Santos Magalhães,ARS,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 052h5,pr_f0ee48197b16402f,Gabriel Martinelli Silva,ARS,True,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 063c2,pr_3d77a84bfb4a3523,Gabriel Slonina,CHE,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06zvn,,George Hemmings,AVL,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+06ygl,pr_1c3bcec39b03dce4,George King,CRY,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 0689w,pr_fc59d9697d9a94cf,Georginio Rutter,BHA,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 076kf,pr_99201178801a0253,Geovany Quenda,CHE,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 070hs,pr_b31960aff73505b2,Gianluigi Donnarumma,MCI,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
@@ -169,7 +175,7 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 06y29,pr_3ec4518bad421e91,Habib Diarra,SUN,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 076da,pr_88865773f91e577c,Haji Wright,COV,True,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06jfe,pr_a95f68a916c30984,Hákon Rafn Valdimarsson,BRF,False,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-06onv,pr_6edfb6965522f2b0,Harrison Armstrong,EVE,False,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+06onv,pr_6edfb6965522f2b0,Harrison Armstrong,EVE,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 037mt,pr_13686e31ddcfeae5,Harrison Reed,FUL,False,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 03gu4,pr_33a323c4c90c95ab,Harry Maguire,MUN,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 03rxs,pr_9c2e53f366f2cf26,Harry Wilson,LEE,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
@@ -179,29 +185,31 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 06zbz,pr_9cf94938fc8ac995,Hugo Ekitiké,LIV,True,True,True,True,False,True,False,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 052cb,pr_8248fe15613eed8e,Ian Maatsen,AVL,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 06fxu,pr_4c4310c7412bd49a,Ibrahim Sangaré,NOT,False,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+072x7,pr_ced47925e3f3f544,Ife Ibrahim,ARS,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06y9o,pr_ecfdf1e807e2fe63,Igor Jesus Maciel da Cruz,NOT,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 06eka,pr_25fff947d64dda36,Igor Julio dos Santos de Paulo,BHA,False,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06mn0,pr_b1371608f0db5c93,Igor Thiago Nascimento Rodrigues,BRF,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 06v01,pr_45dea8bf8c0b1038,Ilia Gruev,LEE,False,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 05r94,pr_47680bd841752bac,Iliman Ndiaye,EVE,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 05mzt,pr_697f2f8dc9b7b339,Illan Meslier,ARS,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-05748,pr_66c262bd266b1535,Ismaïla Sarr,CRY,True,True,True,True,False,True,False,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
+05748,pr_66c262bd266b1535,Ismaïla Sarr,CRY,True,True,True,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 032aa,pr_9dbbd0694b98abcc,Jack Butland,HUL,True,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 05244,pr_48d75cf5aacf5c68,Jack Clarke,IPS,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06mul,pr_cf992af79b4e943f,Jack Fletcher,MUN,False,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 02lm7,pr_9b41dca09396d8c0,Jack Grealish,MCI,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
-067ys,pr_b655ef0c4648a52a,Jack Hinshelwood,BHA,True,True,True,True,True,True,False,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+067ys,pr_b655ef0c4648a52a,Jack Hinshelwood,BHA,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 076d3,pr_8423ecb420e3995f,Jack Rudoni,COV,True,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 06mg2,pr_d3ac41dee5429a37,Jack Taylor,IPS,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+070eq,pr_0a3793f9ac3ccf77,Jack Whittaker,SUN,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06msc,pr_d98078d761abad72,Jacob Greaves,IPS,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 03am7,pr_d9a272007b20d346,Jacob Murphy,NEW,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 051k3,pr_5380fdaae49410f3,Jacob Ramsey,NEW,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
-05rff,pr_c040463bc62a3621,Jaden Philogene,IPS,True,True,False,True,False,True,False,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
+05rff,pr_c040463bc62a3621,Jaden Philogene,IPS,False,True,False,True,False,True,False,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 061vk,pr_4464c74a695b104f,Jaidon Anthony,BRF,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 06ygm,pr_bb3430ffb58b15d2,Jair Paula da Cunha Filho,NOT,False,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 06v51,pr_8fd6ab985ff72339,Jaka Bijol,LEE,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 02lpi,pr_87ff1b4977de681a,Jake Bidwell,COV,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-062oh,pr_15e16bf0309f74aa,Jake O'Brien,EVE,True,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+062oh,pr_15e16bf0309f74aa,Jake O'Brien,EVE,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 04spw,pr_dfe2e59ea9df2439,James Garner,EVE,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 061vb,pr_5806465caac71606,James Hill,BOU,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 0521z,pr_ff824cbc8613648d,James Justin,LEE,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
@@ -213,17 +221,19 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 06avm,,James Wright,AVL,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06y9n,pr_ab86aa311f3fe5ed,Jamie Bynoe-Gittens,CHE,True,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 05oh0,pr_e57c0d25a5f267f6,Jan Paul van Hecke,TOT,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
-076kc,pr_85d6f7bc47e6aadc,Jannik Schuster,BRF,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+076kc,pr_85d6f7bc47e6aadc,Jannik Schuster,BRF,False,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 05l27,pr_095fc765499cd3c7,Jarrad Branthwaite,EVE,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 04rha,pr_13a28759fafa657c,Jason Steele,BHA,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-03fgl,pr_d522b1300b9ba94f,Jay Dasilva,COV,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+03fgl,pr_d522b1300b9ba94f,Jay Dasilva,COV,False,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 070hb,pr_ff000865df0b15ef,Jaydee Canvot,CRY,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
-05o8o,pr_e71affba61ec9f61,Jayden Bogle,LEE,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+05o8o,pr_e71affba61ec9f61,Jayden Bogle,LEE,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+06klv,,Jayden Danns,LIV,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 075sh,pr_8251b0daf8230c5f,Jayden Lienou,LEE,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 05r8o,pr_c5a6107808050916,Jean-Philippe Mateta,CRY,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
-04tzt,pr_08c967ab726d8ca4,Jefferson Lerma Solís,CRY,True,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+04tzt,pr_08c967ab726d8ca4,Jefferson Lerma Solís,CRY,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+070eo,pr_74be13a8b33bde2d,Jenson Jones,SUN,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06v05,pr_d5c0984bfd9b4550,Jeremie Frimpong,LIV,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
-06fup,pr_bcbc5aa7856f9649,Jérémy Doku,MCI,True,True,True,True,False,True,False,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
+06fup,pr_bcbc5aa7856f9649,Jérémy Doku,MCI,True,True,True,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 06rmv,pr_9fd2c40ffdc45a2b,Jeremy Monga,MCI,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 05os8,pr_d3426929b4f91b2e,Joachim Andersen,FUL,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 068yd,pr_cde3bbb99f12757b,Joao Gomes,AVL,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
@@ -231,27 +241,27 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 072o9,pr_004aac7dc10b116b,Djiamgone Jocelin Ta Bi,SUN,False,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 05n3u,pr_35795495d867c8b3,Joe Gelhardt,HUL,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 03yqz,pr_1097c90bd38d80f7,Joe Rodon,LEE,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
-04ge6,pr_097ebba0bedd1153,Joe Willock,NEW,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+04ge6,pr_097ebba0bedd1153,Joe Willock,NEW,False,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 04h87,pr_36c16f1607d1980f,Joel Latibeaudiere,COV,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-0554i,pr_a32f5af33c18dffb,Joelinton Cássio Apolinário de Lira,NEW,True,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+0554i,pr_a32f5af33c18dffb,Joelinton Cássio Apolinário de Lira,NEW,True,True,True,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 02m5l,pr_69e1eb773f5ff783,John Egan,HUL,True,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 051k0,pr_d6bde77cc34cf0fb,John McGinn,AVL,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 070gt,pr_5586d166809ee771,John Victor Maciel Furtado,NOT,False,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 070hr,pr_a237495b0b94cc5d,Jonah Kusi-Asare,FUL,False,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-02lk5,,Jordan Henderson,BRF,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+02lk5,pr_9f030dbf4c57dc22,Jordan Henderson,BRF,True,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 032f9,pr_ee05e4712e802da3,Jordan Pickford,EVE,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 06nyw,pr_3a12e2c9920518da,Jorge Cuenca Barreno,FUL,False,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
-06mow,pr_ea3432e53b091cbe,Jørgen Strand Larsen,CRY,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
-06zqq,pr_f3e7a6baadff7528,Jorrel Hato,CHE,False,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+06mow,pr_ea3432e53b091cbe,Jørgen Strand Larsen,CRY,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+06zqq,pr_f3e7a6baadff7528,Jorrel Hato,CHE,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 03r93,pr_b4cfddc4e3ac13dc,Joe Gomez,LIV,True,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06kwp,pr_f24a9a9c40279a56,Josh Acheampong,CHE,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 048xg,pr_bc9564761c964d6f,Josh Dasilva,BRF,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 076d6,pr_0817e0e832ad4eb1,Josh Eccles,COV,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06jh3,pr_48aea4da65a5a244,Josh King,FUL,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
-06mve,pr_f0eb31a0b0046eb8,Joshua Zirkzee,MUN,True,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+06mve,pr_f0eb31a0b0046eb8,Joshua Zirkzee,MUN,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 06ex4,pr_16794967f48eec62,Joško Gvardiol,MCI,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 06r7f,pr_eaa458a461dfd8af,Julio Soler Barreto,BOU,False,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-06dmj,pr_9259512d36ac24db,Jurriën Timber,ARS,True,True,True,True,False,True,False,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
+06dmj,pr_9259512d36ac24db,Jurriën Timber,ARS,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 06kx1,pr_b2bc47581448ceb9,Justin Devenny,CRY,False,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06clt,pr_2cfd54c576f1853d,Justin Kluivert,BOU,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 06pry,pr_d558b69abee50c37,Kaden Braithwaite,MCI,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
@@ -262,7 +272,7 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 05y55,pr_38a5cdff82d6e88f,Kasey McAteer,IPS,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 072mp,pr_7137e2608a215ab7,Kaye Furo,BRF,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 062p3,pr_afc982e21b7a6055,Keane Lewis-Potter,BRF,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
-05oeh,pr_fdad4dd485095d9d,Kenny Tete,FUL,True,True,True,True,False,True,False,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
+05oeh,pr_fdad4dd485095d9d,Kenny Tete,FUL,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 04u40,pr_5ab5fac85b8b7d1a,Kepa Arrizabalaga Revuelta,ARS,True,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 070hj,pr_14a035f217071a3f,Kevin Santos Lopes de Macedo,FUL,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 057cr,pr_ba572aab8d270f02,Kevin Danso,TOT,False,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
@@ -279,7 +289,7 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 062p5,pr_00d39bc2f5988f3a,Levi Samuels Colwill,CHE,True,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 076dg,pr_afa9e82138c5780c,Lewie Coyle,HUL,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 043qy,pr_a131374631213ea2,Lewis Cook,BOU,False,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
-04e1c,pr_962c2169262d1258,Lewis Dunk,BHA,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+04e1c,pr_962c2169262d1258,Lewis Dunk,BHA,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 05y9n,pr_3155624400344969,Lewis Hall,NEW,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 06ab3,pr_6b1503595658653c,Lewis Miley,NEW,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 05oig,pr_61bae9b636353606,Liam Delap,CHE,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
@@ -287,6 +297,7 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 052h1,pr_18c50d39ec202943,Liam Millar,HUL,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 062pl,pr_6c60ac423ef1985b,Lisandro Martínez,MUN,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 06do4,pr_97a714d57a9bcc80,Louie Koumas,HUL,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+06exj,,Luca Gunter,TOT,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 072zr,pr_e8e83548443fbc95,Luca Netz,NOT,False,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 06qq9,pr_a4d73e3a62a454e6,Luca Williams-Barnett,TOT,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06mn7,pr_e5c2cba2c68e7e33,Lucas Bergvall,TOT,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
@@ -297,6 +308,7 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 02oq6,pr_ef09ca55e490cf1f,Luke Shaw,MUN,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 06mfy,pr_2e4fe6053070ac9b,Luke Woolfenden,COV,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 0700p,pr_76368ffff4df9a38,Malick Thiaw,NEW,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
+072lp,,Malik Olayiwola,EVE,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06clz,pr_d6a4224c0561e838,Malo Gusto,CHE,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 06uzu,pr_c0299c01d0d2b68f,Mamadou Sarr,CHE,False,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06pib,pr_e33287a2eeaf16cf,Manuel Ugarte Ribeiro,MUN,False,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
@@ -309,6 +321,7 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 0639x,pr_fcf2af15118d7978,Marcus Tavernier,BOU,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 05n09,pr_e931c1c587df5655,Mark Gillespie,NEW,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 04vy4,pr_79387cf9da776c7a,Mark Travers,EVE,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+06zbn,pr_a55bb1838415832b,Marli Salmon,ARS,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 05r9b,pr_41ec866daf042593,Martin Ødegaard,ARS,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 06y9z,pr_47b0599c346cde6a,Martín Zubimendi Ibáñez,ARS,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 052cd,pr_bdd1b33424d4dcb1,Mason Mount,MUN,True,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
@@ -317,12 +330,12 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 06pe1,pr_de41a73cc01c496b,Mateus Fernandes,TOT,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 067yz,pr_9b970c3006765d1d,Matheus Santos Carneiro da Cunha,MUN,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 063zi,pr_42d45040ec2b1b52,Matheus Nunes,MCI,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
-05tr9,pr_38bfad6a4ff70e49,Mathias Jensen,BRF,True,True,True,True,True,True,False,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+05tr9,pr_38bfad6a4ff70e49,Mathias Jensen,BRF,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 06rm8,pr_f6e29d19a4729fe2,Mathys Tel,TOT,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 06mpp,pr_87c7f1ee97a99a55,Mats Wieffer,BHA,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 076dn,pr_b10dd88466762544,Matt Crooks,HUL,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 03mfe,pr_250a525c8fb0b806,Matt Grimes,COV,True,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
-04qfq,pr_9fc60717bf434fd5,Matt O'Riley,BHA,True,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+04qfq,pr_9fc60717bf434fd5,Matt O'Riley,BHA,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 0372y,pr_3154180ed5036758,Matt Targett,HUL,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06p4k,pr_9e1acb3d0bd2a415,Matthijs de Ligt,MUN,True,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 05o4b,pr_2c91b2e08c6b2552,Matty Cash,AVL,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
@@ -335,6 +348,7 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 070hi,pr_146327c690c9dfc1,Merlin Röhl,EVE,False,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 06rgg,pr_b927ef5c035c5997,Michael Kayode,BRF,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 0327r,pr_777200da1189e691,Michael Keane,EVE,True,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+06zrs,,Michael Laffey,LIV,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06ezb,pr_ce7b7886879b0739,Micky van de Ven,TOT,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 076d1,pr_05c7deca11405ad2,Miguel Angel Brau,COV,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 04hk9,pr_21aeca1b2187342a,Mikel Merino Zazón,ARS,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
@@ -364,13 +378,13 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 072zs,pr_57dcdf49fa6ad0c0,Nilson Angulo,SUN,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 070cj,pr_73449eaf1ab68772,Noah Okafor,LEE,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 06y59,pr_c12e367361f3c17c,Noah Sadiki,SUN,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
-068n8,pr_c11c67017662dd73,Noni Madueke,ARS,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+068n8,pr_c11c67017662dd73,Noni Madueke,ARS,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 0703c,pr_ce87cfe19ab26a49,Nordi Mukiele,SUN,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 06p4j,pr_8ef17c294f616856,Noussair Mazraoui,MUN,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 03frx,pr_356e3da30e713a37,Ola Aina,NOT,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 076cw,pr_7a0f331c46be60e4,Oliver Dovin,COV,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 0477b,pr_7f943b8d8ebf5823,Oliver McBurnie,HUL,True,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
-06y26,pr_25ae865fd14866d2,Olivier Boscagli,BHA,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+06y26,pr_25ae865fd14866d2,Olivier Boscagli,BHA,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 05ocl,pr_bcbfe365b27c37f9,Ollie Watkins,AVL,True,True,True,True,False,True,False,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 0700t,pr_7950f314407f0ed7,Omar Alderete,SUN,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 06rf9,pr_7fdb04b7b709b28d,Omar Marmoush,MCI,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
@@ -390,7 +404,7 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 05os4,pr_639909e4130562ea,Rayan Aït-Nouri,MCI,True,True,True,True,False,True,False,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 06v07,pr_7b6fd7a0b2028e59,Rayan Cherki,MCI,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 051k7,pr_329aa4ed110ef47e,Reece James,CHE,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
-05o2p,pr_e76d89b210b386d8,Regan Slater,HUL,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+05o2p,pr_e76d89b210b386d8,Regan Slater,HUL,True,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 06yb9,pr_35c335984a878d48,Reinildo Mandava,SUN,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 04ge8,pr_046f9e7f065637a3,Reiss Nelson,BRF,False,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 05ubh,pr_79db27f0939900be,Remi Matthews,CRY,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
@@ -424,9 +438,9 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 06mvz,pr_19b0f43a1db7e807,Sávio Moreira de Oliveira,MCI,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 04ug0,pr_7d14212484bbcff7,Sean Longstaff,LEE,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 06rnn,pr_f481f2c3cc1325ac,Sean Neave,NEW,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-03ksl,pr_deac0127221bee1b,Semi Ajayi,HUL,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+03ksl,pr_deac0127221bee1b,Semi Ajayi,HUL,True,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 070hl,pr_e682a76c8f952a69,Senne Lammens,MUN,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
-05220,pr_a69d4edf2c5840d2,Sepp van den Berg,BRF,True,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+05220,pr_a69d4edf2c5840d2,Sepp van den Berg,BRF,True,True,True,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 06v0c,pr_fb232baa9d54780d,Shea Lacey,MUN,False,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 033l8,pr_159ce2d38a11482d,Simon Moore,SUN,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 076dx,pr_7443a348af1c9757,Sindre Walle Egeli,IPS,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
@@ -448,16 +462,17 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 03dwz,pr_ed1555b0ceeeb2c0,Tom Heaton,MUN,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06cmt,pr_181b0abd1b0ce931,Tom King,EVE,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06nk0,pr_18fe07f98cf1384e,Tommy Setford,ARS,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-03yeg,pr_cce46d68831b98d4,Tosin Adarabioyo,CHE,True,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+03yeg,pr_cce46d68831b98d4,Tosin Adarabioyo,CHE,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 06v0g,pr_523827882c94cabf,Trai Hume,SUN,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 06hze,pr_8813057d0d17c524,Trey Nyoni,LIV,False,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 062h7,pr_c1967d4a51c72131,Tyler Adams,BOU,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 06195,pr_1aa760d68b11a602,Tyler Dibling,EVE,False,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06v0a,pr_499cca970a737af9,Tyler Fletcher,MUN,False,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+06zc8,,Tynan Thompson,MUN,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 05akv,pr_d1e57b4a1b01e197,Tyrick Mitchell,CRY,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 06l4i,pr_fcffb1691d80c346,Tyrique George,EVE,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 03rec,pr_1465ee1e7e1b56ba,Tyrone Mings,AVL,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
-05s08,pr_9b6355573f72b76b,Tino Livramento,NEW,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+05s08,pr_9b6355573f72b76b,Tino Livramento,NEW,True,True,True,True,True,True,False,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 070h9,pr_83c8f0a378bae427,Veljko Milosavljevic,BOU,False,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 04fk8,pr_243687ad8f276898,Victor Lindelöf,AVL,False,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 076qg,pr_2dc8909ca052885f,Victor Munoz,LIV,True,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
@@ -468,6 +483,7 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 05tre,pr_47422fce4553de7a,Vitaly Janelt,BRF,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 06xze,pr_673ce517bbc5c467,Walter Benítez,CRY,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06fso,pr_54f511d8f8bd84de,Endo Wataru,LIV,False,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+06zrq,,Wellity Lucky,LIV,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 05opl,pr_e348963d95814752,Wesley Fofana,CHE,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 064a0,pr_4344aca4affbf1c5,Wilfried Gnonto,LEE,True,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 04f6o,pr_217d82a1e5b8b409,Will Hughes,CRY,False,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
@@ -476,51 +492,49 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 06v0t,pr_c8af411415f16716,Wilson Isidor,SUN,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 06fhy,pr_9c271413aeaf6ee4,Wilson Odobert,TOT,True,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 070fa,pr_57543e845a8f6224,Xavi Simons,TOT,True,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-06c6g,pr_10d36a74d20364a2,Yankuba Minteh,BHA,True,True,True,True,False,True,False,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
-068yc,pr_b4e644ab2a84ced7,Yasin Ayari,BHA,True,True,True,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+06c6g,pr_10d36a74d20364a2,Yankuba Minteh,BHA,True,True,True,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
+068yc,pr_b4e644ab2a84ced7,Yasin Ayari,BHA,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 070f9,pr_a8e4a64c8e7e0880,Yéremy Pino Santos,CRY,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 05uor,pr_c4956b95bac62985,Yoane Wissa,NEW,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 04yo7,pr_749464ce11d88f9b,Youri Tielemans,MUN,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 06442,pr_c5ff76f975f904f0,Zach Abbott,NOT,False,True,True,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 076ke,pr_3a04345ebb0c439c,Zadok Yohanna,BHA,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+03m3q,FTX-03M3Q,Ainsley Maitland-Niles,,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 03ybi,FTX-03YBI,Marcus Rashford,MUN,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 061xs,FTX-061XS,Julio Enciso,,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 06cm1,,Nicolas Jackson,,True,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 06mgd,FTX-06MGD,Abdul Fatawu,IPS,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 06msb,FTX-06MSB,Malick Yalcouye,BHA,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
-06ymu,FTX-06YMU,El Hadji Malick Diouf,,True,True,False,True,False,True,False,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
-07848,,Johan Manzambi,AVL,True,True,False,True,False,True,False,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
-0784b,,Marco Palestra,CHE,True,True,False,True,False,True,False,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
-0784o,FTX-0784O,Oscar Mingueza,CRY,True,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
+06ymu,FTX-06YMU,El Hadji Malick Diouf,,True,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
+07848,FTX-07848,Johan Manzambi,AVL,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
+0784b,FTX-0784B,Marco Palestra,CHE,True,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 0784w,FTX-0784W,Emersonn,IPS,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
-0784x,FTX-0784X,Daizen Maeda,IPS,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 0784y,FTX-0784Y,Tarik Muharemovic,LEE,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 0784z,FTX-0784Z,Jeremy Jacquet,LIV,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 07877,FTX-07877,Mamadou Sangare,BRF,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 0787y,FTX-0787Y,Antonio Silva,BOU,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
-0788g,FTX-0788G,Lukas Hornicek,,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 07898,FTX-07898,Gonzalo Garcia,,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 078az,FTX-078AZ,Konstantinos Tzolakis,,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+078i7,FTX-078I7,Ronald Araujo,,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 078qg,FTX-078QG,Anan Khalaili,,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 078ud,FTX-078UD,Amar Dedic,,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
-0792s,FTX-0792S,Ayyoub Bouaddi,,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
-0793h,FTX-0793H,Exequiel Palacios,,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
-0793q,,Bradley Barcola,,True,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
-0793x,,Ibrahim Mbaye,,True,True,False,True,False,True,False,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
-07942,,Matias Fernandez-Pardo,,True,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
+078wl,FTX-078WL,Zion Suzuki,,True,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
+078wo,FTX-078WO,Nico Elvedi,,True,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
+0793q,FTX-0793Q,Bradley Barcola,,True,True,False,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
+0794d,FTX-0794D,Chema Andres,,True,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
+0794f,FTX-0794F,David Affengruber,,True,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 02lo6,,Daniel Bentley,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 02lzt,,Keith Andrews,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-03m3q,,Ainsley Maitland-Niles,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-03v6t,,Ben Chilwell,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+03v6t,FTX-03V6T,Ben Chilwell,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 04adp,FTX-04ADP,Aaron Wan-Bissaka,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 04ai5,FTX-04AI5,Geronimo Rulli,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 04mr4,FTX-04MR4,Martin Dubravka,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 04qos,FTX-04QOS,Issa Diop,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 051kg,,Max Aarons,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 052ce,,Vitezslav Jaros,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-052k6,,Taylor Harwood-Bellis,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+052k6,FTX-052K6,Taylor Harwood-Bellis,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 056as,,William Dennis,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-05n3v,FTX-05N3V,Konstantinos Tsimikas,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+05n3v,FTX-05N3V,Konstantinos Tsimikas,,False,True,False,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 05nip,,Dane Scarlett,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 05ogg,,Ajibola Alese,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 05rjn,,Jesurun Rak-Sakyi,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
@@ -534,9 +548,11 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 0626q,,Simon Adingra,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 062op,,Omar Richards,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 062ow,,David Ozoh,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+062p1,,Luke Chambers,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 062pa,,Joseph Whitworth,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 064oo,FTX-064OO,Amario Cozier-Duberry,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 065ao,FTX-065AO,Ethan Nwaneri,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+066ng,,Adler Nascimento,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06cm4,,Chiedozie Ogbene,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06dpw,,Kim Ji-Soo,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06ew2,FTX-06EW2,Axel Disasi,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
@@ -545,55 +561,70 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 06ews,,Dermot Mee,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06exa,,Matheus Franca,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06fg0,FTX-06FG0,Gustavo Hamer,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
-06igq,,Benjamin Fredrick,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+06igq,FTX-06IGQ,Benjamin Fredrick,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06j20,FTX-06J20,Valentin Barco,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06kue,,Habeeb Ogunneye,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06kyw,FTX-06KYW,Claudio Echeverri,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-06l2r,,Harry Amass,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+06l2r,FTX-06L2R,Harry Amass,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06lox,FTX-06LOX,Mikey Moore,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 06mg4,FTX-06MG4,Cameron Humphreys,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06mgk,,Jayden Meghoma,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06mn1,FTX-06MN1,Ibrahim Osman,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 06muk,,James Scanlon,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-06nbu,,Stephen Mfuni,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+06nbu,FTX-06NBU,Stephen Mfuni,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06p4l,,Julian Araujo,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-06phr,,Gustavo Nunes,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+06phr,FTX-06PHR,Gustavo Nunes,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06prt,FTX-06PRT,Triston Rowe,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-06r5m,,Aaron Anselmino,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+06r5m,FTX-06R5M,Aaron Anselmino,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06r9x,FTX-06R9X,Vitor Reis,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06rlf,,Eiran Cashin,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-06uzo,,Zian Flemming,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+06s7v,,Jaydan Kamason,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+06uzo,FTX-06UZO,Zian Flemming,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 06uzt,FTX-06UZT,Mike Penders,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+06v08,,Daniel Armer,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06v0f,,Jenson Seelt,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06v0k,,Alan Browne,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+06v0w,,Trey Ogunsuyi,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+06v0x,FTX-06V0X,Tymur Tutierov,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06xzi,,Tyler Bindon,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06xzp,,Luis Semedo,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06y27,FTX-06Y27,Loum Tchaouna,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 06ya6,,Kota Takai,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 06yxc,,Rory Mahady,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 0703h,,Arnaud Kalimuendo,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-070ha,,Florentino,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+070ha,FTX-070HA,Florentino,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 07847,,Modou Cisse,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 07849,FTX-07849,Alvaro Rodriguez,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 0784a,FTX-0784A,Michael Svoboda,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-0784c,,Olutayo Subuloye,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+0784c,FTX-0784C,Olutayo Subuloye,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 0784e,,Reggie Watson,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-0784f,,Mahdi Nicoll-Jazuli,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+0784f,FTX-0784F,Mahdi Nicoll-Jazuli,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 0784i,FTX-0784I,Aurele Amenda,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 0784j,,Raphael Borges Rodrigues,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+0784l,,Lucca Benetton,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+0784o,FTX-0784O,Oscar Mingueza,,False,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 0784p,FTX-0784P,Hayden Hackney,,False,True,False,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 0784r,FTX-0784R,Hidemasa Morita,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 0784s,,Abdulkadir Omur,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 0784t,,Oscar Zambrano,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 0784v,,Kayne van Oevelen,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+0784x,FTX-0784X,Daizen Maeda,,False,True,False,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 07850,,Ifeanyi Ndukwe,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+07852,,Joshua Sonni-Lambie,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+07858,FTX-07858,Miodrag Pivas,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 07859,FTX-07859,Aladji Bamba,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 0785a,FTX-0785A,Sean Steur,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+0785c,FTX-0785C,Mason Miley,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 0785d,FTX-0785D,Bazoumana Toure,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+0785e,FTX-0785E,Vakhtang Salia,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 0785g,,Xaver Schlager,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+0785h,,Felix Scott,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 0785j,FTX-0785J,Thomas Meunier,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+0785l,,Tom Proctor,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+0786b,,Theo Julienne,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 0788a,,Darryl Ombang,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 0788b,,Callum Mills,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+0788g,FTX-0788G,Lukas Hornicek,,False,True,False,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 07897,FTX-07897,Cesar Palacios,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 078ei,FTX-078EI,Juanlu Sanchez,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 078fx,,Owen Asemota,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
@@ -611,7 +642,6 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 078gi,,Henry Johnson,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 078hi,FTX-078HI,Elliot Stroud,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 078hj,,Max-Edgar Chabot,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-078i7,FTX-078I7,Ronald Araujo,,False,True,False,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 078j4,,Ousmane Diomande,,False,True,False,True,False,True,False,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
 078le,FTX-078LE,Pep Chavarria,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 078lf,,George Pickford,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
@@ -627,43 +657,56 @@ fantrax_player_id,registry_player_id,player_name,premier_league_club,fantasy_rel
 078t9,,Mikel Jack,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 078wj,FTX-078WJ,Promise David,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 078wk,FTX-078WK,Zavier Gozo,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
-078wl,FTX-078WL,Zion Suzuki,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 078wm,FTX-078WM,Matteo Ruggeri,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
-078wn,,Sidiki Cherif,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-078wo,FTX-078WO,Nico Elvedi,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-078yh,,Dayann Methalie,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+078wn,FTX-078WN,Sidiki Cherif,,False,True,False,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+078yh,FTX-078YH,Dayann Methalie,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 078yi,,Tyrell Sellars-Fleming,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 0790i,FTX-0790I,Jules Ahoka,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 07918,FTX-07918,Michele Di Gregorio,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 0791n,FTX-0791N,Jaouen Hadjam,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 0791o,,Charlie Compton,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 0791p,,Tudor Mendel-Idowu,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-0792z,,Leon Goretzka,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+0792s,FTX-0792S,Ayyoub Bouaddi,,False,True,False,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+0792z,FTX-0792Z,Leon Goretzka,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 07930,,Josh Robertson,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 07931,,Shane Nti,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 07932,,Bradley Slade,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 07933,,Chibby Nwoko,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 07934,FTX-07934,Mohamed-Ali Cho,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
-0793n,,Michael Zetterer,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+0793h,FTX-0793H,Exequiel Palacios,,False,True,False,True,True,True,True,True,True,True,True,True,True,True,True,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+0793n,FTX-0793N,Michael Zetterer,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 0793o,,Matias Orozco,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-0793p,,Allan,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+0793p,FTX-0793P,Allan,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
 0793w,,Ilyas Ansah,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-0793y,,Honest Ahanor,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+0793x,FTX-0793X,Ibrahim Mbaye,,False,True,False,True,False,True,True,True,True,False,True,False,False,False,True,fantrax_weekly,fantrax_weekly,,fantrax_weekly,FULL_FANTRAX
+0793y,FTX-0793Y,Honest Ahanor,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 07941,,Jorja Fox,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+07942,FTX-07942,Matias Fernandez-Pardo,,False,True,False,True,True,True,True,True,True,True,True,True,True,True,True,fantrax_weekly,fantrax_weekly,understat,fantrax_weekly,FANTRAX_PLUS_UNDERSTAT
 07947,,Lucca Brughmans,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-07948,,Hugo Larsson,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-07949,,Manuel Angel,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-0794a,,Brooke Norton-Cuffy,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-0794b,,Robinio Vaz,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-0794c,,Melvin Bard,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-0794d,,Chema Andres,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-0794e,,Dario Osorio,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-0794f,,David Affengruber,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-0794g,,Christos Mouzakitis,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-0794h,,Sorba Thomas,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-0794i,,Jean-Matteo Bahoya,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-0794j,,Malick Fofana,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-0794k,,Juan Angulo,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-0794m,,Quinten Timber,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+07948,FTX-07948,Hugo Larsson,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+07949,FTX-07949,Manuel Angel,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+0794a,FTX-0794A,Brooke Norton-Cuffy,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+0794b,FTX-0794B,Robinio Vaz,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+0794c,FTX-0794C,Melvin Bard,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+0794e,FTX-0794E,Dario Osorio,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+0794g,FTX-0794G,Christos Mouzakitis,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+0794h,FTX-0794H,Sorba Thomas,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+0794i,FTX-0794I,Jean-Matteo Bahoya,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+0794j,FTX-0794J,Malick Fofana,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
+0794k,FTX-0794K,Juan Angulo,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+0794m,FTX-0794M,Quinten Timber,,False,True,False,True,True,True,False,True,True,True,True,True,True,True,False,understat,understat,understat,understat,FANTRAX_PLUS_UNDERSTAT
 0794n,,Femi Azeez,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
-07959,,Yann Gboho,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+07959,FTX-07959,Yann Gboho,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+079h0,FTX-079H0,Younes Ibrahim,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+07a45,,Mack Allan,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+07a46,,Sebastian Williams,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+07aa4,FTX-07AA4,Kyran Thompson,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+07aa5,FTX-07AA5,Michael Mills,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+07apn,,Harry Lee,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+07apo,,Nathanael James Kalembo,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+07app,,Chuks Okoli,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+07apq,,Amaari Sealey,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+07ase,,Maalik Hashi,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+07avb,,Steven Hall,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+07awa,,Marcell Washington,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX
+07awb,,Dexter Oliver,,False,True,False,True,False,True,False,False,False,False,False,False,False,False,False,,,,,FULL_FANTRAX

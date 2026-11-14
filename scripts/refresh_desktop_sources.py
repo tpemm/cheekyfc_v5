@@ -49,6 +49,16 @@ def main() -> int:
     except MachineRoleError as exc:
         print(f"DESKTOP REFRESH FAIL\n{exc}", file=sys.stderr)
         return 2
+    if not args.publish_dry_run:
+        missing=desktop_dependencies()
+        if missing:
+            print('Missing desktop dependencies: '+', '.join(missing)+'; install requirements-desktop.txt')
+            return 2
+        from fantrax.live.config import load_live_season_config
+        if args.season!=load_live_season_config().season_id:
+            print('Requested season is not the configured active season')
+            return 2
+        return _run('refresh_all.py')
     initial = build_smart_refresh_plan(args.season)
     period = initial.current_gw or 1
     if args.publish_dry_run:

@@ -1,0 +1,22 @@
+fantrax_player_id,player_name,club,canonical_match_id,minutes,start,clearances,ws_clearances,explanation
+032f9,Jordan Pickford,EVE,soccerdata:sofascore:16363914,90.0,1.0,2.0,1.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+03gu5,Andrew Robertson,TOT,soccerdata:sofascore:16363917,90.0,1.0,4.0,5.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+04qr9,Morgan Gibbs-White,NOT,soccerdata:sofascore:16363919,90.0,1.0,0.0,1.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+04sjv,Ryan Giles,HUL,soccerdata:sofascore:16363911,15.0,0.0,0.0,1.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+04spw,James Garner,EVE,soccerdata:sofascore:16363914,90.0,1.0,3.0,4.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+0554g,Calvin Bassey,FUL,soccerdata:sofascore:16363915,90.0,1.0,7.0,8.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+05akv,Tyrick Mitchell,CRY,soccerdata:sofascore:16363913,90.0,1.0,2.0,4.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+05o4c,Timothy Castagne,FUL,soccerdata:sofascore:16363915,76.0,1.0,3.0,4.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+05oh0,Jan Paul van Hecke,TOT,soccerdata:sofascore:16363917,90.0,1.0,8.0,9.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+05oz3,James Trafford,LEE,soccerdata:sofascore:16363917,90.0,1.0,5.0,4.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+05tqx,David Raya Martín,ARS,soccerdata:sofascore:16363911,90.0,1.0,2.0,1.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+05y9n,Lewis Hall,NEW,soccerdata:sofascore:16363915,90.0,1.0,3.0,4.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+06cmm,Dominik Szoboszlai,LIV,soccerdata:sofascore:16363913,68.0,1.0,1.0,2.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+06cmu,Bart Verbruggen,BHA,soccerdata:sofascore:16363912,90.0,1.0,1.0,0.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+06l4i,Tyrique George,EVE,soccerdata:sofascore:16363914,88.0,1.0,1.0,2.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+06r6s,Antonín Kinský,TOT,soccerdata:sofascore:16363917,90.0,1.0,2.0,1.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+06yb7,Gabriel Gudmundsson,LEE,soccerdata:sofascore:16363917,45.0,1.0,1.0,2.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+070hs,Gianluigi Donnarumma,MCI,soccerdata:sofascore:16363919,90.0,1.0,2.0,0.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+0784y,Tarik Muharemovic,LEE,soccerdata:sofascore:16363917,90.0,1.0,13.0,14.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+078ud,Amar Dedic,NEW,soccerdata:sofascore:16363915,90.0,1.0,7.0,8.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+078wl,Zion Suzuki,AVL,soccerdata:sofascore:16363918,90.0,1.0,3.0,2.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION

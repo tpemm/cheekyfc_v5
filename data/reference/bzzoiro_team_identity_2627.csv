@@ -1,0 +1,21 @@
+bzzoiro_team_id,bzzoiro_team_name,club_id,mapping_method
+17,Manchester United,manchester_united,fixture_identity
+3,Aston Villa,aston_villa,fixture_identity
+7,Sunderland,sunderland,fixture_identity
+13,Chelsea,chelsea,fixture_identity
+200,Ipswich Town,ipswich_town,fixture_identity
+2,Bournemouth,afc_bournemouth,fixture_identity
+14,Crystal Palace,crystal_palace,fixture_identity
+1,Liverpool FC,liverpool,fixture_identity
+5,Brighton & Hove Albion,brighton_hove_albion,fixture_identity
+16,Brentford,brentford,fixture_identity
+15,Nottingham Forest,nottingham_forest,fixture_identity
+12,Manchester City,manchester_city,fixture_identity
+6,Fulham,fulham,fixture_identity
+4,Newcastle United,newcastle_united,fixture_identity
+18,Arsenal,arsenal,fixture_identity
+204,Hull City,hull_city,fixture_identity
+19,Leeds United,leeds_united,fixture_identity
+9,Tottenham Hotspur,tottenham_hotspur,fixture_identity
+20,Everton,everton,fixture_identity
+203,Coventry City,coventry_city,fixture_identity

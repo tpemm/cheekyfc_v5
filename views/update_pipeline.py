@@ -66,7 +66,8 @@ def _render_live(ui:Any,operations:OperationsService,data:DataManager,season_id:
     for label,keys in groups.items():
         items=[by_key[key] for key in keys if key in by_key]; valid=bool(items) and all(item.get("validation_result")=="valid" for item in items)
         timestamp=max((item.get("build_timestamp") or item.get("source_timestamp") or "" for item in items),default="")
-        rows.append({"Status":"✓" if valid else "—","Area":label,"Last Update":_friendly_time(timestamp),"Rows":sum(int(item.get("row_count") or 0) for item in items) if items else "—","Version":next((str(item.get("sha256",""))[:10] for item in items if item.get("sha256")),"—")})
+        row_count=sum(int(item.get("row_count") or 0) for item in items) if items else None
+        rows.append({"Status":"✓" if valid else "—","Area":label,"Last Update":_friendly_time(timestamp),"Rows":"—" if row_count is None else f"{row_count:,}","Version":next((str(item.get("sha256",""))[:10] for item in items if item.get("sha256")),"—")})
     ui.dataframe(rows,use_container_width=True,hide_index=True)
 
     section_header(ui,"Recent Activity","Latest actions from this browser session.")

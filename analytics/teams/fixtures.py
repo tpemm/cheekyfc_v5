@@ -36,6 +36,8 @@ def alias_map(clubs: pd.DataFrame) -> dict[str, str]:
         values = [row.canonical_club_id, row.canonical_name, row.short_name,
                   row.abbreviation, row.fantrax_code]
         values.extend(str(row.aliases).split("|"))
+        if row.canonical_club_id == "nottingham_forest":
+            values.append("NOT")  # Fantrax weekly exports; registry code is NFO.
         for value in values:
             key = str(value).strip().casefold()
             if key and key != "nan":

@@ -33,3 +33,19 @@ migration_exports/
 playwright-browsers/
 *.refresh.log
 cheekyfc_v5/
+
+# Full-season historical event exports are local/offline build inputs. Hosted
+# pages use the compact derived CSVs and player_pitch_events_2526.parquet.
+data/models/season_2526/advanced/player_event_data_2526.csv
+data/models/season_2526/advanced/whoscored_event_2526.csv
+data/models/season_2526/player_event_activity_scale_2526.csv
+data/models/season_2526/whoscored_event_scale_2526.csv
+
+# Local acquisition diagnostics and migration evidence are not deployable data.
+data/quality/season_2627/fantrax_matchup_private_endpoint_diagnostic.json
+data/quality/season_2627/fantrax_weekly_export_diagnostic.json
+data/quality/season_2627/fantrax_players_controls.png
+data/quality/season_2627/fantrax_team_controls.png
+data/quality/season_2627/gw2_desktop_migration_inventory.json
+data/quality/season_2627/gw2_laptop_migration_checkpoint.json
+data/quality/season_2627/gw2_laptop_migration_checkpoint_repaired.json

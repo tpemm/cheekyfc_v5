@@ -5,15 +5,57 @@ season_id,period,matchup_id,home_manager,away_manager,home_team_id,away_team_id,
 2627,1,01-04,KindComet,The Facerockers,rx9bjhp3mrp1z5vo,aup99ojzmrp1z5vp,123.5,84.0,completed,KindComet,39.5,Fantrax Matchups structured DOM fallback,2026-08-25T16:43:13+00:00,FINAL
 2627,1,01-05,Robertske,Count Doku,cjn4stydmrp1z5vp,hpsurdtbmrp1z5vo,83.0,100.5,completed,Count Doku,17.5,Fantrax Matchups structured DOM fallback,2026-08-25T16:43:13+00:00,FINAL
 2627,1,01-06,yudesh,nhauptma,acjx0vg4mrp1z5vo,2dxfjlk0mrp1z5vo,88.5,90.5,completed,nhauptma,2.0,Fantrax Matchups structured DOM fallback,2026-08-25T16:43:13+00:00,FINAL
-2627,2,02-01,Up the Arse-nal,epatel3,ayk8m85amrp1z5vo,qwkltl98mrp1z5vp,107.0,119.5,completed,epatel3,12.5,Fantrax Matchups structured DOM fallback,2026-09-02T23:53:32+00:00,FINAL
-2627,2,02-02,tpem,Berkshire’s Club,w2mnqywumrp1z5vp,h2e8dn5dmrp1z5vp,167.5,110.5,completed,tpem,57.0,Fantrax Matchups structured DOM fallback,2026-09-02T23:53:32+00:00,FINAL
-2627,2,02-03,The Facerockers,Pot Splashers,aup99ojzmrp1z5vp,h1vdt8ynmrp1z5vp,145.0,125.0,completed,The Facerockers,20.0,Fantrax Matchups structured DOM fallback,2026-09-02T23:53:32+00:00,FINAL
-2627,2,02-04,GVand35,wmuck1 🤡,hpsurdtbmrp1z5vo,61fz0pmkmrp1z5vo,102.5,93.0,completed,GVand35,9.5,Fantrax Matchups structured DOM fallback,2026-09-02T23:53:32+00:00,FINAL
-2627,2,02-05,nhauptma,KindComet 🤡,2dxfjlk0mrp1z5vo,rx9bjhp3mrp1z5vo,86.0,71.0,completed,nhauptma,15.0,Fantrax Matchups structured DOM fallback,2026-09-02T23:53:32+00:00,FINAL
-2627,2,02-06,yudesh,Robertske,acjx0vg4mrp1z5vo,cjn4stydmrp1z5vp,99.0,125.5,completed,Robertske,26.5,Fantrax Matchups structured DOM fallback,2026-09-02T23:53:32+00:00,FINAL
-2627,3,2dxfjlk0mrp1z5vo_h1vdt8ynmrp1z5vp,Pot Splashers,nhauptma 🤡,h1vdt8ynmrp1z5vp,2dxfjlk0mrp1z5vo,92.0,65.0,completed,Pot Splashers,27.0,Fantrax getLiveScoringStats,2026-09-07T14:11:47+00:00,FINAL
-2627,3,acjx0vg4mrp1z5vo_61fz0pmkmrp1z5vo,wmuck1 🤡,yudesh,61fz0pmkmrp1z5vo,acjx0vg4mrp1z5vo,113.5,72.5,completed,wmuck1 🤡,41.0,Fantrax getLiveScoringStats,2026-09-07T14:11:47+00:00,FINAL
-2627,3,aup99ojzmrp1z5vp_ayk8m85amrp1z5vo,Up the Arse-nal,The Facerockers,ayk8m85amrp1z5vo,aup99ojzmrp1z5vp,130.5,103.0,completed,Up the Arse-nal,27.5,Fantrax getLiveScoringStats,2026-09-07T14:11:47+00:00,FINAL
-2627,3,cjn4stydmrp1z5vp_rx9bjhp3mrp1z5vo,KindComet 🤡,Robertske,rx9bjhp3mrp1z5vo,cjn4stydmrp1z5vp,139.0,96.0,completed,KindComet 🤡,43.0,Fantrax getLiveScoringStats,2026-09-07T14:11:47+00:00,FINAL
-2627,3,hpsurdtbmrp1z5vo_h2e8dn5dmrp1z5vp,Berkshire’s Club,GVand35,h2e8dn5dmrp1z5vp,hpsurdtbmrp1z5vo,80.0,115.5,completed,GVand35,35.5,Fantrax getLiveScoringStats,2026-09-07T14:11:47+00:00,FINAL
-2627,3,w2mnqywumrp1z5vp_qwkltl98mrp1z5vp,epatel3,tpem,qwkltl98mrp1z5vp,w2mnqywumrp1z5vp,72.0,105.0,completed,tpem,33.0,Fantrax getLiveScoringStats,2026-09-07T14:11:47+00:00,FINAL
+2627,2,61fz0pmkmrp1z5vo_hpsurdtbmrp1z5vo,GVand35,wmuck1 🤡,hpsurdtbmrp1z5vo,61fz0pmkmrp1z5vo,102.5,93.0,completed,GVand35,9.5,Fantrax getLiveScoringStats,2026-11-13T23:24:39+00:00,FINAL
+2627,2,cjn4stydmrp1z5vp_acjx0vg4mrp1z5vo,yudesh,Robertske 🤡🤡🤡,acjx0vg4mrp1z5vo,cjn4stydmrp1z5vp,99.0,125.5,completed,Robertske 🤡🤡🤡,26.5,Fantrax getLiveScoringStats,2026-11-13T23:24:39+00:00,FINAL
+2627,2,h1vdt8ynmrp1z5vp_aup99ojzmrp1z5vp,The Facerockers 🤡,Pot Splashers,aup99ojzmrp1z5vp,h1vdt8ynmrp1z5vp,145.0,125.0,completed,The Facerockers 🤡,20.0,Fantrax getLiveScoringStats,2026-11-13T23:24:39+00:00,FINAL
+2627,2,h2e8dn5dmrp1z5vp_w2mnqywumrp1z5vp,tpem,Berkshire’s Club,w2mnqywumrp1z5vp,h2e8dn5dmrp1z5vp,167.5,110.5,completed,tpem,57.0,Fantrax getLiveScoringStats,2026-11-13T23:24:39+00:00,FINAL
+2627,2,qwkltl98mrp1z5vp_ayk8m85amrp1z5vo,Up the Arse-nal,epatel3 🤡🤡 🤡,ayk8m85amrp1z5vo,qwkltl98mrp1z5vp,107.0,119.5,completed,epatel3 🤡🤡 🤡,12.5,Fantrax getLiveScoringStats,2026-11-13T23:24:39+00:00,FINAL
+2627,2,rx9bjhp3mrp1z5vo_2dxfjlk0mrp1z5vo,nhauptma 🤡,KindComet 🤡,2dxfjlk0mrp1z5vo,rx9bjhp3mrp1z5vo,86.0,71.0,completed,nhauptma 🤡,15.0,Fantrax getLiveScoringStats,2026-11-13T23:24:39+00:00,FINAL
+2627,3,2dxfjlk0mrp1z5vo_h1vdt8ynmrp1z5vp,Pot Splashers,nhauptma 🤡,h1vdt8ynmrp1z5vp,2dxfjlk0mrp1z5vo,92.0,65.0,completed,Pot Splashers,27.0,Fantrax getLiveScoringStats,2026-11-13T23:25:20+00:00,FINAL
+2627,3,acjx0vg4mrp1z5vo_61fz0pmkmrp1z5vo,wmuck1 🤡,yudesh,61fz0pmkmrp1z5vo,acjx0vg4mrp1z5vo,113.5,72.5,completed,wmuck1 🤡,41.0,Fantrax getLiveScoringStats,2026-11-13T23:25:20+00:00,FINAL
+2627,3,aup99ojzmrp1z5vp_ayk8m85amrp1z5vo,Up the Arse-nal,The Facerockers 🤡,ayk8m85amrp1z5vo,aup99ojzmrp1z5vp,130.5,103.0,completed,Up the Arse-nal,27.5,Fantrax getLiveScoringStats,2026-11-13T23:25:20+00:00,FINAL
+2627,3,cjn4stydmrp1z5vp_rx9bjhp3mrp1z5vo,KindComet 🤡,Robertske 🤡🤡🤡,rx9bjhp3mrp1z5vo,cjn4stydmrp1z5vp,139.0,96.0,completed,KindComet 🤡,43.0,Fantrax getLiveScoringStats,2026-11-13T23:25:20+00:00,FINAL
+2627,3,hpsurdtbmrp1z5vo_h2e8dn5dmrp1z5vp,Berkshire’s Club,GVand35,h2e8dn5dmrp1z5vp,hpsurdtbmrp1z5vo,80.0,115.5,completed,GVand35,35.5,Fantrax getLiveScoringStats,2026-11-13T23:25:20+00:00,FINAL
+2627,3,w2mnqywumrp1z5vp_qwkltl98mrp1z5vp,epatel3 🤡🤡 🤡,tpem,qwkltl98mrp1z5vp,w2mnqywumrp1z5vp,72.0,105.0,completed,tpem,33.0,Fantrax getLiveScoringStats,2026-11-13T23:25:20+00:00,FINAL
+2627,4,61fz0pmkmrp1z5vo_rx9bjhp3mrp1z5vo,KindComet 🤡,wmuck1 🤡,rx9bjhp3mrp1z5vo,61fz0pmkmrp1z5vo,134.5,99.5,completed,KindComet 🤡,35.0,Fantrax getLiveScoringStats,2026-11-13T23:26:03+00:00,FINAL
+2627,4,ayk8m85amrp1z5vo_2dxfjlk0mrp1z5vo,nhauptma 🤡,Up the Arse-nal,2dxfjlk0mrp1z5vo,ayk8m85amrp1z5vo,96.0,97.0,completed,Up the Arse-nal,1.0,Fantrax getLiveScoringStats,2026-11-13T23:26:03+00:00,FINAL
+2627,4,h1vdt8ynmrp1z5vp_cjn4stydmrp1z5vp,Robertske 🤡🤡🤡,Pot Splashers,cjn4stydmrp1z5vp,h1vdt8ynmrp1z5vp,79.0,104.0,completed,Pot Splashers,25.0,Fantrax getLiveScoringStats,2026-11-13T23:26:03+00:00,FINAL
+2627,4,h2e8dn5dmrp1z5vp_acjx0vg4mrp1z5vo,yudesh,Berkshire’s Club,acjx0vg4mrp1z5vo,h2e8dn5dmrp1z5vp,82.0,121.0,completed,Berkshire’s Club,39.0,Fantrax getLiveScoringStats,2026-11-13T23:26:03+00:00,FINAL
+2627,4,qwkltl98mrp1z5vp_aup99ojzmrp1z5vp,The Facerockers 🤡,epatel3 🤡🤡 🤡,aup99ojzmrp1z5vp,qwkltl98mrp1z5vp,132.5,89.5,completed,The Facerockers 🤡,43.0,Fantrax getLiveScoringStats,2026-11-13T23:26:03+00:00,FINAL
+2627,4,w2mnqywumrp1z5vp_hpsurdtbmrp1z5vo,GVand35,tpem,hpsurdtbmrp1z5vo,w2mnqywumrp1z5vp,94.5,105.0,completed,tpem,10.5,Fantrax getLiveScoringStats,2026-11-13T23:26:03+00:00,FINAL
+2627,5,2dxfjlk0mrp1z5vo_aup99ojzmrp1z5vp,The Facerockers 🤡,nhauptma 🤡,aup99ojzmrp1z5vp,2dxfjlk0mrp1z5vo,97.0,106.5,completed,nhauptma 🤡,9.5,Fantrax getLiveScoringStats,2026-11-13T23:26:45+00:00,FINAL
+2627,5,61fz0pmkmrp1z5vo_h1vdt8ynmrp1z5vp,Pot Splashers,wmuck1 🤡,h1vdt8ynmrp1z5vp,61fz0pmkmrp1z5vo,95.5,112.0,completed,wmuck1 🤡,16.5,Fantrax getLiveScoringStats,2026-11-13T23:26:45+00:00,FINAL
+2627,5,acjx0vg4mrp1z5vo_w2mnqywumrp1z5vp,tpem,yudesh,w2mnqywumrp1z5vp,acjx0vg4mrp1z5vo,111.0,122.0,completed,yudesh,11.0,Fantrax getLiveScoringStats,2026-11-13T23:26:45+00:00,FINAL
+2627,5,cjn4stydmrp1z5vp_ayk8m85amrp1z5vo,Up the Arse-nal,Robertske 🤡🤡🤡,ayk8m85amrp1z5vo,cjn4stydmrp1z5vp,101.5,108.5,completed,Robertske 🤡🤡🤡,7.0,Fantrax getLiveScoringStats,2026-11-13T23:26:45+00:00,FINAL
+2627,5,hpsurdtbmrp1z5vo_qwkltl98mrp1z5vp,epatel3 🤡🤡 🤡,GVand35,qwkltl98mrp1z5vp,hpsurdtbmrp1z5vo,77.0,112.0,completed,GVand35,35.0,Fantrax getLiveScoringStats,2026-11-13T23:26:45+00:00,FINAL
+2627,5,rx9bjhp3mrp1z5vo_h2e8dn5dmrp1z5vp,Berkshire’s Club,KindComet 🤡,h2e8dn5dmrp1z5vp,rx9bjhp3mrp1z5vo,104.5,83.0,completed,Berkshire’s Club,21.5,Fantrax getLiveScoringStats,2026-11-13T23:26:45+00:00,FINAL
+2627,6,aup99ojzmrp1z5vp_cjn4stydmrp1z5vp,Robertske 🤡🤡🤡,The Facerockers 🤡,cjn4stydmrp1z5vp,aup99ojzmrp1z5vp,47.5,109.0,completed,The Facerockers 🤡,61.5,Fantrax getLiveScoringStats,2026-11-13T23:27:29+00:00,FINAL
+2627,6,ayk8m85amrp1z5vo_61fz0pmkmrp1z5vo,wmuck1 🤡,Up the Arse-nal,61fz0pmkmrp1z5vo,ayk8m85amrp1z5vo,88.0,73.5,completed,wmuck1 🤡,14.5,Fantrax getLiveScoringStats,2026-11-13T23:27:29+00:00,FINAL
+2627,6,h2e8dn5dmrp1z5vp_h1vdt8ynmrp1z5vp,Pot Splashers,Berkshire’s Club,h1vdt8ynmrp1z5vp,h2e8dn5dmrp1z5vp,74.0,89.5,completed,Berkshire’s Club,15.5,Fantrax getLiveScoringStats,2026-11-13T23:27:29+00:00,FINAL
+2627,6,hpsurdtbmrp1z5vo_acjx0vg4mrp1z5vo,yudesh,GVand35,acjx0vg4mrp1z5vo,hpsurdtbmrp1z5vo,107.5,74.0,completed,yudesh,33.5,Fantrax getLiveScoringStats,2026-11-13T23:27:29+00:00,FINAL
+2627,6,qwkltl98mrp1z5vp_2dxfjlk0mrp1z5vo,nhauptma 🤡,epatel3 🤡🤡 🤡,2dxfjlk0mrp1z5vo,qwkltl98mrp1z5vp,75.5,140.5,completed,epatel3 🤡🤡 🤡,65.0,Fantrax getLiveScoringStats,2026-11-13T23:27:29+00:00,FINAL
+2627,6,w2mnqywumrp1z5vp_rx9bjhp3mrp1z5vo,KindComet 🤡,tpem,rx9bjhp3mrp1z5vo,w2mnqywumrp1z5vp,62.0,106.0,completed,tpem,44.0,Fantrax getLiveScoringStats,2026-11-13T23:27:29+00:00,FINAL
+2627,7,61fz0pmkmrp1z5vo_aup99ojzmrp1z5vp,The Facerockers 🤡,wmuck1 🤡,aup99ojzmrp1z5vp,61fz0pmkmrp1z5vo,133.0,100.0,completed,The Facerockers 🤡,33.0,Fantrax getLiveScoringStats,2026-11-13T23:28:12+00:00,FINAL
+2627,7,acjx0vg4mrp1z5vo_qwkltl98mrp1z5vp,epatel3 🤡🤡 🤡,yudesh,qwkltl98mrp1z5vp,acjx0vg4mrp1z5vo,133.5,89.0,completed,epatel3 🤡🤡 🤡,44.5,Fantrax getLiveScoringStats,2026-11-13T23:28:12+00:00,FINAL
+2627,7,cjn4stydmrp1z5vp_2dxfjlk0mrp1z5vo,nhauptma 🤡,Robertske 🤡🤡🤡,2dxfjlk0mrp1z5vo,cjn4stydmrp1z5vp,101.0,58.0,completed,nhauptma 🤡,43.0,Fantrax getLiveScoringStats,2026-11-13T23:28:12+00:00,FINAL
+2627,7,h1vdt8ynmrp1z5vp_w2mnqywumrp1z5vp,tpem,Pot Splashers,w2mnqywumrp1z5vp,h1vdt8ynmrp1z5vp,102.5,91.0,completed,tpem,11.5,Fantrax getLiveScoringStats,2026-11-13T23:28:12+00:00,FINAL
+2627,7,h2e8dn5dmrp1z5vp_ayk8m85amrp1z5vo,Up the Arse-nal,Berkshire’s Club,ayk8m85amrp1z5vo,h2e8dn5dmrp1z5vp,93.0,127.0,completed,Berkshire’s Club,34.0,Fantrax getLiveScoringStats,2026-11-13T23:28:12+00:00,FINAL
+2627,7,rx9bjhp3mrp1z5vo_hpsurdtbmrp1z5vo,GVand35,KindComet 🤡,hpsurdtbmrp1z5vo,rx9bjhp3mrp1z5vo,76.0,143.5,completed,KindComet 🤡,67.5,Fantrax getLiveScoringStats,2026-11-13T23:28:12+00:00,FINAL
+2627,8,2dxfjlk0mrp1z5vo_61fz0pmkmrp1z5vo,wmuck1 🤡,nhauptma 🤡,61fz0pmkmrp1z5vo,2dxfjlk0mrp1z5vo,105.0,81.0,completed,wmuck1 🤡,24.0,Fantrax getLiveScoringStats,2026-11-13T23:28:54+00:00,FINAL
+2627,8,acjx0vg4mrp1z5vo_rx9bjhp3mrp1z5vo,KindComet 🤡,yudesh,rx9bjhp3mrp1z5vo,acjx0vg4mrp1z5vo,98.5,101.5,completed,yudesh,3.0,Fantrax getLiveScoringStats,2026-11-13T23:28:54+00:00,FINAL
+2627,8,aup99ojzmrp1z5vp_h2e8dn5dmrp1z5vp,Berkshire’s Club,The Facerockers 🤡,h2e8dn5dmrp1z5vp,aup99ojzmrp1z5vp,122.0,70.5,completed,Berkshire’s Club,51.5,Fantrax getLiveScoringStats,2026-11-13T23:28:54+00:00,FINAL
+2627,8,hpsurdtbmrp1z5vo_h1vdt8ynmrp1z5vp,Pot Splashers,GVand35,h1vdt8ynmrp1z5vp,hpsurdtbmrp1z5vo,87.0,85.0,completed,Pot Splashers,2.0,Fantrax getLiveScoringStats,2026-11-13T23:28:54+00:00,FINAL
+2627,8,qwkltl98mrp1z5vp_cjn4stydmrp1z5vp,Robertske 🤡🤡🤡,epatel3 🤡🤡 🤡,cjn4stydmrp1z5vp,qwkltl98mrp1z5vp,138.0,74.0,completed,Robertske 🤡🤡🤡,64.0,Fantrax getLiveScoringStats,2026-11-13T23:28:54+00:00,FINAL
+2627,8,w2mnqywumrp1z5vp_ayk8m85amrp1z5vo,Up the Arse-nal,tpem,ayk8m85amrp1z5vo,w2mnqywumrp1z5vp,134.0,116.0,completed,Up the Arse-nal,18.0,Fantrax getLiveScoringStats,2026-11-13T23:28:54+00:00,FINAL
+2627,9,61fz0pmkmrp1z5vo_cjn4stydmrp1z5vp,Robertske 🤡🤡🤡,wmuck1 🤡,cjn4stydmrp1z5vp,61fz0pmkmrp1z5vo,100.0,82.0,completed,Robertske 🤡🤡🤡,18.0,Fantrax getLiveScoringStats,2026-11-13T23:29:37+00:00,FINAL
+2627,9,ayk8m85amrp1z5vo_hpsurdtbmrp1z5vo,GVand35,Up the Arse-nal,hpsurdtbmrp1z5vo,ayk8m85amrp1z5vo,118.0,118.0,completed,TIE,0.0,Fantrax getLiveScoringStats,2026-11-13T23:29:37+00:00,FINAL
+2627,9,h1vdt8ynmrp1z5vp_acjx0vg4mrp1z5vo,yudesh,Pot Splashers,acjx0vg4mrp1z5vo,h1vdt8ynmrp1z5vp,104.5,101.5,completed,yudesh,3.0,Fantrax getLiveScoringStats,2026-11-13T23:29:37+00:00,FINAL
+2627,9,h2e8dn5dmrp1z5vp_2dxfjlk0mrp1z5vo,nhauptma 🤡,Berkshire’s Club,2dxfjlk0mrp1z5vo,h2e8dn5dmrp1z5vp,101.5,126.5,completed,Berkshire’s Club,25.0,Fantrax getLiveScoringStats,2026-11-13T23:29:37+00:00,FINAL
+2627,9,rx9bjhp3mrp1z5vo_qwkltl98mrp1z5vp,epatel3 🤡🤡 🤡,KindComet 🤡,qwkltl98mrp1z5vp,rx9bjhp3mrp1z5vo,79.0,106.5,completed,KindComet 🤡,27.5,Fantrax getLiveScoringStats,2026-11-13T23:29:37+00:00,FINAL
+2627,9,w2mnqywumrp1z5vp_aup99ojzmrp1z5vp,The Facerockers 🤡,tpem,aup99ojzmrp1z5vp,w2mnqywumrp1z5vp,109.0,86.5,completed,The Facerockers 🤡,22.5,Fantrax getLiveScoringStats,2026-11-13T23:29:37+00:00,FINAL
+2627,10,2dxfjlk0mrp1z5vo_w2mnqywumrp1z5vp,tpem,nhauptma 🤡,w2mnqywumrp1z5vp,2dxfjlk0mrp1z5vo,108.5,102.5,completed,tpem,6.0,Fantrax getLiveScoringStats,2026-11-14T00:38:45+00:00,FINAL
+2627,10,acjx0vg4mrp1z5vo_ayk8m85amrp1z5vo,Up the Arse-nal,yudesh,ayk8m85amrp1z5vo,acjx0vg4mrp1z5vo,140.0,75.5,completed,Up the Arse-nal,64.5,Fantrax getLiveScoringStats,2026-11-14T00:38:45+00:00,FINAL
+2627,10,cjn4stydmrp1z5vp_h2e8dn5dmrp1z5vp,Berkshire’s Club,Robertske 🤡🤡🤡,h2e8dn5dmrp1z5vp,cjn4stydmrp1z5vp,96.0,128.0,completed,Robertske 🤡🤡🤡,32.0,Fantrax getLiveScoringStats,2026-11-14T00:38:45+00:00,FINAL
+2627,10,hpsurdtbmrp1z5vo_aup99ojzmrp1z5vp,The Facerockers 🤡,GVand35,aup99ojzmrp1z5vp,hpsurdtbmrp1z5vo,103.5,71.0,completed,The Facerockers 🤡,32.5,Fantrax getLiveScoringStats,2026-11-14T00:38:45+00:00,FINAL
+2627,10,qwkltl98mrp1z5vp_61fz0pmkmrp1z5vo,wmuck1 🤡,epatel3 🤡🤡 🤡,61fz0pmkmrp1z5vo,qwkltl98mrp1z5vp,99.5,66.5,completed,wmuck1 🤡,33.0,Fantrax getLiveScoringStats,2026-11-14T00:38:45+00:00,FINAL
+2627,10,rx9bjhp3mrp1z5vo_h1vdt8ynmrp1z5vp,Pot Splashers,KindComet 🤡,h1vdt8ynmrp1z5vp,rx9bjhp3mrp1z5vo,119.5,130.5,completed,KindComet 🤡,11.0,Fantrax getLiveScoringStats,2026-11-14T00:38:45+00:00,FINAL

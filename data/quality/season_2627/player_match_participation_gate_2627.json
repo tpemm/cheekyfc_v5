@@ -1,0 +1,20 @@
+{
+  "matches": 100,
+  "expected_club_match_groups": 200,
+  "expected_starters": 2200,
+  "club_match_groups": 200,
+  "starter_observations": 2200,
+  "provider_starter_observations": 2200,
+  "provider_lineup_gate_pass": true,
+  "provider_duplicate_player_match": false,
+  "provider_deficient_groups": [],
+  "provider_unexpected_rows": 0,
+  "mapped_provider_starters": 2200,
+  "missing_mapped_starters": 0,
+  "missing_starter_observations": [],
+  "mapped_deficient_groups": [],
+  "mapped_participation_gate_pass": true,
+  "all_club_matches_have_11": true,
+  "duplicate_player_match": false,
+  "starter_gate_pass": true
+}

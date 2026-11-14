@@ -51,16 +51,21 @@ def reciprocal_validation(team_match:pd.DataFrame)->pd.DataFrame:
     for match,g in team_match.groupby("canonical_match_id"):
         valid=len(g)==2
         if valid:
-            a,b=g.iloc[0],g.iloc[1];checks={"opponent_reciprocal":a.opponent_id==b.club_id and b.opponent_id==a.club_id,"score_reciprocal":a.team_goals==b.opponent_goals and b.team_goals==a.opponent_goals,"xg_reciprocal":np.isclose(a.xg,b.xga,equal_nan=False) and np.isclose(b.xg,a.xga,equal_nan=False),"venue_reciprocal":{a.home_away,b.home_away}=={"H","A"}}
+            a,b=g.iloc[0],g.iloc[1];checks={"opponent_reciprocal":a.opponent_id==b.club_id and b.opponent_id==a.club_id,"score_reciprocal":a.team_goals==b.opponent_goals and b.team_goals==a.opponent_goals,"xg_reciprocal":(all(pd.isna(v) for v in (a.xg,a.xga,b.xg,b.xga)) or (np.isclose(a.xg,b.xga,equal_nan=False) and np.isclose(b.xg,a.xga,equal_nan=False))),"venue_reciprocal":{a.home_away,b.home_away}=={"H","A"}}
         else:checks={k:False for k in ("opponent_reciprocal","score_reciprocal","xg_reciprocal","venue_reciprocal")}
         rows.append({"match":match,"rows":len(g),**checks,"validation_status":"PASS" if valid and all(checks.values()) else "FAIL"})
     return pd.DataFrame(rows)
 
 
 def aggregate_profile(team_match:pd.DataFrame,group:list[str])->pd.DataFrame:
+    team_match=team_match.copy()
     counts=[c for c in EVENT_COUNT_FIELDS if c in team_match];base=team_match.groupby(group,dropna=False).agg(matches=("canonical_match_id","nunique"),wins=("result",lambda s:s.eq("W").sum()),draws=("result",lambda s:s.eq("D").sum()),losses=("result",lambda s:s.eq("L").sum()),goals_for=("team_goals","sum"),goals_against=("opponent_goals","sum"),xg=("xg","sum"),xga=("xga","sum"),**{f"{c}_per_match":(c,"mean") for c in counts}).reset_index();base["xg_diff"]=base.xg-base.xga
     for share in ("pass_completion_pct","cross_success_pct","take_on_success_pct","aerial_win_pct","final_third_event_share","box_event_share"):
         if share in team_match:base[share]=team_match.groupby(group,dropna=False)[share].mean().values
+    coverage=team_match.groupby(group,dropna=False).xg.count().to_numpy()
+    base['understat_matches']=coverage
+    base['understat_coverage_complete']=coverage==base.matches
+    base.loc[~base.understat_coverage_complete,['xg','xga','xg_diff']]=np.nan
     base["feature_class"]="DESCRIPTIVE_OBSERVED_AGGREGATE";base["contains_prediction"]=False
     return base
 

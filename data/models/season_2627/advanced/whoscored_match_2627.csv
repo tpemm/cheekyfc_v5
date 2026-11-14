@@ -11,7 +11,6 @@ soccerdata:sofascore:16363246,1983547,2026-08-23,newcastle_united,liverpool,23,2
 soccerdata:sofascore:16363244,1983550,2026-08-24,fulham,chelsea,170,15,2,3,4231,3421,Álvaro Arbeloa,Xabi Alonso,Premier League,WhoScored/Opta,2026-08-25T14:58:04.015964+00:00
 soccerdata:sofascore:16363252,1983557,2026-08-28,crystal_palace,manchester_city,162,167,1,4,3421,4231,Pierre Sage,Enzo Maresca,Premier League,WhoScored/Opta,2026-09-01T00:10:19.292757+00:00
 soccerdata:sofascore:16363254,1983560,2026-08-29,liverpool,nottingham_forest,26,174,2,2,4231,3421,Andoni Iraola,Oliver Glasner,Premier League,WhoScored/Opta,2026-08-31T23:56:41.846729+00:00
-soccerdata:sofascore:16363245,1983558,2026-08-29,aston_villa,arsenal,24,13,0,1,4231,4231,Unai Emery,Mikel Arteta,Premier League,WhoScored/Opta,2026-09-01T00:23:11.223307+00:00
 soccerdata:sofascore:16363247,1983556,2026-08-29,afc_bournemouth,everton,183,31,1,1,4231,4231,Marco Rose,David Moyes,Premier League,WhoScored/Opta,2026-08-31T23:57:48.257908+00:00
 soccerdata:sofascore:16363250,1983563,2026-08-29,coventry_city,hull_city,17,214,0,1,4231,541,Frank Lampard,Sergej Jakirovic,Premier League,WhoScored/Opta,2026-08-31T23:58:11.503484+00:00
 soccerdata:sofascore:16363256,1983565,2026-08-29,tottenham_hotspur,newcastle_united,30,23,0,2,4231,4231,Roberto De Zerbi,Matthias Jaissle,Premier League,WhoScored/Opta,2026-08-31T23:58:32.991729+00:00
@@ -19,6 +18,7 @@ soccerdata:sofascore:16363249,1983561,2026-08-30,chelsea,brighton_hove_albion,15
 soccerdata:sofascore:16363255,1983564,2026-08-30,sunderland,fulham,16,170,1,0,4231,4231,Régis Le Bris,Álvaro Arbeloa,Premier League,WhoScored/Opta,2026-08-31T23:59:41.845126+00:00
 soccerdata:sofascore:16363266,1983559,2026-08-30,leeds_united,brentford,19,189,1,1,3421,4231,Daniel Farke,Keith Andrews,Premier League,WhoScored/Opta,2026-09-01T00:00:54.303855+00:00
 soccerdata:sofascore:16363253,1983562,2026-08-30,manchester_united,ipswich_town,32,165,5,2,4231,4231,Michael Carrick,Gary O'Neil,Premier League,WhoScored/Opta,2026-09-01T00:01:18.036229+00:00
+soccerdata:sofascore:16363245,1983558,2026-08-31,aston_villa,arsenal,24,13,0,1,4231,4231,Unai Emery,Mikel Arteta,Premier League,WhoScored/Opta,2026-09-01T00:23:11.223307+00:00
 soccerdata:sofascore:16363261,1983580,2026-09-04,ipswich_town,liverpool,165,26,0,2,4231,4231,Gary O'Neil,Andoni Iraola,Premier League,WhoScored/Opta,2026-09-07T13:14:51.751590+00:00
 soccerdata:sofascore:16363637,1983584,2026-09-05,newcastle_united,afc_bournemouth,23,183,2,2,4231,4231,Matthias Jaissle,Marco Rose,Premier League,WhoScored/Opta,2026-09-07T13:15:07.294046+00:00
 soccerdata:sofascore:16363258,1983572,2026-09-05,brighton_hove_albion,leeds_united,211,19,1,1,4231,352,Fabian Hürzeler,Daniel Farke,Premier League,WhoScored/Opta,2026-09-07T13:24:34.225141+00:00
@@ -29,3 +29,73 @@ soccerdata:sofascore:16363638,1983586,2026-09-05,nottingham_forest,tottenham_hot
 soccerdata:sofascore:16363262,1983577,2026-09-05,hull_city,aston_villa,214,24,0,0,541,4231,Sergej Jakirovic,Unai Emery,Premier League,WhoScored/Opta,2026-09-07T13:54:52.268118+00:00
 soccerdata:sofascore:16363259,1983574,2026-09-06,everton,manchester_united,31,32,2,2,4231,4231,David Moyes,Michael Carrick,Premier League,WhoScored/Opta,2026-09-07T13:50:30.598863+00:00
 soccerdata:sofascore:16363257,1983568,2026-09-06,arsenal,chelsea,13,15,2,1,4231,3421,Mikel Arteta,Xabi Alonso,Premier League,WhoScored/Opta,2026-09-07T13:50:45.468673+00:00
+soccerdata:sofascore:16363264,1983602,2026-09-12,liverpool,fulham,26,170,0,0,4231,4231,Andoni Iraola,Álvaro Arbeloa,Premier League,WhoScored/Opta,2026-09-17T23:33:05.976712+00:00
+soccerdata:sofascore:16363639,1983590,2026-09-12,aston_villa,nottingham_forest,24,174,1,2,4231,3421,Unai Emery,Oliver Glasner,Premier League,WhoScored/Opta,2026-09-17T23:34:14.134194+00:00
+soccerdata:sofascore:16363640,1983588,2026-09-12,afc_bournemouth,brentford,183,189,2,2,4231,4231,Marco Rose,Keith Andrews,Premier League,WhoScored/Opta,2026-09-17T23:34:28.422108+00:00
+soccerdata:sofascore:16363641,1983594,2026-09-12,chelsea,hull_city,15,214,2,2,4231,541,Xabi Alonso,Sergej Jakirovic,Premier League,WhoScored/Opta,2026-09-17T23:34:40.573131+00:00
+soccerdata:sofascore:16363643,1983598,2026-09-12,crystal_palace,ipswich_town,162,165,2,3,3421,4231,Pierre Sage,Gary O'Neil,Premier League,WhoScored/Opta,2026-09-17T23:34:52.676466+00:00
+soccerdata:sofascore:16363647,1983569,2026-09-12,tottenham_hotspur,everton,30,31,0,0,4231,4141,Roberto De Zerbi,David Moyes,Premier League,WhoScored/Opta,2026-09-17T23:37:21.897532+00:00
+soccerdata:sofascore:16363646,1983567,2026-09-12,sunderland,arsenal,16,13,0,2,4231,4231,Régis Le Bris,Mikel Arteta,Premier League,WhoScored/Opta,2026-09-17T23:38:40.092803+00:00
+soccerdata:sofascore:16363642,1983596,2026-09-13,coventry_city,brighton_hove_albion,17,211,0,5,3421,4231,Frank Lampard,Fabian Hürzeler,Premier League,WhoScored/Opta,2026-09-17T23:38:53.387625+00:00
+soccerdata:sofascore:16363645,1983566,2026-09-13,manchester_united,manchester_city,32,167,0,1,4231,4231,Michael Carrick,Enzo Maresca,Premier League,WhoScored/Opta,2026-09-17T23:40:23.734300+00:00
+soccerdata:sofascore:16363644,1983600,2026-09-14,leeds_united,newcastle_united,19,23,4,1,352,4231,Daniel Farke,Matthias Jaissle,Premier League,WhoScored/Opta,2026-09-17T23:58:59.450227+00:00
+soccerdata:sofascore:16363649,1983573,2026-09-18,brentford,chelsea,189,15,3,0,4231,3421,Keith Andrews,Xabi Alonso,Premier League,WhoScored/Opta,2026-09-21T22:32:47.018101+00:00
+soccerdata:sofascore:16363870,1983589,2026-09-19,tottenham_hotspur,aston_villa,30,24,2,3,4231,4231,Roberto De Zerbi,Unai Emery,Premier League,WhoScored/Opta,2026-09-21T22:32:57.689318+00:00
+soccerdata:sofascore:16363650,1983575,2026-09-19,brighton_hove_albion,arsenal,211,13,3,0,4231,4231,Fabian Hürzeler,Mikel Arteta,Premier League,WhoScored/Opta,2026-09-21T22:33:08.731133+00:00
+soccerdata:sofascore:16363651,1983578,2026-09-19,everton,ipswich_town,31,165,1,0,4231,4231,David Moyes,Gary O'Neil,Premier League,WhoScored/Opta,2026-09-21T22:43:35.825461+00:00
+soccerdata:sofascore:16363868,1983585,2026-09-19,newcastle_united,hull_city,23,214,2,1,4231,541,Matthias Jaissle,Sergej Jakirovic,Premier League,WhoScored/Opta,2026-09-21T22:35:42.647062+00:00
+soccerdata:sofascore:16363869,1983587,2026-09-19,nottingham_forest,coventry_city,174,17,0,1,3421,3421,Oliver Glasner,Frank Lampard,Premier League,WhoScored/Opta,2026-09-22T00:22:41.264972+00:00
+soccerdata:sofascore:16363648,1983571,2026-09-20,afc_bournemouth,liverpool,183,26,0,1,4231,4231,Marco Rose,Andoni Iraola,Premier League,WhoScored/Opta,2026-09-21T22:38:00.960942+00:00
+soccerdata:sofascore:16363866,1983581,2026-09-20,leeds_united,crystal_palace,19,162,0,0,3421,3421,Daniel Farke,Pierre Sage,Premier League,WhoScored/Opta,2026-09-21T23:50:22.694482+00:00
+soccerdata:sofascore:16363867,1983583,2026-09-20,manchester_city,sunderland,167,16,5,3,4231,4231,Enzo Maresca,Régis Le Bris,Premier League,WhoScored/Opta,2026-09-22T00:22:03.441298+00:00
+soccerdata:sofascore:16363652,1983579,2026-09-20,fulham,manchester_united,170,32,1,1,4231,4231,Álvaro Arbeloa,Michael Carrick,Premier League,WhoScored/Opta,2026-09-21T22:38:11.992892+00:00
+soccerdata:sofascore:16363871,1983591,2026-10-10,arsenal,leeds_united,13,19,2,1,4231,3421,Mikel Arteta,Daniel Farke,Premier League,WhoScored/Opta,2026-11-11T00:24:01.321936+00:00
+soccerdata:sofascore:16363872,1983592,2026-10-10,aston_villa,brentford,24,189,2,2,4231,4231,Unai Emery,Keith Andrews,Premier League,WhoScored/Opta,2026-11-11T00:24:12.746190+00:00
+soccerdata:sofascore:16363873,1983593,2026-10-10,chelsea,afc_bournemouth,15,183,5,1,4231,4231,Xabi Alonso,Marco Rose,Premier League,WhoScored/Opta,2026-11-11T00:24:24.072277+00:00
+soccerdata:sofascore:16363877,1983601,2026-10-10,ipswich_town,fulham,165,170,2,1,4231,4231,Gary O'Neil,Álvaro Arbeloa,Premier League,WhoScored/Opta,2026-11-11T00:24:35.489236+00:00
+soccerdata:sofascore:16363880,1983605,2026-10-10,sunderland,brighton_hove_albion,16,211,0,2,4231,4231,Régis Le Bris,Fabian Hürzeler,Premier League,WhoScored/Opta,2026-11-11T00:24:46.639399+00:00
+soccerdata:sofascore:16363879,1983604,2026-10-10,manchester_united,tottenham_hotspur,32,30,1,1,4231,4231,Michael Carrick,Roberto De Zerbi,Premier League,WhoScored/Opta,2026-11-11T00:24:57.843631+00:00
+soccerdata:sofascore:16363875,1983597,2026-10-11,crystal_palace,nottingham_forest,162,174,3,1,3421,3421,Pierre Sage,Oliver Glasner,Premier League,WhoScored/Opta,2026-11-11T00:25:08.582382+00:00
+soccerdata:sofascore:16363876,1983599,2026-10-11,hull_city,everton,214,31,2,2,541,4231,Sergej Jakirovic,David Moyes,Premier League,WhoScored/Opta,2026-11-11T00:25:19.863164+00:00
+soccerdata:sofascore:16363878,1983603,2026-10-11,liverpool,manchester_city,26,167,0,3,4231,4231,Andoni Iraola,Enzo Maresca,Premier League,WhoScored/Opta,2026-11-11T00:25:51.806104+00:00
+soccerdata:sofascore:16363874,1983595,2026-10-12,coventry_city,newcastle_united,17,23,4,1,4231,4231,Frank Lampard,Matthias Jaissle,Premier League,WhoScored/Opta,2026-11-11T00:26:03.195917+00:00
+soccerdata:sofascore:16363884,1983609,2026-10-17,everton,chelsea,31,15,0,2,4231,4231,David Moyes,Xabi Alonso,Premier League,WhoScored/Opta,2026-11-11T00:26:14.397634+00:00
+soccerdata:sofascore:16363882,1983607,2026-10-17,brentford,liverpool,189,26,1,2,4231,4231,Keith Andrews,Andoni Iraola,Premier League,WhoScored/Opta,2026-11-11T00:26:25.430774+00:00
+soccerdata:sofascore:16363885,1983610,2026-10-17,fulham,hull_city,170,214,1,0,4231,541,Álvaro Arbeloa,Sergej Jakirovic,Premier League,WhoScored/Opta,2026-11-11T00:26:36.400329+00:00
+soccerdata:sofascore:16363887,1983612,2026-10-17,manchester_city,ipswich_town,167,165,3,2,4231,3421,Enzo Maresca,Gary O'Neil,Premier League,WhoScored/Opta,2026-11-11T00:26:47.345387+00:00
+soccerdata:sofascore:16363888,1983613,2026-10-17,newcastle_united,aston_villa,23,24,0,1,4231,4231,Matthias Jaissle,Unai Emery,Premier League,WhoScored/Opta,2026-11-11T00:26:58.270540+00:00
+soccerdata:sofascore:16363881,1983606,2026-10-18,afc_bournemouth,sunderland,183,16,2,0,4141,4231,Marco Rose,Régis Le Bris,Premier League,WhoScored/Opta,2026-11-11T00:27:09.215996+00:00
+soccerdata:sofascore:16363883,1983608,2026-10-18,brighton_hove_albion,crystal_palace,211,162,5,0,4231,3421,Fabian Hürzeler,Pierre Sage,Premier League,WhoScored/Opta,2026-11-11T00:27:20.452071+00:00
+soccerdata:sofascore:16363886,1983611,2026-10-18,leeds_united,manchester_united,19,32,1,1,3421,4231,Daniel Farke,Michael Carrick,Premier League,WhoScored/Opta,2026-11-11T00:27:31.649921+00:00
+soccerdata:sofascore:16363889,1983614,2026-10-18,nottingham_forest,arsenal,174,13,0,1,3421,4231,Oliver Glasner,Mikel Arteta,Premier League,WhoScored/Opta,2026-11-11T00:27:42.790545+00:00
+soccerdata:sofascore:16363890,1983615,2026-10-19,tottenham_hotspur,coventry_city,30,17,3,1,3142,4231,Roberto De Zerbi,Frank Lampard,Premier League,WhoScored/Opta,2026-11-11T00:27:54.206310+00:00
+soccerdata:sofascore:16363897,1983622,2026-10-23,ipswich_town,nottingham_forest,165,174,1,1,4231,3421,Gary O'Neil,Oliver Glasner,Premier League,WhoScored/Opta,2026-11-11T00:28:04.965718+00:00
+soccerdata:sofascore:16363892,1983617,2026-10-24,aston_villa,manchester_city,24,167,2,1,4231,4231,Unai Emery,Enzo Maresca,Premier League,WhoScored/Opta,2026-11-11T00:28:15.770712+00:00
+soccerdata:sofascore:16363891,1983616,2026-10-24,arsenal,everton,13,31,2,0,4231,4231,Mikel Arteta,David Moyes,Premier League,WhoScored/Opta,2026-11-11T00:28:26.739708+00:00
+soccerdata:sofascore:16363894,1983619,2026-10-24,coventry_city,fulham,17,170,0,1,4231,4231,Frank Lampard,Álvaro Arbeloa,Premier League,WhoScored/Opta,2026-11-11T00:28:37.590501+00:00
+soccerdata:sofascore:16363893,1983618,2026-10-24,chelsea,tottenham_hotspur,15,30,0,2,4231,4231,Xabi Alonso,Roberto De Zerbi,Premier League,WhoScored/Opta,2026-11-11T00:28:49.003983+00:00
+soccerdata:sofascore:16363895,1983620,2026-10-25,crystal_palace,newcastle_united,162,23,0,2,3421,4231,Pierre Sage,Matthias Jaissle,Premier League,WhoScored/Opta,2026-11-11T00:29:00.155762+00:00
+soccerdata:sofascore:16363896,1983621,2026-10-25,hull_city,brentford,214,189,1,1,541,4231,Sergej Jakirovic,Keith Andrews,Premier League,WhoScored/Opta,2026-11-11T00:29:11.484457+00:00
+soccerdata:sofascore:16363898,1983623,2026-10-25,liverpool,brighton_hove_albion,26,211,2,0,4231,4231,Andoni Iraola,Fabian Hürzeler,Premier League,WhoScored/Opta,2026-11-11T00:29:22.348907+00:00
+soccerdata:sofascore:16363899,1983624,2026-10-25,manchester_united,afc_bournemouth,32,183,0,3,4231,4231,Michael Carrick,Marco Rose,Premier League,WhoScored/Opta,2026-11-11T00:29:33.591291+00:00
+soccerdata:sofascore:16363900,1983625,2026-10-25,sunderland,leeds_united,16,19,0,0,4231,3421,Régis Le Bris,Daniel Farke,Premier League,WhoScored/Opta,2026-11-11T00:29:44.753489+00:00
+soccerdata:sofascore:16363904,1983629,2026-10-31,chelsea,manchester_united,15,32,2,0,4231,4231,Xabi Alonso,Michael Carrick,Premier League,WhoScored/Opta,2026-11-11T00:29:55.718948+00:00
+soccerdata:sofascore:16363902,1983626,2026-10-31,afc_bournemouth,leeds_united,183,19,2,0,4231,3421,Marco Rose,Daniel Farke,Premier League,WhoScored/Opta,2026-11-11T00:30:06.630194+00:00
+soccerdata:sofascore:16363903,1983628,2026-10-31,brentford,nottingham_forest,189,174,2,0,433,3421,Keith Andrews,Oliver Glasner,Premier League,WhoScored/Opta,2026-11-11T00:30:17.719511+00:00
+soccerdata:sofascore:16363905,1983630,2026-10-31,coventry_city,sunderland,17,16,3,1,4231,4231,Frank Lampard,Régis Le Bris,Premier League,WhoScored/Opta,2026-11-11T00:30:28.556687+00:00
+soccerdata:sofascore:16363906,1983631,2026-10-31,hull_city,ipswich_town,214,165,2,2,541,4231,Sergej Jakirovic,Gary O'Neil,Premier League,WhoScored/Opta,2026-11-11T00:30:39.662001+00:00
+soccerdata:sofascore:16363908,1983633,2026-10-31,manchester_city,brighton_hove_albion,167,211,0,1,433,4231,Enzo Maresca,Fabian Hürzeler,Premier League,WhoScored/Opta,2026-11-11T00:30:50.690074+00:00
+soccerdata:sofascore:16363910,1983834,2026-10-31,tottenham_hotspur,crystal_palace,30,162,2,0,4231,3421,Roberto De Zerbi,Pierre Sage,Premier League,WhoScored/Opta,2026-11-11T00:31:02.287211+00:00
+soccerdata:sofascore:16363901,1983627,2026-10-31,aston_villa,fulham,24,170,1,1,4231,4231,Unai Emery,Álvaro Arbeloa,Premier League,WhoScored/Opta,2026-11-11T00:31:13.434838+00:00
+soccerdata:sofascore:16363907,1983632,2026-11-01,liverpool,arsenal,26,13,0,1,4231,4231,Andoni Iraola,Mikel Arteta,Premier League,WhoScored/Opta,2026-11-11T00:31:24.413444+00:00
+soccerdata:sofascore:16363909,1983832,2026-11-02,newcastle_united,everton,23,31,0,1,4231,4231,Matthias Jaissle,David Moyes,Premier League,WhoScored/Opta,2026-11-13T23:18:49.948618+00:00
+soccerdata:sofascore:16363914,1983842,2026-11-06,everton,coventry_city,31,17,3,1,4231,4231,David Moyes,Frank Lampard,Premier League,WhoScored/Opta,2026-11-11T00:31:35.678659+00:00
+soccerdata:sofascore:16363917,1983848,2026-11-07,leeds_united,tottenham_hotspur,19,30,1,0,3421,433,Daniel Farke,Roberto De Zerbi,Premier League,WhoScored/Opta,2026-11-11T00:31:46.483819+00:00
+soccerdata:sofascore:16363911,1983836,2026-11-07,arsenal,hull_city,13,214,1,0,4231,532,Mikel Arteta,Sergej Jakirovic,Premier League,WhoScored/Opta,2026-11-11T00:31:57.294833+00:00
+soccerdata:sofascore:16363915,1983844,2026-11-07,fulham,newcastle_united,170,23,1,1,4231,4231,Álvaro Arbeloa,Matthias Jaissle,Premier League,WhoScored/Opta,2026-11-11T00:32:08.358011+00:00
+soccerdata:sofascore:16363919,1983851,2026-11-07,nottingham_forest,manchester_city,174,167,3,1,3421,4231,Oliver Glasner,Enzo Maresca,Premier League,WhoScored/Opta,2026-11-11T00:32:19.194072+00:00
+soccerdata:sofascore:16363912,1983838,2026-11-08,brighton_hove_albion,brentford,211,189,2,0,4231,442,Fabian Hürzeler,Keith Andrews,Premier League,WhoScored/Opta,2026-11-11T00:32:30.106469+00:00
+soccerdata:sofascore:16363913,1983840,2026-11-08,crystal_palace,liverpool,162,26,1,3,3421,4231,Pierre Sage,Andoni Iraola,Premier League,WhoScored/Opta,2026-11-11T00:32:40.753502+00:00
+soccerdata:sofascore:16363916,1983846,2026-11-08,ipswich_town,afc_bournemouth,165,183,1,2,4231,4231,Gary O'Neil,Marco Rose,Premier League,WhoScored/Opta,2026-11-11T00:32:51.868558+00:00
+soccerdata:sofascore:16363920,1983853,2026-11-08,sunderland,chelsea,16,15,1,0,4231,4321,Régis Le Bris,Xabi Alonso,Premier League,WhoScored/Opta,2026-11-11T00:33:02.750778+00:00
+soccerdata:sofascore:16363918,1983850,2026-11-08,manchester_united,aston_villa,32,24,4,4,4231,4231,Michael Carrick,Unai Emery,Premier League,WhoScored/Opta,2026-11-11T00:33:13.353595+00:00

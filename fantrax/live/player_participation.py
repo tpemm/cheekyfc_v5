@@ -8,6 +8,44 @@ import pandas as pd
 RATE_DENOMINATORS = {"per_game": "games_played", "per_start": "starts", "per_90": "minutes"}
 
 
+def participation_gates(lineups: pd.DataFrame, matches: pd.DataFrame, participation: pd.DataFrame) -> dict:
+    """Check the complete expected club grid separately from mapped coverage."""
+    keys = ["canonical_match_id", "club_id"]
+    expected = pd.concat([
+        matches[["canonical_match_id", side]].rename(columns={side: "club_id"})
+        for side in ("home_club_id", "away_club_id")
+    ], ignore_index=True)
+    grid = pd.MultiIndex.from_frame(expected)
+    provider = lineups[lineups.started.eq(True)]
+    mapped = participation[participation.started.eq(True)]
+    provider_counts = provider.groupby(keys).size().reindex(grid, fill_value=0)
+    mapped_counts = mapped.groupby(keys).size().reindex(grid, fill_value=0)
+    provider_duplicate = bool(lineups.duplicated(["canonical_match_id", "whoscored_player_id"]).any())
+    duplicate = bool(participation.duplicated(["canonical_match_id", "canonical_player_id"]).any())
+    unexpected = ~pd.MultiIndex.from_frame(lineups[keys]).isin(grid)
+    unexpected_mapped = ~pd.MultiIndex.from_frame(participation[keys]).isin(grid)
+    provider_pass = bool(len(matches) and not matches.canonical_match_id.duplicated().any() and not expected.isna().any().any() and not grid.duplicated().any() and not unexpected.any() and not provider_duplicate and provider_counts.eq(11).all())
+    id_keys = ["canonical_match_id", "whoscored_player_id"]
+    present = pd.MultiIndex.from_frame(mapped[id_keys])
+    missing = provider.loc[~pd.MultiIndex.from_frame(provider[id_keys]).isin(present)]
+    details = missing.reindex(columns=[*keys, "whoscored_player_id", "whoscored_player_name", "canonical_player_id"]).astype(object).where(lambda x:x.notna(), None).to_dict("records")
+    mapped_pass = bool(provider_pass and not duplicate and not unexpected_mapped.any() and missing.empty and mapped_counts.eq(11).all())
+    def deficient(counts):
+        return [{"canonical_match_id": match, "club_id": club, "starters": int(count)} for (match, club), count in counts.items() if count != 11]
+    return {
+        "matches": len(matches), "expected_club_match_groups": len(expected), "expected_starters": len(expected)*11,
+        "club_match_groups": len(mapped.groupby(keys)), "starter_observations": len(mapped),
+        "provider_starter_observations": len(provider), "provider_lineup_gate_pass": provider_pass,
+        "provider_duplicate_player_match": provider_duplicate, "provider_deficient_groups": deficient(provider_counts),
+        "provider_unexpected_rows": int(unexpected.sum()),
+        "mapped_provider_starters": int(provider.canonical_player_id.notna().sum()),
+        "missing_mapped_starters": len(missing), "missing_starter_observations": details,
+        "mapped_deficient_groups": deficient(mapped_counts), "mapped_participation_gate_pass": mapped_pass,
+        "all_club_matches_have_11": bool(mapped_counts.eq(11).all()),
+        "duplicate_player_match": duplicate, "starter_gate_pass": mapped_pass,
+    }
+
+
 def add_canonical_rates(frame: pd.DataFrame, metrics: tuple[str, ...]) -> pd.DataFrame:
     """Add rates from the three canonical denominators; never substitute one basis for another."""
     out = frame.copy()

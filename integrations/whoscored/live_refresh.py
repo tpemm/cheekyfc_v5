@@ -11,7 +11,7 @@ import pandas as pd
 POST_MATCH_DELAY_MINUTES=90
 EXPECTED_MATCH_MINUTES=120
 STABILIZATION_INTERVAL_HOURS=18
-MANIFEST_COLUMNS=("canonical_match_id","whoscored_match_id","date","kickoff","home_club_id","away_club_id","resolution_status","resolution_method","fixture_status","acquisition_status","cache_status","first_acquired_at","last_checked_at","payload_hash","event_count","lineup_count","ratings_count","quality_status","planner_status")
+MANIFEST_COLUMNS=("canonical_match_id","whoscored_match_id","date","kickoff","home_club_id","away_club_id","resolution_status","resolution_method","fixture_status","acquisition_status","cache_status","first_acquired_at","last_checked_at","payload_hash","event_count","lineup_count","ratings_count","quality_status","planner_status","schedule_state","schedule_checked_at","schedule_revision","cache_validated_at","cache_validation_error")
 
 WHOSCORED_TEAM_NAMES={
     "arsenal":"arsenal","aston villa":"aston_villa","bournemouth":"afc_bournemouth",
@@ -43,6 +43,8 @@ def canonical_2627_fixtures(frame:pd.DataFrame)->pd.DataFrame:
     else:
         result["home_club_id"]=source.apply(lambda r:r.club_id if r.home_away=="H" else r.opponent_id,axis=1)
         result["away_club_id"]=source.apply(lambda r:r.opponent_id if r.home_away=="H" else r.club_id,axis=1)
+    for column in ("schedule_state","schedule_checked_at","schedule_revision"):
+        if column in source:result[column]=source[column]
     result["date"]=pd.to_datetime(result["kickoff"],utc=True,errors="coerce").dt.strftime("%Y-%m-%d")
     return result.sort_values(["kickoff","canonical_match_id"]).reset_index(drop=True)
 
@@ -58,7 +60,12 @@ def cached_provider_schedule(cache_root:Path)->pd.DataFrame:
                 home=WHOSCORED_TEAM_NAMES.get(str(match.get("homeTeamName","")).casefold())
                 away=WHOSCORED_TEAM_NAMES.get(str(match.get("awayTeamName","")).casefold())
                 rows.append({"whoscored_match_id":match.get("id"),"kickoff":match.get("startTimeUtc") or match.get("startTime"),"home_club_id":home,"away_club_id":away})
-    return pd.DataFrame(rows).drop_duplicates("whoscored_match_id") if rows else pd.DataFrame(columns=["whoscored_match_id","kickoff","home_club_id","away_club_id"])
+    if not rows:return pd.DataFrame(columns=["whoscored_match_id","kickoff","home_club_id","away_club_id"])
+    frame=pd.DataFrame(rows)
+    for _,group in frame.groupby('whoscored_match_id'):
+        if len(group[['kickoff','home_club_id','away_club_id']].drop_duplicates())>1:
+            raise ValueError('Conflicting WhoScored calendar snapshots for one provider ID')
+    return frame.drop_duplicates('whoscored_match_id')
 
 
 def exact_provider_resolution(fixtures:pd.DataFrame,provider_schedule:pd.DataFrame)->pd.DataFrame:
@@ -89,6 +96,7 @@ def fixture_eligibility(row:pd.Series,*,now:Any=None,post_match_delay_minutes:in
     cache_value=row.get("cache_status");acquisition_value=row.get("acquisition_status")
     cache="MISSING" if pd.isna(cache_value) else str(cache_value).upper();acquisition="" if pd.isna(acquisition_value) else str(acquisition_value).upper()
     if cache=="STABLE":return "STABLE"
+    if cache=="HISTORICAL_VALIDATED":return "HISTORICAL_VALIDATED"
     if cache=="PRELIMINARY":return "ELIGIBLE_PRELIMINARY"
     if acquisition in {"FAILED","TIMEOUT"}:return "FAILED_RETRYABLE"
     return "ELIGIBLE_MISSING"
@@ -97,9 +105,15 @@ def fixture_eligibility(row:pd.Series,*,now:Any=None,post_match_delay_minutes:in
 def build_live_manifest(fixtures:pd.DataFrame,*,existing:pd.DataFrame|None=None,provider_schedule:pd.DataFrame|None=None,now:Any=None)->pd.DataFrame:
     base=exact_provider_resolution(canonical_2627_fixtures(fixtures),provider_schedule if provider_schedule is not None else pd.DataFrame())
     prior=existing.copy() if existing is not None else pd.DataFrame()
-    retained=[c for c in MANIFEST_COLUMNS if c not in {"canonical_match_id","date","kickoff","home_club_id","away_club_id","resolution_status","resolution_method","fixture_status","planner_status"}]
+    retained=[c for c in MANIFEST_COLUMNS if c not in {"canonical_match_id","date","kickoff","home_club_id","away_club_id","resolution_status","resolution_method","fixture_status","planner_status","schedule_state","schedule_checked_at","schedule_revision"}]
     if not prior.empty:
         base=base.merge(prior[["canonical_match_id",*[c for c in retained if c in prior]]].drop_duplicates("canonical_match_id"),on="canonical_match_id",how="left",suffixes=("","_prior"))
+        if "whoscored_match_id_prior" in base:
+            old=pd.to_numeric(base.whoscored_match_id_prior,errors="coerce")
+            new=pd.to_numeric(base.whoscored_match_id,errors="coerce")
+            conflict=old.notna() & new.notna() & old.ne(new)
+            base.loc[conflict,"resolution_status"]="PROVIDER_REMAP_REQUIRED"
+            base.loc[conflict,"schedule_state"]="PROVIDER_REMAP_REQUIRED"
         for column in retained:
             prior_column=column+"_prior"
             if prior_column in base:base[column]=base[prior_column].combine_first(base.get(column));base=base.drop(columns=prior_column)
@@ -114,7 +128,7 @@ def acquisition_plan(manifest:pd.DataFrame)->dict[str,Any]:
     acquire=manifest.planner_status.isin(["ELIGIBLE_MISSING","FAILED_RETRYABLE"])&resolved
     recheck=manifest.planner_status.eq("ELIGIBLE_PRELIMINARY")&resolved
     return {"fixtures_scheduled":len(manifest),"future":counts.get("FUTURE",0),"too_recent":counts.get("IN_PROGRESS_OR_TOO_RECENT",0),
-            "stable":counts.get("STABLE",0),"preliminary":counts.get("ELIGIBLE_PRELIMINARY",0),"missing_eligible":counts.get("ELIGIBLE_MISSING",0),
+            "stable":counts.get("STABLE",0)+counts.get("HISTORICAL_VALIDATED",0),"historical_validated":counts.get("HISTORICAL_VALIDATED",0),"preliminary":counts.get("ELIGIBLE_PRELIMINARY",0),"missing_eligible":counts.get("ELIGIBLE_MISSING",0),
             "failed_retryable":counts.get("FAILED_RETRYABLE",0),"provider_ids_resolved":int(resolved.sum()),"would_acquire":int(acquire.sum()),"would_recheck":int(recheck.sum())}
 
 
@@ -139,6 +153,15 @@ def validated_cache_manifest(manifest: pd.DataFrame, base: Path) -> tuple[pd.Dat
         else:
             out.at[index, "cache_status"] = "MISSING"
             out.at[index, "planner_status"] = "FAILED_RETRYABLE" if str(row.acquisition_status) in {"FAILED", "TIMEOUT"} else "ELIGIBLE_MISSING"
+    if 'schedule_state' in out:
+        from integrations.whoscored.cache_reconciliation import reconcile_cache_manifest
+        recovered=reconcile_cache_manifest(out,base)
+        # Current-season completed caches require the stronger proof; legacy manifests
+        # without reconciled schedule columns retain their existing validation path.
+        out=recovered
+        metadata=[{'maturity':'STABLE' if r.cache_status=='HISTORICAL_VALIDATED' else r.cache_status,
+                   'retrieved_at':r.last_checked_at} for r in out.itertuples()
+                  if r.cache_status in {'STABLE','PRELIMINARY','HISTORICAL_VALIDATED'}]
     return out, metadata
 
 

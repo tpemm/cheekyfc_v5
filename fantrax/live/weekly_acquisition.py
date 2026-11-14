@@ -82,7 +82,7 @@ def valid_cached_period(raw_root:Path,period:int)->bool:
 def plan_periods(league_payload:dict,raw_root:Path,*,mode:str="normal",period:int|None=None,force:bool=False,now:datetime|None=None)->dict:
     current,completed=period_state(league_payload,now=now)
     if mode=="force_current": targets=[period or current] if period or current else []
-    elif mode=="backfill": targets=completed
+    elif mode=="backfill": targets=[value for value in completed if force or not valid_cached_period(raw_root,value)]
     else:
         targets=[value for value in completed if not valid_cached_period(raw_root,value)]
         if current is not None:targets.append(current)
@@ -139,12 +139,14 @@ def normalize_period_exports(all_players:bytes,team_exports:dict[str,tuple[str,b
     return result
 
 
-def commit_period(raw_root:Path,period:int,all_players:bytes,team_exports:dict[str,tuple[str,bytes]],*,finalized:bool,retrieved_at:str|None=None,expected_team_ids:set[str]|None=None,team_failures:dict[str,str]|None=None)->dict:
+def commit_period(raw_root:Path,period:int,all_players:bytes,team_exports:dict[str,tuple[str,bytes]],*,finalized:bool,retrieved_at:str|None=None,expected_team_ids:set[str]|None=None,team_failures:dict[str,str]|None=None,period_complete:bool|None=None)->dict:
     """Validate fully before atomically replacing any valid period cache."""
     frame=normalize_period_exports(all_players,team_exports,period=period)
     if frame.empty: raise ValueError(f"Completed period {period} returned an empty weekly dataset")
     if frame["fantrax_player_id"].isna().any() or frame.duplicated("fantrax_player_id").any(): raise ValueError("Weekly export has missing or duplicate player IDs")
     expected=set(expected_team_ids or team_exports);acquired=set(team_exports);missing=sorted(expected-acquired);failures=dict(team_failures or {})
+    if missing and valid_cached_period(raw_root,period):
+        raise ValueError('Incomplete manager correction rejected; previous valid period retained')
     folder=period_directory(raw_root,period); folder.mkdir(parents=True,exist_ok=True)
     # Keep the transactional suffix short enough for Windows workspaces whose
     # project root is already close to MAX_PATH (notably OneDrive roots).
@@ -152,8 +154,10 @@ def commit_period(raw_root:Path,period:int,all_players:bytes,team_exports:dict[s
     available_stage=stage/"all_players.csv"; available_stage.write_bytes(all_players)
     for team_id,(name,content) in team_exports.items(): (stage/f"team_{team_id}.csv").write_bytes(content)
     normalized_stage=stage/WEEKLY_RAW_NAME; frame.to_csv(normalized_stage,index=False); checksum=sha256_bytes(normalized_stage.read_bytes()); timestamp=retrieved_at or utc_now()
-    maturity="FINALIZED" if finalized else "LIVE";status="ACQUIRED" if not missing else "PARTIAL_MANAGER_COVERAGE"
+    complete=bool(finalized if period_complete is None else period_complete)
+    maturity="FINALIZED" if finalized else "COMPLETE_PENDING_CORRECTIONS" if complete else "LIVE";status="ACQUIRED" if not missing else "PARTIAL_MANAGER_COVERAGE"
     metadata={"period":int(period),"status":status,"maturity":maturity,"row_count":len(frame),"all_player_rows":len(validate_csv_response(all_players,required=MINIMUM_ALL_PLAYER_COLUMNS,label="All-player weekly export")),"manager_exports_acquired":len(acquired),"manager_exports_expected":len(expected),"missing_team_ids":missing,"team_failures":failures,"checksum":checksum,"retrieved_at":timestamp,"finalized":bool(finalized),"unresolved_players":0,"validation_status":"valid" if not missing else "partial","source":"Fantrax authenticated weekly CSV exports"}
+    metadata['period_complete']=complete
     (stage/METADATA_NAME).write_text(json.dumps(metadata,indent=2),encoding="utf-8")
     stamp=timestamp.replace(":","").replace("+","").replace("-","")
     snapshot=folder/"snapshots"/stamp
@@ -237,7 +241,10 @@ def refresh_weekly_stats(league_payload:dict,*,league_id:str,raw_root:Path,proje
     fetch=fetcher or playwright_fetch_period; results=[]; completed=set(plan["completed_periods"])
     for target in plan["targets"]:
         started=time.perf_counter(); fetched=fetch(league_id=league_id,period=target,teams=league_payload.get("teamInfo",{}),project_root=project_root);all_players,teams=fetched[:2];failures=fetched[2] if len(fetched)>2 else {}
-        metadata=commit_period(raw_root,target,all_players,teams,finalized=target in completed,expected_team_ids=set(league_payload.get("teamInfo",{})),team_failures=failures); metadata["elapsed_seconds"]=round(time.perf_counter()-started,3); results.append(metadata)
+        # An elapsed scoring period is not commissioner confirmation that all
+        # corrections are final. Preserve explicit finalization only.
+        finalized=bool(read_period_metadata(raw_root,target).get("finalized"))
+        metadata=commit_period(raw_root,target,all_players,teams,finalized=finalized,period_complete=target in completed,expected_team_ids=set(league_payload.get("teamInfo",{})),team_failures=failures); metadata["elapsed_seconds"]=round(time.perf_counter()-started,3); results.append(metadata)
     status="NO_NEW_WEEKLY_DATA" if not results else "PARTIAL_MANAGER_COVERAGE" if any(x["status"]!="ACQUIRED" for x in results) else "WEEKLY_STATS_UPDATED"
     return {**plan,"status":status,"periods":results}
 

@@ -10,35 +10,67 @@ from analytics.advanced_descriptive import add_plot_coordinates,canonical_venue
 from integrations.whoscored.workflows import atomic_csv,atomic_json
 from scripts.build_advanced_descriptive_products import player_profiles,set_piece_products
 from fantrax.live.current_identity import normalized_name
+from analytics.teams.fixtures import alias_map
 
 def norm(value):return normalized_name(value)
 def manager_id(name):return 'mgr:'+hashlib.sha1(norm(name).encode()).hexdigest()[:12]
 
+def merge_understat_exact(supplemental:pd.DataFrame,understat:pd.DataFrame)->pd.DataFrame:
+    """Enrich proven match/player keys; resolved duplicates remain errors."""
+    keys=["canonical_match_id","fantrax_player_id"]
+    valid=understat[keys].apply(lambda s:s.astype("string").str.strip().ne("").fillna(False)).all(axis=1)
+    us=understat.loc[valid,[*keys,"xg","xa","xgi"]].copy()
+    us.fantrax_player_id=us.fantrax_player_id.astype(str)
+    result=supplemental.drop(columns=['xg','xa','xgi'],errors='ignore').merge(us,on=keys,how='left',validate='one_to_one')
+    result['understat_alignment']=result.xg.notna().map({True:'EXACT_PLAYER_MATCH',False:'UNRESOLVED'})
+    return result
+
 def player_map(lineups:pd.DataFrame,season:str)->tuple[dict[int,str],pd.DataFrame]:
     identity_path=ROOT/'data/reference/whoscored_player_identity.csv';identity=pd.read_csv(identity_path)
-    proven=identity.dropna(subset=['whoscored_player_id','canonical_player_id']).copy();pmap=dict(zip(pd.to_numeric(proven.whoscored_player_id).astype(int),proven.canonical_player_id.astype(str)))
     model=ROOT/f'data/models/season_{season}';clubs=pd.read_csv(model/f'premier_league_clubs_{season}.csv')
     current=pd.read_csv(model/f'current_player_weekly_{season}.csv',low_memory=False)
-    current=current.merge(clubs[['canonical_club_id','fantrax_code']],left_on='club',right_on='fantrax_code',how='left');current['_name']=current.player_name.map(norm)
+    pmap,additions=resolve_player_map(lineups,current,clubs,identity,season)
+    if not additions.empty:
+        identity=pd.concat([identity,additions],ignore_index=True).drop_duplicates('whoscored_player_id',keep='last');atomic_csv(identity,identity_path)
+    return pmap,additions
+
+def resolve_player_map(lineups,current,clubs,identity,season='2627'):
+    """Pure identity resolution; approved provider aliases retain exact ID/club guards."""
+    proven=identity.dropna(subset=['whoscored_player_id','canonical_player_id'])
+    pmap=dict(zip(pd.to_numeric(proven.whoscored_player_id).astype(int),proven.canonical_player_id.astype(str)))
+    current=current.copy()
+    current['canonical_club_id']=current.club.astype('string').str.strip().str.casefold().map(alias_map(clubs))
+    current['_name']=current.player_name.map(norm)
     current=current.drop_duplicates('fantrax_player_id',keep='last')
     additions=[]
     for row in lineups.drop_duplicates('whoscored_player_id').itertuples():
         pid=int(row.whoscored_player_id)
         if pid in pmap:continue
+        method='exact normalized name + current canonical club'
         hit=current[current['_name'].eq(norm(row.whoscored_player_name))&current.canonical_club_id.eq(row.club_id)]
+        # Reviewed provider-specific identity: no general first-name substitution.
+        if str(season)=='2627' and pid==301455 and norm(row.whoscored_player_name)=='kostastsimikas' and row.club_id=='liverpool':
+            hit=current[current.fantrax_player_id.astype(str).eq('05n3v')&current['_name'].eq('konstantinostsimikas')&current.canonical_club_id.eq('liverpool')]
+            method='reviewed WhoScored 301455 -> Fantrax 05n3v alias; exact club and target name'
+        if str(season)=='2627' and pid==492374 and norm(row.whoscored_player_name)=='lewiskoumas' and row.club_id=='liverpool':
+            hit=current[current.fantrax_player_id.astype(str).eq('06do4')&current['_name'].eq('louiekoumas')&current.canonical_club_id.eq('liverpool')]
+            method='reviewed Lewis/Louie Koumas alias; exact provider/Fantrax IDs and Liverpool; https://www.liverpoolfc.com/teams/mens-team/lewis-koumas'
         if len(hit)!=1:continue
-        player=hit.iloc[0];canonical=str(player.get('registry_player_id') or '').strip()
+        player=hit.iloc[0];value=player.get('registry_player_id');canonical='' if pd.isna(value) else str(value).strip()
         if not canonical or canonical.lower()=='nan':canonical='FTX-'+str(player.fantrax_player_id).upper()
-        pmap[pid]=canonical;additions.append({'whoscored_player_id':pid,'whoscored_player_name':row.whoscored_player_name,'canonical_player_id':canonical,'fantrax_player_id':player.fantrax_player_id,'understat_player_id':player.get('understat_player_id'),'canonical_club_id':row.club_id,'season':season,'mapping_method':'exact normalized name + current canonical club','mapping_status':'PROVEN','mapping_confidence':'HIGH','unresolved_reason':pd.NA,'provenance':'current WhoScored lineup + current Fantrax identity'})
-    if additions:
-        identity=pd.concat([identity,pd.DataFrame(additions)],ignore_index=True).drop_duplicates('whoscored_player_id',keep='last');atomic_csv(identity,identity_path)
+        pmap[pid]=canonical;additions.append({'whoscored_player_id':pid,'whoscored_player_name':row.whoscored_player_name,'canonical_player_id':canonical,'fantrax_player_id':player.fantrax_player_id,'understat_player_id':player.get('understat_player_id'),'canonical_club_id':row.club_id,'season':season,'mapping_method':method,'mapping_status':'PROVEN','mapping_confidence':'HIGH','unresolved_reason':pd.NA,'provenance':'current WhoScored lineup + current Fantrax identity'})
     return pmap,pd.DataFrame(additions)
 
 def main(season:str='2627')->int:
     manifest=pd.read_csv(ROOT/f'data/reference/whoscored_season_manifest_{season}.csv');payloads=[]
+    from integrations.whoscored.controller import validate_completed_cache
+    from analytics.teams.schedule_sync import read_sync_guard
+    safe=read_sync_guard(ROOT,season,allow_partial=True)
+    allowed=set(safe.match_id)
     for row in manifest.dropna(subset=['whoscored_match_id']).itertuples():
         wsid=int(row.whoscored_match_id);raw=ROOT/f'data/raw/whoscored/{season}/poc/match_{wsid}/raw_match.json'
-        if raw.exists():payloads.append((row,json.loads(raw.read_text(encoding='utf-8'))))
+        if row.canonical_match_id in allowed and validate_completed_cache(ROOT/f'data/raw/whoscored/{season}/poc',row._asdict())['cache_valid']:
+            payloads.append((row,json.loads(raw.read_text(encoding='utf-8'))))
     if not payloads:raise SystemExit('no validated current-season cache')
     raw_lineups=[]
     for row,payload in payloads:
@@ -83,10 +115,16 @@ def main(season:str='2627')->int:
         for metric in ('key_passes','aerial_wins','interceptions'):supplemental[f'{metric}_source']='WHOSCORED_CURRENT_OBSERVED'
     understat_path=ROOT/f'data/models/season_{season}/understat_player_match_{season}.csv';understat=pd.read_csv(understat_path,low_memory=False) if understat_path.exists() else pd.DataFrame()
     if not understat.empty:
-        us=understat[understat.fantrax_player_id.notna()][['canonical_match_id','fantrax_player_id','xg','xa','xgi']].copy();us.fantrax_player_id=us.fantrax_player_id.astype(str)
-        supplemental=supplemental.drop(columns=['xg','xa','xgi'],errors='ignore').merge(us,on=['canonical_match_id','fantrax_player_id'],how='left',validate='one_to_one');supplemental['understat_alignment']=supplemental.xg.notna().map({True:'EXACT_PLAYER_MATCH',False:'UNRESOLVED'})
+        supplemental=merge_understat_exact(supplemental,understat)
     event['dataset_label']='EVENT_ACTIVITY_NOT_TRACKING'
     profile,roles=player_profiles(supplemental);sp_usage,sp_hierarchy,corner=set_piece_products(event,team)
+    for metric in ('xg','xa','xgi'):
+        played=pd.to_numeric(supplemental.minutes,errors='coerce').gt(0)
+        incomplete=supplemental.loc[played & supplemental[metric].isna(),'canonical_player_id']
+        counts=supplemental.groupby('canonical_player_id')[metric].count()
+        incomplete=set(incomplete)|set(counts[counts.eq(0)].index)
+        columns=[c for c in profile if c==metric or c.startswith(metric+'_per')]
+        profile.loc[profile.canonical_player_id.isin(incomplete),columns]=float('nan')
     starts=roles.copy();formation_usage=starts.groupby(['club_id','manager_id','formation','actual_tactical_role','canonical_player_id'],dropna=False).role_starts.sum().reset_index();formation_usage['role_rank']=formation_usage.groupby(['club_id','manager_id','formation','actual_tactical_role'],dropna=False).role_starts.rank(method='dense',ascending=False).astype('Int64')
     e=event.copy();typ=e.event_type.astype(str);e['cross']=e.qualifiers.str.contains('Cross',case=False,na=False);e['through_ball']=e.qualifiers.str.contains('Throughball',case=False,na=False);e['take_on']=typ.eq('TakeOn');e['aerial_event']=typ.eq('Aerial');e['tackle_event']=typ.eq('Tackle');e['interception_event']=typ.eq('Interception');e['clearance_event']=typ.eq('Clearance');e['recovery_event']=typ.eq('BallRecovery');e['shot_on_target']=typ.isin(['SavedShot','Goal']);e['progressive_pass_distance_proxy']=(pd.to_numeric(e.end_x,errors='coerce')-pd.to_numeric(e.x,errors='coerce')).clip(lower=0).where(e.pass_attempted,0);e['final_third_entry']=e.pass_attempted&pd.to_numeric(e.x,errors='coerce').lt(66.67)&pd.to_numeric(e.end_x,errors='coerce').ge(66.67);e['box_entry']=e.pass_attempted&pd.to_numeric(e.end_x,errors='coerce').ge(83)&pd.to_numeric(e.end_y,errors='coerce').between(21.1,78.9)
     features=e.groupby(['canonical_match_id','club_id'],as_index=False).agg(passes_attempted=('pass_attempted','sum'),passes_completed=('pass_completed','sum'),progressive_pass_distance_proxy=('progressive_pass_distance_proxy','sum'),final_third_entries=('final_third_entry','sum'),box_entries=('box_entry','sum'),crosses=('cross','sum'),through_balls=('through_ball','sum'),shots=('is_shot','sum'),shots_on_target=('shot_on_target','sum'),key_passes=('is_key_pass','sum'),take_ons=('take_on','sum'),aerial_player_events=('aerial_event','sum'),tackles=('tackle_event','sum'),interceptions=('interception_event','sum'),clearances=('clearance_event','sum'),recoveries=('recovery_event','sum'));features=features.merge(team,on=['canonical_match_id','club_id'],how='left');features['feature_class']='observed_or_transparently_derived';features['contains_prediction']=False

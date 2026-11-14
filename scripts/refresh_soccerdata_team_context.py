@@ -10,8 +10,21 @@ from analytics.teams.soccerdata import normalize_clubelo_current,normalize_socce
 
 RAW=ROOT/"data/raw/soccerdata"; QUALITY=ROOT/"data/quality/season_2627"; MODEL=ROOT/"data/models/season_2627"
 
-def schedule(cache_only: bool=True):
+def schedule(cache_only: bool=True, *, fresh: bool=False, fetch=None):
     cache=RAW/"coverage_2627/sofascore/sofascore__read_schedule.csv"
+    if fresh and cache_only:raise ValueError("fresh and cache-only are mutually exclusive")
+    if fresh:
+        from integrations.schedule_sources import fresh_sofascore
+        stamp=datetime.now(timezone.utc).isoformat()
+        run=RAW/"schedules/2627"/datetime.now(timezone.utc).strftime("sofascore_%Y%m%dT%H%M%S%fZ")
+        raw=(fetch or fresh_sofascore)(run/"native")
+        clubs=load_clubs(ROOT/"data/reference/premier_league_clubs_2627.csv")
+        matches=normalize_soccerdata_schedule(raw,clubs,retrieved_at=stamp)
+        quality=schedule_quality(matches,clubs)
+        if raw.game_id.duplicated().any() or not quality["complete_380"]:raise ValueError("Fresh schedule failed completeness")
+        run.mkdir(parents=True,exist_ok=True);snapshot=run/"schedule.csv";raw.to_csv(snapshot,index=False)
+        (run/"metadata.json").write_text(json.dumps({"retrieved_at":stamp,"source":"sofascore","rows":len(raw)}))
+        return matches,quality,snapshot
     if not cache.exists() and cache_only: raise FileNotFoundError("No cached Sofascore schedule; rerun without --cache-only")
     if cache.exists(): raw=pd.read_csv(cache)
     else:
@@ -26,6 +39,19 @@ def schedule(cache_only: bool=True):
 
 def clubelo(cache_only: bool=True):
     cache=RAW/"clubelo/2026-08-19.csv"
+    if fresh and cache_only:raise ValueError("fresh and cache-only are mutually exclusive")
+    if fresh:
+        from integrations.schedule_sources import fresh_sofascore
+        stamp=datetime.now(timezone.utc).isoformat()
+        run=RAW/"schedules/2627"/datetime.now(timezone.utc).strftime("sofascore_%Y%m%dT%H%M%S%fZ")
+        raw=(fetch or fresh_sofascore)(run/"native")
+        clubs=load_clubs(ROOT/"data/reference/premier_league_clubs_2627.csv")
+        matches=normalize_soccerdata_schedule(raw,clubs,retrieved_at=stamp)
+        quality=schedule_quality(matches,clubs)
+        if raw.game_id.duplicated().any() or not quality["complete_380"]:raise ValueError("Fresh schedule failed completeness")
+        run.mkdir(parents=True,exist_ok=True);snapshot=run/"schedule.csv";raw.to_csv(snapshot,index=False)
+        (run/"metadata.json").write_text(json.dumps({"retrieved_at":stamp,"source":"sofascore","rows":len(raw)}))
+        return matches,quality,snapshot
     if not cache.exists() and cache_only: raise FileNotFoundError("No valid ClubElo cache is available")
     if cache.exists(): raw=pd.read_csv(cache).set_index("team")
     else:
@@ -35,9 +61,9 @@ def clubelo(cache_only: bool=True):
     return raw,cache
 
 def main():
-    parser=argparse.ArgumentParser(); parser.add_argument("--mode",choices=("schedule","clubelo","all"),default="all"); parser.add_argument("--cache-only",action="store_true"); args=parser.parse_args(); start=time.perf_counter(); result={"mode":args.mode,"cache_only":args.cache_only,"started_at":datetime.now(timezone.utc).isoformat(),"outputs":{}}
+    parser=argparse.ArgumentParser(); parser.add_argument("--mode",choices=("schedule","clubelo","all"),default="all"); parser.add_argument("--cache-only",action="store_true"); parser.add_argument("--fresh",action="store_true"); args=parser.parse_args(); start=time.perf_counter(); result={"mode":args.mode,"cache_only":args.cache_only,"started_at":datetime.now(timezone.utc).isoformat(),"outputs":{}}
     if args.mode in ("schedule","all"):
-        matches,quality,cache=schedule(args.cache_only); result["outputs"]["schedule"]={"rows":len(matches),"cache":str(cache),**quality}
+        matches,quality,cache=schedule(args.cache_only,fresh=args.fresh); result["outputs"]["schedule"]={"rows":len(matches),"cache":str(cache),**quality}
     if args.mode in ("clubelo","all"):
         raw,cache=clubelo(args.cache_only); result["outputs"]["clubelo"]={"rows":len(raw),"cache":str(cache)}
     result["elapsed_seconds"]=round(time.perf_counter()-start,3); print(json.dumps(result,indent=2,default=str))

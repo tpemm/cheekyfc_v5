@@ -1,0 +1,40 @@
+{
+  "manager_gameweeks": 48,
+  "with_lineup_activity": 39,
+  "without_recorded_lineup_activity": 9,
+  "lineup_events": 372,
+  "average_lineup_events": 7.75,
+  "maximum_lineup_events": 28,
+  "unique_tinkered_players": 159,
+  "claims": 104,
+  "drops": 93,
+  "candidate_groups": 109,
+  "timeline_events": 571,
+  "top_managers": [
+    {
+      "manager_id": "h2e8dn5dmrp1z5vp",
+      "manager_name": "Berkshire\u2019s Club",
+      "lineup_events": 57
+    },
+    {
+      "manager_id": "61fz0pmkmrp1z5vo",
+      "manager_name": "wmuck1 \ud83e\udd21",
+      "lineup_events": 46
+    },
+    {
+      "manager_id": "rx9bjhp3mrp1z5vo",
+      "manager_name": "KindComet \ud83e\udd21",
+      "lineup_events": 43
+    },
+    {
+      "manager_id": "w2mnqywumrp1z5vp",
+      "manager_name": "tpem",
+      "lineup_events": 41
+    },
+    {
+      "manager_id": "acjx0vg4mrp1z5vo",
+      "manager_name": "yudesh",
+      "lineup_events": 38
+    }
+  ]
+}

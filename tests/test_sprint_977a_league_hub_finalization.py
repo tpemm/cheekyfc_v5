@@ -26,7 +26,7 @@ def test_real_gw1_results_records_awards_and_trends():
     jester=jester_history(weeks).iloc[0];assert (jester.manager_name.split()[0],jester.weekly_score,int(jester.period))==("wmuck1",68.0,1)
     highlights={row["label"]:row for row in league_highlights(weeks,games)}
     latest=weeks[weeks.period.eq(weeks.period.max())]
-    high=latest.loc[latest.fantasy_points.idxmax()];low=latest.loc[latest.fantasy_points.idxmin()]
+    high=weeks.loc[weeks.fantasy_points.idxmax()];low=weeks.loc[weeks.fantasy_points.idxmin()]
     assert highlights["Highest Score"]["value"]==high.manager_name and f"{high.fantasy_points:.1f} pts" in highlights["Highest Score"]["detail"]
     assert highlights["Lowest Score"]["value"]==low.manager_name and f"{low.fantasy_points:.1f} pts" in highlights["Lowest Score"]["detail"]
     assert "Berkshire’s Club 91.5 (W)" in highlights["Closest Match"]["value"] and "epatel3 91.0" in highlights["Closest Match"]["detail"]

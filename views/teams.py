@@ -22,7 +22,7 @@ ROLE_COORDINATES={"GK":(50,8),"LB":(15,28),"LWB":(10,42),"CB":(50,25),"RB":(85,2
 def formation_pitch_figure(usage:pd.DataFrame)->go.Figure:
     leaders=usage.sort_values(["actual_tactical_role","role_rank"]).groupby("actual_tactical_role").head(2);labels=[];xs=[];ys=[]
     for role,group in leaders.groupby("actual_tactical_role",sort=False):
-        x,y=ROLE_COORDINATES.get(str(role),(50,50));xs.append(x);ys.append(y);labels.append(f"<b>{role}</b><br>"+"<br>".join(f"{r.player_name} — {int(r.role_starts)}" for _,r in group.iterrows()))
+        x,y=ROLE_COORDINATES.get(str(role),(50,50));xs.append(x);ys.append(y);labels.append(f"<b>{role}</b><br>"+"<br>".join(f"{r.player_name} — {_safe_int(r.role_starts)}" for _,r in group.iterrows()))
     fig=go.Figure(go.Scatter(x=xs,y=ys,text=labels,mode="markers+text",textposition="top center",marker={"size":18,"color":"#1f7a4d"},hoverinfo="text"));fig.update_xaxes(range=[0,100],visible=False);fig.update_yaxes(range=[0,100],visible=False,scaleanchor="x");fig.update_layout(height=600,margin=dict(l=10,r=10,t=25,b=10));return fig
 
 def directory_frame(clubs:pd.DataFrame,fixtures:pd.DataFrame,*,now:Any=None)->pd.DataFrame:
@@ -45,6 +45,10 @@ def _fmt(value:object,n:int=1,signed:bool=False)->str:
     x=pd.to_numeric(value,errors="coerce")
     return "—" if pd.isna(x) else (f"{x:+.{n}f}" if signed else f"{x:.{n}f}")
 
+def _safe_int(value:object,default:int=0)->int:
+    x=pd.to_numeric(value,errors="coerce")
+    return default if pd.isna(x) else int(x)
+
 def _formation(value:object)->str:
     x=str(value);return "—" if x in {"nan","<NA>","None"} else "-".join(x) if x.isdigit() else x
 
@@ -66,7 +70,7 @@ def _match_table(rows:pd.DataFrame)->pd.DataFrame:
     return d.rename(columns=names).reindex(columns=["GW","Date","H/A","Opponent","Result","Score","xG","xGA","Formation","Manager","Shots","SOT","KP","Crosses","TakeOns","TkW","Int","Aerial Wins","Opponent FPts"])
 
 def _header(ui:Any,name:str,s:pd.Series,m:pd.Series,f:pd.Series)->None:
-    n=int(s.get("matches",0));section_header(ui,name,f"Current sample: {n} match{'es' if n!=1 else ''} observed")
+    n=_safe_int(s.get("matches"));section_header(ui,name,f"Current sample: {n} match{'es' if n!=1 else ''} observed")
     _metrics(ui,[("Record",str(s.get("record","—")),None),("Manager",str(m.get("manager_name","—")),"Match-observed manager"),("Primary Formation",_formation(f.get("formation","—")),"Observed starting shape"),("Formation Share",_fmt(100*pd.to_numeric(f.get("formation_share"),errors="coerce"),0)+"%","Observed share"),("Played",str(n),"Completed matches")])
 
 def _fingerprint(ui:Any,current:pd.DataFrame,historical:pd.DataFrame,*,key:str)->None:
@@ -80,26 +84,26 @@ def _fingerprint(ui:Any,current:pd.DataFrame,historical:pd.DataFrame,*,key:str)-
     for season,group in shown.groupby("Season",sort=False):figure.add_bar(name=season,x=group.Percentile,y=group.Dimension,orientation="h",opacity=1 if season==CURRENT else .45)
     figure.update_xaxes(range=[0,100],title="League percentile");figure.update_layout(barmode="group",height=430,margin=dict(l=5,r=5,t=15,b=15),legend={"orientation":"h"});ui.plotly_chart(figure,use_container_width=True,key=key)
     ui.dataframe(shown[["Season","Dimension","Trait","Percentile","Underlying Metric","Value","Confidence","Why","Caveat"]],hide_index=True,use_container_width=True)
-    if not current.empty and int(current.iloc[0].get("matches",0))<5:ui.caption("Current vs 2025/26 observation — the current sample is too small for strong style-change language.")
+    if not current.empty and _safe_int(current.iloc[0].get("matches"))<5:ui.caption("Current vs 2025/26 observation — the current sample is too small for strong style-change language.")
 
 def _overview(ui:Any,club_id:str,model:dict,history:dict,manager:pd.Series,formation:pd.Series,formation_rows:pd.DataFrame,pieces:pd.DataFrame,tactical:pd.DataFrame,historical_tactical:pd.DataFrame)->None:
     compare=ui.toggle("Compare to 2025/26",value=False,key="team_overview_compare");s=model["summary"]
     _metrics(ui,[("Record",str(s.get("record","—")),None),("Goals",_fmt(s.get("goals_for"),0),None),("xG",_fmt(s.get("xg"),2),"Understat authority"),("xGA",_fmt(s.get("xga"),2),"Understat authority"),("xG Difference",_fmt(s.get("xg_diff"),2,True),None),("Opponent FPts Observed",_fmt(s.get("opponent_fpts_observed"),1),"Official Fantrax observations")])
-    matches=int(s.get("matches",0))
+    matches=_safe_int(s.get("matches"))
     ui.caption(f"Current sample: {matches} match{'es' if matches != 1 else ''} observed · percentiles use all 20 current clubs and are neutral volume percentiles (higher means more, not better).")
     _fingerprint(ui,tactical,historical_tactical,key=f"overview_fingerprint_{club_id}")
     if compare:
         if not history["available"]:ui.info("No 2025/26 Premier League comparison available")
         else:
-            h=history["summary"];ui.caption(f"2025/26 comparison: {int(h.get('matches',0))} matches · compatibility-gated cached observations.")
-            comparison=pd.DataFrame([{"Metric":"Record","2026/27":s.get("record"),"2025/26":f"{int(h.get('wins',0))}-{int(h.get('draws',0))}-{int(h.get('losses',0))}"},{"Metric":"Goals","2026/27":_fmt(s.get("goals_for"),0),"2025/26":_fmt(h.get("goals_for"),0)},{"Metric":"xG","2026/27":_fmt(s.get("xg"),2),"2025/26":_fmt(h.get("xg"),2)},{"Metric":"xGA","2026/27":_fmt(s.get("xga"),2),"2025/26":_fmt(h.get("xga"),2)},{"Metric":"KP / Match","2026/27":_fmt(s.get("key_passes_per_match"),1),"2025/26":_fmt(h.get("key_passes_per_match"),1)},{"Metric":"Shots / Match","2026/27":_fmt(s.get("shots_per_match"),1),"2025/26":_fmt(h.get("shots_per_match"),1)},{"Metric":"Crosses / Match","2026/27":_fmt(s.get("crosses_per_match"),1),"2025/26":_fmt(h.get("crosses_per_match"),1)},{"Metric":"TakeOns / Match","2026/27":_fmt(s.get("take_ons_per_match"),1),"2025/26":_fmt(h.get("take_ons_per_match"),1)}]);ui.dataframe(comparison,hide_index=True,use_container_width=True)
+            h=history["summary"];ui.caption(f"2025/26 comparison: {_safe_int(h.get('matches'))} matches · compatibility-gated cached observations.")
+            comparison=pd.DataFrame([{"Metric":"Record","2026/27":s.get("record"),"2025/26":f"{_safe_int(h.get('wins'))}-{_safe_int(h.get('draws'))}-{_safe_int(h.get('losses'))}"},{"Metric":"Goals","2026/27":_fmt(s.get("goals_for"),0),"2025/26":_fmt(h.get("goals_for"),0)},{"Metric":"xG","2026/27":_fmt(s.get("xg"),2),"2025/26":_fmt(h.get("xg"),2)},{"Metric":"xGA","2026/27":_fmt(s.get("xga"),2),"2025/26":_fmt(h.get("xga"),2)},{"Metric":"KP / Match","2026/27":_fmt(s.get("key_passes_per_match"),1),"2025/26":_fmt(h.get("key_passes_per_match"),1)},{"Metric":"Shots / Match","2026/27":_fmt(s.get("shots_per_match"),1),"2025/26":_fmt(h.get("shots_per_match"),1)},{"Metric":"Crosses / Match","2026/27":_fmt(s.get("crosses_per_match"),1),"2025/26":_fmt(h.get("crosses_per_match"),1)},{"Metric":"TakeOns / Match","2026/27":_fmt(s.get("take_ons_per_match"),1),"2025/26":_fmt(h.get("take_ons_per_match"),1)}]);ui.dataframe(comparison,hide_index=True,use_container_width=True)
             for title,panel in history.get("profiles",{}).items():ui.markdown(f"**2025/26 {title}**");ui.dataframe(panel,hide_index=True,use_container_width=True)
     for title,panel in model["profiles"].items():section_header(ui,title,"Team value, league average, neutral volume percentile, and volume rank.");ui.plotly_chart(_profile_figure(panel),use_container_width=True,key=f"team_profile_{club_id}_{title}")
     left,right=ui.columns(2)
     with left:section_header(ui,"Recent Match Trend","Chronological observations; no future zero rows.");ui.plotly_chart(_trend(model["matches"]),use_container_width=True,key=f"team_trend_{club_id}")
     with right:
         section_header(ui,"Next 5 Fixtures","Canonical schedule and existing FDR only.");d=model["fixtures"].rename(columns={"opponent":"Opponent","home_away":"H/A","date":"Date","fantrax_period":"GW","fixture_difficulty":"FDR"});ui.dataframe(d.reindex(columns=["GW","Date","H/A","Opponent","FDR"]),hide_index=True,use_container_width=True)
-    section_header(ui,"Manager + Formation","Observed context; not a prediction.");_metrics(ui,[("Manager",str(manager.get("manager_name","—")),None),("Primary Formation",_formation(formation.get("formation","—")),None),("Formation Share",_fmt(100*pd.to_numeric(formation.get("formation_share"),errors="coerce"),0)+"%",None),("Observed Matches",str(int(formation.get("matches",0))),None)])
+    section_header(ui,"Manager + Formation","Observed context; not a prediction.");_metrics(ui,[("Manager",str(manager.get("manager_name","—")),None),("Primary Formation",_formation(formation.get("formation","—")),None),("Formation Share",_fmt(100*pd.to_numeric(formation.get("formation_share"),errors="coerce"),0)+"%",None),("Observed Matches",str(_safe_int(formation.get("matches"))),None)])
     if not formation_rows.empty:
         d=formation_rows.rename(columns={"formation":"Formation","matches":"Matches","formation_share":"Share"});d["Formation"]=d.Formation.map(_formation);ui.dataframe(d[["Formation","Matches","Share"]],hide_index=True,use_container_width=True)
     section_header(ui,"Set Pieces","Observed taker hierarchy; no left/right corner claims.")
@@ -110,7 +114,7 @@ def _match_analysis(ui:Any,current:pd.DataFrame,history:pd.DataFrame,club_id:str
     season=ui.radio("Season",[CURRENT,HISTORICAL],horizontal=True,key="team_match_season");venue=ui.radio("Home / Away",["All","Home","Away"],horizontal=True,key="team_match_venue");base=current if season==CURRENT else history;cid=club_id if season==CURRENT or base.empty else str(base.club_id.iloc[0]);model=prepare_team_match_analysis(base,cid,venue=venue);rows=model["rows"].copy();s=model["summary"]
     if season==CURRENT and not rows.empty and not fantasy.empty:rows=rows.merge(fantasy[["canonical_match_id","fantasy_points_allowed"]],on="canonical_match_id",how="left")
     if rows.empty:ui.info("No matches are available for this season and scope.");return
-    _metrics(ui,[("Matches",str(int(s.get("matches",0))),None),("W-D-L",f"{int(s.get('wins',0))}-{int(s.get('draws',0))}-{int(s.get('losses',0))}",None),("Goals",_fmt(s.get("goals_for"),0),None),("xG",_fmt(s.get("xg"),2),"— when unsupported"),("xGA",_fmt(s.get("xga"),2),"— when unsupported"),("xG Diff",_fmt(s.get("xg_diff"),2,True),None)]);section_header(ui,"Chronological Match Log","Canonical results and compact observed components.");ui.dataframe(_match_table(rows),hide_index=True,use_container_width=True)
+    _metrics(ui,[("Matches",str(_safe_int(s.get("matches"))),None),("W-D-L",f"{_safe_int(s.get('wins'))}-{_safe_int(s.get('draws'))}-{_safe_int(s.get('losses'))}",None),("Goals",_fmt(s.get("goals_for"),0),None),("xG",_fmt(s.get("xg"),2),"— when unsupported"),("xGA",_fmt(s.get("xga"),2),"— when unsupported"),("xG Diff",_fmt(s.get("xg_diff"),2,True),None)]);section_header(ui,"Chronological Match Log","Canonical results and compact observed components.");ui.dataframe(_match_table(rows),hide_index=True,use_container_width=True)
     fig=go.Figure();fig.add_scatter(x=rows.match_date,y=rows.xg,name="xG",mode="lines+markers");fig.add_scatter(x=rows.match_date,y=rows.xga,name="xGA",mode="lines+markers");fig.update_layout(height=300,margin=dict(l=5,r=5,t=20,b=10),hovermode="x unified");ui.plotly_chart(fig,use_container_width=True,key=f"team_match_xg_{season}_{venue}")
     context=current_context if season==CURRENT else historical_context
     context=context[context.get("canonical_match_id",pd.Series(index=context.index,dtype=object)).astype(str).isin(rows.canonical_match_id.astype(str))]

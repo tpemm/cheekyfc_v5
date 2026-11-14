@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
-from fantrax.live.player_participation import starter_observation_rates, add_canonical_rates, build_player_match_participation, overlay_weekly_participation
+from fantrax.live.player_participation import starter_observation_rates, add_canonical_rates, build_player_match_participation, overlay_weekly_participation, participation_gates
 from fantrax.live.ghost import derive_return_ghost
 from fantrax.analytics.core.fantrax_scoring import effective_rules, get_rule, score_stat
 from fantrax.analytics.core.scoring_engine import parse_eligible_positions
@@ -52,10 +52,10 @@ def main(season="2627"):
         lineup=lineup.merge(managers[["canonical_match_id","club_id","manager_id"]].drop_duplicates(["canonical_match_id","club_id"]),on=["canonical_match_id","club_id"],how="left")
     participation=build_player_match_participation(lineup,matches,weekly,understat,identity,season=season)
     starters=participation[participation.started]
-    club_gate=starters.groupby(["canonical_match_id","club_id"]).size()
-    gates={"starter_observations":int(len(starters)),"matches":int(starters.canonical_match_id.nunique()),"club_match_groups":int(len(club_gate)),"all_club_matches_have_11":bool(club_gate.eq(11).all()),"duplicate_player_match":bool(participation.duplicated(["canonical_match_id","canonical_player_id"]).any()),"starter_gate_pass":bool(len(starters)==220 and len(club_gate)==20 and club_gate.eq(11).all())}
-    if season=="2627" and matches.canonical_match_id.nunique()==10 and not gates["starter_gate_pass"]:
-        atomic_json(gates,quality/f"player_match_participation_gate_{season}.json"); raise ValueError(f"Starter quality gate failed: {gates}")
+    gates=participation_gates(lineup,matches,participation)
+    atomic_json(gates,quality/f"player_match_participation_gate_{season}.json")
+    if not gates["starter_gate_pass"]:
+        raise ValueError(f"Participation quality gate failed: {gates}")
     atomic_csv(participation,model/f"player_match_participation_{season}.csv")
     xi=starters.merge(lineup[["canonical_match_id","canonical_player_id","whoscored_player_name","lineup_slot"]],on=["canonical_match_id","canonical_player_id"],how="left").sort_values(["date","club_id","lineup_slot"])
     atomic_csv(xi,quality/f"player_match_participation_gw1_{season}.csv")
@@ -99,6 +99,11 @@ def main(season="2627"):
     if not missing.empty:
         blank=pd.DataFrame({"fantrax_player_id":missing.fantrax_player_id.astype(str),"player_name":missing.player_name,"club":missing.club,"fantrax_position":missing.fantrax_position,"current_manager_name":missing.current_manager_name,"games_played":0,"starts":0,"minutes":0})
         totals=pd.concat([totals,blank],ignore_index=True)
+    # Season xG totals/rates require every observed appearance, never a partial sum.
+    us_counts=log.groupby('fantrax_player_id').xg.count()
+    totals['understat_matches']=totals.fantrax_player_id.map(us_counts).fillna(0)
+    incomplete=totals.understat_matches.lt(totals.games_played)
+    totals.loc[incomplete,['xg','xa','xgi']]=float('nan')
     totals=add_canonical_rates(totals,("fantasy_points","ghost_points","goals","assists","clean_sheets","key_passes","shots_on_target","successful_dribbles","tackles_won","interceptions","clearances","aerial_wins","accurate_crosses","xg","xa","xgi"))
     totals=starter_observation_rates(totals,log)
     totals["start_percentage"]=numeric(totals,"starts")*100/numeric(totals,"games_played").where(numeric(totals,"games_played").gt(0))

@@ -1,0 +1,14 @@
+{
+  "provider": "bzzoiro",
+  "season": "2627",
+  "started_at": "2026-11-14T00:10:28.451721+00:00",
+  "status": "PASS",
+  "requests": 3,
+  "downloaded": 0,
+  "cache_hits": 300,
+  "failures": [],
+  "league_id": 1,
+  "provider_season_id": 1058,
+  "completed_matches": 100,
+  "finished_at": "2026-11-14T00:10:30.850216+00:00"
+}

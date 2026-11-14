@@ -226,3 +226,38 @@ def three_way_reconciliation(matchups: pd.DataFrame, live_players: pd.DataFrame,
     players["player_name"] = players.get("player_name_live").combine_first(players.get("player_name_csv")); players["difference"] = pd.to_numeric(players.live_scoring_fpts, errors="coerce")-pd.to_numeric(players.csv_fpts, errors="coerce")
     players["status"] = players.difference.abs().le(.01).map({True: "match", False: "review"})
     return managers, players
+
+
+def apply_verified_active_scores(csv_players: pd.DataFrame, matchups: pd.DataFrame,
+                                 live_players: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Overlay locked active-player scores only after two authorities agree.
+
+    Detailed weekly CSV FPts is a provider-calculated export and can differ from
+    the lineup-slot score. Official matchup totals and getLiveScoringStats are
+    independent Fantrax representations of the locked result; disagreement
+    between them remains a hard failure.
+    """
+    managers, _ = three_way_reconciliation(matchups, live_players, csv_players)
+    if managers.empty or not managers.diff_matchup_vs_live.abs().le(.01).all():
+        raise ValueError("Official matchup and live scoring do not agree; CSV correction refused")
+    out = csv_players.copy()
+    out["fantasy_points_csv_original"] = pd.to_numeric(out.get("fantasy_points"), errors="coerce")
+    out["fantasy_points_authority"] = "FANTRAX_DETAILED_CSV"
+    active = live_players[live_players.lineup_status.astype(str).str.upper().eq("ACTIVE")].copy()
+    active = active[["period", "fantrax_team_id", "fantrax_player_id", "live_scoring_fpts", "acquired_at"]]
+    active = active.rename(columns={"fantrax_team_id": "current_manager_id", "live_scoring_fpts": "verified_fpts",
+                                    "acquired_at": "verified_at"})
+    for key in ("fantrax_player_id", "current_manager_id"):
+        out[key] = out.get(key).astype(str); active[key] = active[key].astype(str)
+    out = out.merge(active, on=["period", "current_manager_id", "fantrax_player_id"], how="left", validate="many_to_one")
+    csv_active = out.get("lineup_status", pd.Series(index=out.index, dtype=str)).astype(str).str.upper().isin({"ACTIVE", "ACT", "STARTER", "STARTING"})
+    eligible = csv_active & out.verified_fpts.notna()
+    changed = eligible & (out.fantasy_points_csv_original.sub(out.verified_fpts).abs() > .01)
+    audit = out.loc[changed, ["period", "current_manager_id", "current_manager_name", "fantrax_player_id", "player_name",
+                              "fantasy_points_csv_original", "verified_fpts", "verified_at"]].copy()
+    audit["difference"] = audit.verified_fpts-audit.fantasy_points_csv_original
+    audit["classification"] = "DETAILED_CSV_VS_LOCKED_LINEUP_SCORE"
+    audit["authoritative_source"] = "official matchup total + getLiveScoringStats"
+    out.loc[eligible, "fantasy_points"] = out.loc[eligible, "verified_fpts"]
+    out.loc[eligible, "fantasy_points_authority"] = "FANTRAX_VERIFIED_LIVE_SCORING"
+    return out.drop(columns=["verified_fpts", "verified_at"]), audit

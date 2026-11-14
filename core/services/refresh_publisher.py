@@ -46,7 +46,7 @@ def has_secret(path: str, content: bytes) -> bool:
 
 def publish_refresh(root: Path = ROOT, *, season: str = '2627', current_gw: int | None,
                     refresh_status: str, dry_run: bool = False,
-                    env: dict[str, str] | None = None) -> PublishResult:
+                    env: dict[str, str] | None = None, periods: tuple[int, ...] | None = None) -> PublishResult:
     """Dry-run fetches and inspects only; it never acquires, stages or publishes.
 
     Existing staged changes and local-only commits require manual review.
@@ -76,7 +76,7 @@ def publish_refresh(root: Path = ROOT, *, season: str = '2627', current_gw: int 
         if season != manifest['season']:
             raise ValueError('Season has no reviewed publish manifest.')
         paths = set(manifest['paths'])
-        for gw in (current_gw, (current_gw - 1) if current_gw and current_gw > 1 else None):
+        for gw in periods if periods is not None else (current_gw, (current_gw - 1) if current_gw and current_gw > 1 else None):
             if gw:
                 paths.update(p.format(gw=gw) for p in manifest.get('gameweek_templates', []))
         if run('rev-parse', '--show-toplevel').replace('\\', '/').lower() != root.resolve().as_posix().lower():

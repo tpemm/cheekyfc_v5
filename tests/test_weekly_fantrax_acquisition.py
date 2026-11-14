@@ -92,8 +92,20 @@ def test_missing_completed_period_acquires_and_backfill_is_idempotent():
     def fetch(**kwargs): calls.append(kwargs["period"]); return fetched()
     result=refresh_weekly_stats(league(),league_id="league",raw_root=root,project_root=Path.cwd(),mode="backfill",now=NOW,fetcher=fetch)
     assert result["status"]=="WEEKLY_STATS_UPDATED" and calls==[1]
+    metadata=read_period_metadata(root,1)
+    assert not metadata['finalized'] and metadata['period_complete']
+    assert metadata['maturity']=='COMPLETE_PENDING_CORRECTIONS'
     second=refresh_weekly_stats(league(),league_id="league",raw_root=root,project_root=Path.cwd(),mode="backfill",now=NOW,fetcher=fetch)
     assert second["status"]=="NO_NEW_WEEKLY_DATA" and calls==[1]
+
+
+def test_partial_correction_cannot_replace_valid_period():
+    root=raw_root()
+    commit_period(root,1,all_players(),{"t1":("Manager",team_export())},finalized=False)
+    path=root/'player_stats/period_01/weekly_player_stats.csv';before=path.read_bytes()
+    with pytest.raises(ValueError,match='previous valid period retained'):
+        commit_period(root,1,all_players(),{},finalized=False,expected_team_ids={'t1'})
+    assert path.read_bytes()==before
 
 
 def test_cache_loader_reads_only_valid_canonical_period_files_and_marks_final():

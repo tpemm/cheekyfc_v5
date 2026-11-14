@@ -1,5 +1,5 @@
 rule,status,detail
-current_roster_valid,pass,191 rows
-unique_event_ids,pass,90 events
+current_roster_valid,pass,190 rows
+unique_event_ids,pass,282 events
 one_current_owner,pass,Current roster reconciliation
-snapshot_chain,pass,bfd30fc9ec339cce9167a7fae4c31b4f06503f917cf947bb0e2fdb366ce02821
+snapshot_chain,pass,944767228e5800dc3a9ddb28ada3b6f7a006b4f3fabd56b78d77da3379d857e9

@@ -23,8 +23,6 @@ mgr:698607e509b7,Pierre Sage,crystal_palace,soccerdata:sofascore:16363252,2026-0
 mgr:dc01d928d84f,Enzo Maresca,manchester_city,soccerdata:sofascore:16363252,2026-08-28,WhoScored observed match payload
 mgr:b4b8eecb310f,Andoni Iraola,liverpool,soccerdata:sofascore:16363254,2026-08-29,WhoScored observed match payload
 mgr:1058459b93f2,Oliver Glasner,nottingham_forest,soccerdata:sofascore:16363254,2026-08-29,WhoScored observed match payload
-mgr:dcdf2dffc0c2,Unai Emery,aston_villa,soccerdata:sofascore:16363245,2026-08-29,WhoScored observed match payload
-mgr:5fdd2f365fdc,Mikel Arteta,arsenal,soccerdata:sofascore:16363245,2026-08-29,WhoScored observed match payload
 mgr:6fe0e0af19e4,Marco Rose,afc_bournemouth,soccerdata:sofascore:16363247,2026-08-29,WhoScored observed match payload
 mgr:84316c036a2d,David Moyes,everton,soccerdata:sofascore:16363247,2026-08-29,WhoScored observed match payload
 mgr:fb84c76f2aab,Frank Lampard,coventry_city,soccerdata:sofascore:16363250,2026-08-29,WhoScored observed match payload
@@ -39,6 +37,8 @@ mgr:fa5d385e34dc,Daniel Farke,leeds_united,soccerdata:sofascore:16363266,2026-08
 mgr:5f487ee40c90,Keith Andrews,brentford,soccerdata:sofascore:16363266,2026-08-30,WhoScored observed match payload
 mgr:3aa905054daf,Michael Carrick,manchester_united,soccerdata:sofascore:16363253,2026-08-30,WhoScored observed match payload
 mgr:2e016582b3f8,Gary O'Neil,ipswich_town,soccerdata:sofascore:16363253,2026-08-30,WhoScored observed match payload
+mgr:dcdf2dffc0c2,Unai Emery,aston_villa,soccerdata:sofascore:16363245,2026-08-31,WhoScored observed match payload
+mgr:5fdd2f365fdc,Mikel Arteta,arsenal,soccerdata:sofascore:16363245,2026-08-31,WhoScored observed match payload
 mgr:2e016582b3f8,Gary O'Neil,ipswich_town,soccerdata:sofascore:16363261,2026-09-04,WhoScored observed match payload
 mgr:b4b8eecb310f,Andoni Iraola,liverpool,soccerdata:sofascore:16363261,2026-09-04,WhoScored observed match payload
 mgr:bdab23b1e545,Matthias Jaissle,newcastle_united,soccerdata:sofascore:16363637,2026-09-05,WhoScored observed match payload
@@ -59,3 +59,143 @@ mgr:84316c036a2d,David Moyes,everton,soccerdata:sofascore:16363259,2026-09-06,Wh
 mgr:3aa905054daf,Michael Carrick,manchester_united,soccerdata:sofascore:16363259,2026-09-06,WhoScored observed match payload
 mgr:5fdd2f365fdc,Mikel Arteta,arsenal,soccerdata:sofascore:16363257,2026-09-06,WhoScored observed match payload
 mgr:84bddcc0c0d7,Xabi Alonso,chelsea,soccerdata:sofascore:16363257,2026-09-06,WhoScored observed match payload
+mgr:b4b8eecb310f,Andoni Iraola,liverpool,soccerdata:sofascore:16363264,2026-09-12,WhoScored observed match payload
+mgr:c4ccacd3c126,Álvaro Arbeloa,fulham,soccerdata:sofascore:16363264,2026-09-12,WhoScored observed match payload
+mgr:dcdf2dffc0c2,Unai Emery,aston_villa,soccerdata:sofascore:16363639,2026-09-12,WhoScored observed match payload
+mgr:1058459b93f2,Oliver Glasner,nottingham_forest,soccerdata:sofascore:16363639,2026-09-12,WhoScored observed match payload
+mgr:6fe0e0af19e4,Marco Rose,afc_bournemouth,soccerdata:sofascore:16363640,2026-09-12,WhoScored observed match payload
+mgr:5f487ee40c90,Keith Andrews,brentford,soccerdata:sofascore:16363640,2026-09-12,WhoScored observed match payload
+mgr:84bddcc0c0d7,Xabi Alonso,chelsea,soccerdata:sofascore:16363641,2026-09-12,WhoScored observed match payload
+mgr:9f4440ec2ca8,Sergej Jakirovic,hull_city,soccerdata:sofascore:16363641,2026-09-12,WhoScored observed match payload
+mgr:698607e509b7,Pierre Sage,crystal_palace,soccerdata:sofascore:16363643,2026-09-12,WhoScored observed match payload
+mgr:2e016582b3f8,Gary O'Neil,ipswich_town,soccerdata:sofascore:16363643,2026-09-12,WhoScored observed match payload
+mgr:b283d24885e5,Roberto De Zerbi,tottenham_hotspur,soccerdata:sofascore:16363647,2026-09-12,WhoScored observed match payload
+mgr:84316c036a2d,David Moyes,everton,soccerdata:sofascore:16363647,2026-09-12,WhoScored observed match payload
+mgr:1a031e232e88,Régis Le Bris,sunderland,soccerdata:sofascore:16363646,2026-09-12,WhoScored observed match payload
+mgr:5fdd2f365fdc,Mikel Arteta,arsenal,soccerdata:sofascore:16363646,2026-09-12,WhoScored observed match payload
+mgr:fb84c76f2aab,Frank Lampard,coventry_city,soccerdata:sofascore:16363642,2026-09-13,WhoScored observed match payload
+mgr:dfda8206a0e2,Fabian Hürzeler,brighton_hove_albion,soccerdata:sofascore:16363642,2026-09-13,WhoScored observed match payload
+mgr:3aa905054daf,Michael Carrick,manchester_united,soccerdata:sofascore:16363645,2026-09-13,WhoScored observed match payload
+mgr:dc01d928d84f,Enzo Maresca,manchester_city,soccerdata:sofascore:16363645,2026-09-13,WhoScored observed match payload
+mgr:fa5d385e34dc,Daniel Farke,leeds_united,soccerdata:sofascore:16363644,2026-09-14,WhoScored observed match payload
+mgr:bdab23b1e545,Matthias Jaissle,newcastle_united,soccerdata:sofascore:16363644,2026-09-14,WhoScored observed match payload
+mgr:5f487ee40c90,Keith Andrews,brentford,soccerdata:sofascore:16363649,2026-09-18,WhoScored observed match payload
+mgr:84bddcc0c0d7,Xabi Alonso,chelsea,soccerdata:sofascore:16363649,2026-09-18,WhoScored observed match payload
+mgr:b283d24885e5,Roberto De Zerbi,tottenham_hotspur,soccerdata:sofascore:16363870,2026-09-19,WhoScored observed match payload
+mgr:dcdf2dffc0c2,Unai Emery,aston_villa,soccerdata:sofascore:16363870,2026-09-19,WhoScored observed match payload
+mgr:dfda8206a0e2,Fabian Hürzeler,brighton_hove_albion,soccerdata:sofascore:16363650,2026-09-19,WhoScored observed match payload
+mgr:5fdd2f365fdc,Mikel Arteta,arsenal,soccerdata:sofascore:16363650,2026-09-19,WhoScored observed match payload
+mgr:84316c036a2d,David Moyes,everton,soccerdata:sofascore:16363651,2026-09-19,WhoScored observed match payload
+mgr:2e016582b3f8,Gary O'Neil,ipswich_town,soccerdata:sofascore:16363651,2026-09-19,WhoScored observed match payload
+mgr:bdab23b1e545,Matthias Jaissle,newcastle_united,soccerdata:sofascore:16363868,2026-09-19,WhoScored observed match payload
+mgr:9f4440ec2ca8,Sergej Jakirovic,hull_city,soccerdata:sofascore:16363868,2026-09-19,WhoScored observed match payload
+mgr:1058459b93f2,Oliver Glasner,nottingham_forest,soccerdata:sofascore:16363869,2026-09-19,WhoScored observed match payload
+mgr:fb84c76f2aab,Frank Lampard,coventry_city,soccerdata:sofascore:16363869,2026-09-19,WhoScored observed match payload
+mgr:6fe0e0af19e4,Marco Rose,afc_bournemouth,soccerdata:sofascore:16363648,2026-09-20,WhoScored observed match payload
+mgr:b4b8eecb310f,Andoni Iraola,liverpool,soccerdata:sofascore:16363648,2026-09-20,WhoScored observed match payload
+mgr:fa5d385e34dc,Daniel Farke,leeds_united,soccerdata:sofascore:16363866,2026-09-20,WhoScored observed match payload
+mgr:698607e509b7,Pierre Sage,crystal_palace,soccerdata:sofascore:16363866,2026-09-20,WhoScored observed match payload
+mgr:dc01d928d84f,Enzo Maresca,manchester_city,soccerdata:sofascore:16363867,2026-09-20,WhoScored observed match payload
+mgr:1a031e232e88,Régis Le Bris,sunderland,soccerdata:sofascore:16363867,2026-09-20,WhoScored observed match payload
+mgr:c4ccacd3c126,Álvaro Arbeloa,fulham,soccerdata:sofascore:16363652,2026-09-20,WhoScored observed match payload
+mgr:3aa905054daf,Michael Carrick,manchester_united,soccerdata:sofascore:16363652,2026-09-20,WhoScored observed match payload
+mgr:5fdd2f365fdc,Mikel Arteta,arsenal,soccerdata:sofascore:16363871,2026-10-10,WhoScored observed match payload
+mgr:fa5d385e34dc,Daniel Farke,leeds_united,soccerdata:sofascore:16363871,2026-10-10,WhoScored observed match payload
+mgr:dcdf2dffc0c2,Unai Emery,aston_villa,soccerdata:sofascore:16363872,2026-10-10,WhoScored observed match payload
+mgr:5f487ee40c90,Keith Andrews,brentford,soccerdata:sofascore:16363872,2026-10-10,WhoScored observed match payload
+mgr:84bddcc0c0d7,Xabi Alonso,chelsea,soccerdata:sofascore:16363873,2026-10-10,WhoScored observed match payload
+mgr:6fe0e0af19e4,Marco Rose,afc_bournemouth,soccerdata:sofascore:16363873,2026-10-10,WhoScored observed match payload
+mgr:2e016582b3f8,Gary O'Neil,ipswich_town,soccerdata:sofascore:16363877,2026-10-10,WhoScored observed match payload
+mgr:c4ccacd3c126,Álvaro Arbeloa,fulham,soccerdata:sofascore:16363877,2026-10-10,WhoScored observed match payload
+mgr:1a031e232e88,Régis Le Bris,sunderland,soccerdata:sofascore:16363880,2026-10-10,WhoScored observed match payload
+mgr:dfda8206a0e2,Fabian Hürzeler,brighton_hove_albion,soccerdata:sofascore:16363880,2026-10-10,WhoScored observed match payload
+mgr:3aa905054daf,Michael Carrick,manchester_united,soccerdata:sofascore:16363879,2026-10-10,WhoScored observed match payload
+mgr:b283d24885e5,Roberto De Zerbi,tottenham_hotspur,soccerdata:sofascore:16363879,2026-10-10,WhoScored observed match payload
+mgr:698607e509b7,Pierre Sage,crystal_palace,soccerdata:sofascore:16363875,2026-10-11,WhoScored observed match payload
+mgr:1058459b93f2,Oliver Glasner,nottingham_forest,soccerdata:sofascore:16363875,2026-10-11,WhoScored observed match payload
+mgr:9f4440ec2ca8,Sergej Jakirovic,hull_city,soccerdata:sofascore:16363876,2026-10-11,WhoScored observed match payload
+mgr:84316c036a2d,David Moyes,everton,soccerdata:sofascore:16363876,2026-10-11,WhoScored observed match payload
+mgr:b4b8eecb310f,Andoni Iraola,liverpool,soccerdata:sofascore:16363878,2026-10-11,WhoScored observed match payload
+mgr:dc01d928d84f,Enzo Maresca,manchester_city,soccerdata:sofascore:16363878,2026-10-11,WhoScored observed match payload
+mgr:fb84c76f2aab,Frank Lampard,coventry_city,soccerdata:sofascore:16363874,2026-10-12,WhoScored observed match payload
+mgr:bdab23b1e545,Matthias Jaissle,newcastle_united,soccerdata:sofascore:16363874,2026-10-12,WhoScored observed match payload
+mgr:84316c036a2d,David Moyes,everton,soccerdata:sofascore:16363884,2026-10-17,WhoScored observed match payload
+mgr:84bddcc0c0d7,Xabi Alonso,chelsea,soccerdata:sofascore:16363884,2026-10-17,WhoScored observed match payload
+mgr:5f487ee40c90,Keith Andrews,brentford,soccerdata:sofascore:16363882,2026-10-17,WhoScored observed match payload
+mgr:b4b8eecb310f,Andoni Iraola,liverpool,soccerdata:sofascore:16363882,2026-10-17,WhoScored observed match payload
+mgr:c4ccacd3c126,Álvaro Arbeloa,fulham,soccerdata:sofascore:16363885,2026-10-17,WhoScored observed match payload
+mgr:9f4440ec2ca8,Sergej Jakirovic,hull_city,soccerdata:sofascore:16363885,2026-10-17,WhoScored observed match payload
+mgr:dc01d928d84f,Enzo Maresca,manchester_city,soccerdata:sofascore:16363887,2026-10-17,WhoScored observed match payload
+mgr:2e016582b3f8,Gary O'Neil,ipswich_town,soccerdata:sofascore:16363887,2026-10-17,WhoScored observed match payload
+mgr:bdab23b1e545,Matthias Jaissle,newcastle_united,soccerdata:sofascore:16363888,2026-10-17,WhoScored observed match payload
+mgr:dcdf2dffc0c2,Unai Emery,aston_villa,soccerdata:sofascore:16363888,2026-10-17,WhoScored observed match payload
+mgr:6fe0e0af19e4,Marco Rose,afc_bournemouth,soccerdata:sofascore:16363881,2026-10-18,WhoScored observed match payload
+mgr:1a031e232e88,Régis Le Bris,sunderland,soccerdata:sofascore:16363881,2026-10-18,WhoScored observed match payload
+mgr:dfda8206a0e2,Fabian Hürzeler,brighton_hove_albion,soccerdata:sofascore:16363883,2026-10-18,WhoScored observed match payload
+mgr:698607e509b7,Pierre Sage,crystal_palace,soccerdata:sofascore:16363883,2026-10-18,WhoScored observed match payload
+mgr:fa5d385e34dc,Daniel Farke,leeds_united,soccerdata:sofascore:16363886,2026-10-18,WhoScored observed match payload
+mgr:3aa905054daf,Michael Carrick,manchester_united,soccerdata:sofascore:16363886,2026-10-18,WhoScored observed match payload
+mgr:1058459b93f2,Oliver Glasner,nottingham_forest,soccerdata:sofascore:16363889,2026-10-18,WhoScored observed match payload
+mgr:5fdd2f365fdc,Mikel Arteta,arsenal,soccerdata:sofascore:16363889,2026-10-18,WhoScored observed match payload
+mgr:b283d24885e5,Roberto De Zerbi,tottenham_hotspur,soccerdata:sofascore:16363890,2026-10-19,WhoScored observed match payload
+mgr:fb84c76f2aab,Frank Lampard,coventry_city,soccerdata:sofascore:16363890,2026-10-19,WhoScored observed match payload
+mgr:2e016582b3f8,Gary O'Neil,ipswich_town,soccerdata:sofascore:16363897,2026-10-23,WhoScored observed match payload
+mgr:1058459b93f2,Oliver Glasner,nottingham_forest,soccerdata:sofascore:16363897,2026-10-23,WhoScored observed match payload
+mgr:dcdf2dffc0c2,Unai Emery,aston_villa,soccerdata:sofascore:16363892,2026-10-24,WhoScored observed match payload
+mgr:dc01d928d84f,Enzo Maresca,manchester_city,soccerdata:sofascore:16363892,2026-10-24,WhoScored observed match payload
+mgr:5fdd2f365fdc,Mikel Arteta,arsenal,soccerdata:sofascore:16363891,2026-10-24,WhoScored observed match payload
+mgr:84316c036a2d,David Moyes,everton,soccerdata:sofascore:16363891,2026-10-24,WhoScored observed match payload
+mgr:fb84c76f2aab,Frank Lampard,coventry_city,soccerdata:sofascore:16363894,2026-10-24,WhoScored observed match payload
+mgr:c4ccacd3c126,Álvaro Arbeloa,fulham,soccerdata:sofascore:16363894,2026-10-24,WhoScored observed match payload
+mgr:84bddcc0c0d7,Xabi Alonso,chelsea,soccerdata:sofascore:16363893,2026-10-24,WhoScored observed match payload
+mgr:b283d24885e5,Roberto De Zerbi,tottenham_hotspur,soccerdata:sofascore:16363893,2026-10-24,WhoScored observed match payload
+mgr:698607e509b7,Pierre Sage,crystal_palace,soccerdata:sofascore:16363895,2026-10-25,WhoScored observed match payload
+mgr:bdab23b1e545,Matthias Jaissle,newcastle_united,soccerdata:sofascore:16363895,2026-10-25,WhoScored observed match payload
+mgr:9f4440ec2ca8,Sergej Jakirovic,hull_city,soccerdata:sofascore:16363896,2026-10-25,WhoScored observed match payload
+mgr:5f487ee40c90,Keith Andrews,brentford,soccerdata:sofascore:16363896,2026-10-25,WhoScored observed match payload
+mgr:b4b8eecb310f,Andoni Iraola,liverpool,soccerdata:sofascore:16363898,2026-10-25,WhoScored observed match payload
+mgr:dfda8206a0e2,Fabian Hürzeler,brighton_hove_albion,soccerdata:sofascore:16363898,2026-10-25,WhoScored observed match payload
+mgr:3aa905054daf,Michael Carrick,manchester_united,soccerdata:sofascore:16363899,2026-10-25,WhoScored observed match payload
+mgr:6fe0e0af19e4,Marco Rose,afc_bournemouth,soccerdata:sofascore:16363899,2026-10-25,WhoScored observed match payload
+mgr:1a031e232e88,Régis Le Bris,sunderland,soccerdata:sofascore:16363900,2026-10-25,WhoScored observed match payload
+mgr:fa5d385e34dc,Daniel Farke,leeds_united,soccerdata:sofascore:16363900,2026-10-25,WhoScored observed match payload
+mgr:84bddcc0c0d7,Xabi Alonso,chelsea,soccerdata:sofascore:16363904,2026-10-31,WhoScored observed match payload
+mgr:3aa905054daf,Michael Carrick,manchester_united,soccerdata:sofascore:16363904,2026-10-31,WhoScored observed match payload
+mgr:6fe0e0af19e4,Marco Rose,afc_bournemouth,soccerdata:sofascore:16363902,2026-10-31,WhoScored observed match payload
+mgr:fa5d385e34dc,Daniel Farke,leeds_united,soccerdata:sofascore:16363902,2026-10-31,WhoScored observed match payload
+mgr:5f487ee40c90,Keith Andrews,brentford,soccerdata:sofascore:16363903,2026-10-31,WhoScored observed match payload
+mgr:1058459b93f2,Oliver Glasner,nottingham_forest,soccerdata:sofascore:16363903,2026-10-31,WhoScored observed match payload
+mgr:fb84c76f2aab,Frank Lampard,coventry_city,soccerdata:sofascore:16363905,2026-10-31,WhoScored observed match payload
+mgr:1a031e232e88,Régis Le Bris,sunderland,soccerdata:sofascore:16363905,2026-10-31,WhoScored observed match payload
+mgr:9f4440ec2ca8,Sergej Jakirovic,hull_city,soccerdata:sofascore:16363906,2026-10-31,WhoScored observed match payload
+mgr:2e016582b3f8,Gary O'Neil,ipswich_town,soccerdata:sofascore:16363906,2026-10-31,WhoScored observed match payload
+mgr:dc01d928d84f,Enzo Maresca,manchester_city,soccerdata:sofascore:16363908,2026-10-31,WhoScored observed match payload
+mgr:dfda8206a0e2,Fabian Hürzeler,brighton_hove_albion,soccerdata:sofascore:16363908,2026-10-31,WhoScored observed match payload
+mgr:b283d24885e5,Roberto De Zerbi,tottenham_hotspur,soccerdata:sofascore:16363910,2026-10-31,WhoScored observed match payload
+mgr:698607e509b7,Pierre Sage,crystal_palace,soccerdata:sofascore:16363910,2026-10-31,WhoScored observed match payload
+mgr:dcdf2dffc0c2,Unai Emery,aston_villa,soccerdata:sofascore:16363901,2026-10-31,WhoScored observed match payload
+mgr:c4ccacd3c126,Álvaro Arbeloa,fulham,soccerdata:sofascore:16363901,2026-10-31,WhoScored observed match payload
+mgr:b4b8eecb310f,Andoni Iraola,liverpool,soccerdata:sofascore:16363907,2026-11-01,WhoScored observed match payload
+mgr:5fdd2f365fdc,Mikel Arteta,arsenal,soccerdata:sofascore:16363907,2026-11-01,WhoScored observed match payload
+mgr:bdab23b1e545,Matthias Jaissle,newcastle_united,soccerdata:sofascore:16363909,2026-11-02,WhoScored observed match payload
+mgr:84316c036a2d,David Moyes,everton,soccerdata:sofascore:16363909,2026-11-02,WhoScored observed match payload
+mgr:84316c036a2d,David Moyes,everton,soccerdata:sofascore:16363914,2026-11-06,WhoScored observed match payload
+mgr:fb84c76f2aab,Frank Lampard,coventry_city,soccerdata:sofascore:16363914,2026-11-06,WhoScored observed match payload
+mgr:fa5d385e34dc,Daniel Farke,leeds_united,soccerdata:sofascore:16363917,2026-11-07,WhoScored observed match payload
+mgr:b283d24885e5,Roberto De Zerbi,tottenham_hotspur,soccerdata:sofascore:16363917,2026-11-07,WhoScored observed match payload
+mgr:5fdd2f365fdc,Mikel Arteta,arsenal,soccerdata:sofascore:16363911,2026-11-07,WhoScored observed match payload
+mgr:9f4440ec2ca8,Sergej Jakirovic,hull_city,soccerdata:sofascore:16363911,2026-11-07,WhoScored observed match payload
+mgr:c4ccacd3c126,Álvaro Arbeloa,fulham,soccerdata:sofascore:16363915,2026-11-07,WhoScored observed match payload
+mgr:bdab23b1e545,Matthias Jaissle,newcastle_united,soccerdata:sofascore:16363915,2026-11-07,WhoScored observed match payload
+mgr:1058459b93f2,Oliver Glasner,nottingham_forest,soccerdata:sofascore:16363919,2026-11-07,WhoScored observed match payload
+mgr:dc01d928d84f,Enzo Maresca,manchester_city,soccerdata:sofascore:16363919,2026-11-07,WhoScored observed match payload
+mgr:dfda8206a0e2,Fabian Hürzeler,brighton_hove_albion,soccerdata:sofascore:16363912,2026-11-08,WhoScored observed match payload
+mgr:5f487ee40c90,Keith Andrews,brentford,soccerdata:sofascore:16363912,2026-11-08,WhoScored observed match payload
+mgr:698607e509b7,Pierre Sage,crystal_palace,soccerdata:sofascore:16363913,2026-11-08,WhoScored observed match payload
+mgr:b4b8eecb310f,Andoni Iraola,liverpool,soccerdata:sofascore:16363913,2026-11-08,WhoScored observed match payload
+mgr:2e016582b3f8,Gary O'Neil,ipswich_town,soccerdata:sofascore:16363916,2026-11-08,WhoScored observed match payload
+mgr:6fe0e0af19e4,Marco Rose,afc_bournemouth,soccerdata:sofascore:16363916,2026-11-08,WhoScored observed match payload
+mgr:1a031e232e88,Régis Le Bris,sunderland,soccerdata:sofascore:16363920,2026-11-08,WhoScored observed match payload
+mgr:84bddcc0c0d7,Xabi Alonso,chelsea,soccerdata:sofascore:16363920,2026-11-08,WhoScored observed match payload
+mgr:3aa905054daf,Michael Carrick,manchester_united,soccerdata:sofascore:16363918,2026-11-08,WhoScored observed match payload
+mgr:dcdf2dffc0c2,Unai Emery,aston_villa,soccerdata:sofascore:16363918,2026-11-08,WhoScored observed match payload

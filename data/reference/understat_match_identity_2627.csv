@@ -18,7 +18,7 @@ soccerdata:sofascore:16363249,31196,2026-08-30,chelsea,brighton_hove_albion,RESO
 soccerdata:sofascore:16363266,31197,2026-08-30,leeds_united,brentford,RESOLVED_EXACT,exact UTC date + canonical home/away
 soccerdata:sofascore:16363253,31198,2026-08-30,manchester_united,ipswich_town,RESOLVED_EXACT,exact UTC date + canonical home/away
 soccerdata:sofascore:16363255,31195,2026-08-30,sunderland,fulham,RESOLVED_EXACT,exact UTC date + canonical home/away
-soccerdata:sofascore:16363245,31199,2026-08-31,aston_villa,arsenal,RESOLVED_EXACT_PAIR,unique canonical home/away pair (provider kickoff rescheduled)
+soccerdata:sofascore:16363245,31199,2026-08-31,aston_villa,arsenal,RESOLVED_EXACT,exact UTC date + canonical home/away
 soccerdata:sofascore:16363261,31200,2026-09-04,ipswich_town,liverpool,RESOLVED_EXACT,exact UTC date + canonical home/away
 soccerdata:sofascore:16363260,31205,2026-09-05,brentford,sunderland,RESOLVED_EXACT,exact UTC date + canonical home/away
 soccerdata:sofascore:16363258,31206,2026-09-05,brighton_hove_albion,leeds_united,RESOLVED_EXACT,exact UTC date + canonical home/away
@@ -29,3 +29,13 @@ soccerdata:sofascore:16363637,31201,2026-09-05,newcastle_united,afc_bournemouth,
 soccerdata:sofascore:16363638,31203,2026-09-05,nottingham_forest,tottenham_hotspur,RESOLVED_EXACT,exact UTC date + canonical home/away
 soccerdata:sofascore:16363257,31209,2026-09-06,arsenal,chelsea,RESOLVED_EXACT,exact UTC date + canonical home/away
 soccerdata:sofascore:16363259,31208,2026-09-06,everton,manchester_united,RESOLVED_EXACT,exact UTC date + canonical home/away
+soccerdata:sofascore:16363639,31211,2026-09-12,aston_villa,nottingham_forest,RESOLVED_EXACT,exact UTC date + canonical home/away
+soccerdata:sofascore:16363640,31210,2026-09-12,afc_bournemouth,brentford,RESOLVED_EXACT,exact UTC date + canonical home/away
+soccerdata:sofascore:16363641,31212,2026-09-12,chelsea,hull_city,RESOLVED_EXACT,exact UTC date + canonical home/away
+soccerdata:sofascore:16363643,31213,2026-09-12,crystal_palace,ipswich_town,RESOLVED_EXACT,exact UTC date + canonical home/away
+soccerdata:sofascore:16363264,31214,2026-09-12,liverpool,fulham,RESOLVED_EXACT,exact UTC date + canonical home/away
+soccerdata:sofascore:16363646,31216,2026-09-12,sunderland,arsenal,RESOLVED_EXACT,exact UTC date + canonical home/away
+soccerdata:sofascore:16363647,31215,2026-09-12,tottenham_hotspur,everton,RESOLVED_EXACT,exact UTC date + canonical home/away
+soccerdata:sofascore:16363642,31217,2026-09-13,coventry_city,brighton_hove_albion,RESOLVED_EXACT,exact UTC date + canonical home/away
+soccerdata:sofascore:16363645,31218,2026-09-13,manchester_united,manchester_city,RESOLVED_EXACT,exact UTC date + canonical home/away
+soccerdata:sofascore:16363644,31219,2026-09-14,leeds_united,newcastle_united,RESOLVED_EXACT,exact UTC date + canonical home/away

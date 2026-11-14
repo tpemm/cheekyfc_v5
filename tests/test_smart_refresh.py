@@ -51,16 +51,11 @@ def test_desktop_command_rejects_client_mode(monkeypatch):
     assert desktop.main()==2
 
 
-def test_desktop_command_runs_previous_gw_correction_check(monkeypatch):
-    plan=SimpleNamespace(current_gw=3,previous_gw=2,whoscored=SimpleNamespace(status="CACHE_HIT"),understat=SimpleNamespace(status="CACHE_HIT"))
+def test_desktop_command_delegates_to_shared_commissioner(monkeypatch):
     calls=[]
     monkeypatch.setattr(desktop,"require_commissioner_writer",lambda name:None)
-    monkeypatch.setattr(desktop,"build_smart_refresh_plan",lambda season:plan)
-    monkeypatch.setattr(desktop,"_run",lambda script,*args:calls.append((script,args)) or 0)
-    monkeypatch.setattr(desktop,"atomic_json",lambda *args,**kwargs:None)
-    monkeypatch.setattr(desktop,"publish_refresh",lambda *args,**kwargs:SimpleNamespace(status="NO_ACTION_REQUIRED",files=(),blockers=(),commit=None))
+    monkeypatch.setattr(desktop,'desktop_dependencies',lambda:[])
+    monkeypatch.setattr(desktop,'_run',lambda script,*a:calls.append(script) or 0)
     monkeypatch.setattr("sys.argv",["refresh_desktop_sources.py"])
-    monkeypatch.setattr(desktop, "desktop_dependencies", lambda: [])
-    monkeypatch.setattr(desktop, "provider_statuses", lambda report: {"Fantrax":"PASS","WhoScored":"PASS","Understat":"PASS"})
     assert desktop.main()==0
-    assert ("build_current_data_integrity.py",("--season","2627","--period",2)) in calls
+    assert calls==['refresh_all.py']

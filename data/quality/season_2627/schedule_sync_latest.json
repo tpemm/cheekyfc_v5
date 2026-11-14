@@ -1,0 +1,27 @@
+{
+  "status": "CURRENT",
+  "checked_at": "2026-11-14T00:38:46.193202+00:00",
+  "mode": "APPLY",
+  "source": {
+    "status": "PARTIAL",
+    "errors": {
+      "sofascore": "ConnectionError: Could not download https://api.sofascore.com/api/v1/config/default-unique-tournaments/EN/football."
+    },
+    "available_sources": [
+      "whoscored"
+    ],
+    "retrieved_at": "2026-11-14T00:38:46.193202+00:00",
+    "observations_path": "data\\raw\\schedules\\2627\\20261114T003846193202Z\\observations.csv",
+    "observations_hash": "faf7fe2f43fa46bd1571d004bac3273e8731ad982ae7a3d8a997aca45b1e71c9"
+  },
+  "states": {
+    "CURRENT": 349,
+    "SCHEDULE_DISAGREEMENT": 31
+  },
+  "history_events": 906,
+  "foundation_promoted": true,
+  "error": "sofascore: ConnectionError: Could not download https://api.sofascore.com/api/v1/config/default-unique-tournaments/EN/football.",
+  "safe_fixtures": 349,
+  "blocked_fixtures": [],
+  "historical_validated": []
+}

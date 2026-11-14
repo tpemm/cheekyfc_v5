@@ -1,0 +1,904 @@
+{
+  "season": "2627",
+  "mode": "CACHE_ONLY",
+  "started_at": "2026-11-14T00:22:29.791624+00:00",
+  "quality": "PARTIAL",
+  "stages": [
+    {
+      "stage": "cache_reconciliation",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\cache_reconciliation.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "core_build",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\core_build.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "understat_products",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\understat_products.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "bzzoiro_products",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\bzzoiro_products.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "whoscored_products",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\whoscored_products.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "identity_corrections_gw1",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\identity_corrections_gw1.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "identity_corrections_gw2",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\identity_corrections_gw2.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "identity_corrections_gw3",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\identity_corrections_gw3.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "identity_corrections_gw4",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\identity_corrections_gw4.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "identity_corrections_gw5",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\identity_corrections_gw5.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "identity_corrections_gw6",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\identity_corrections_gw6.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "identity_corrections_gw7",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\identity_corrections_gw7.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "identity_corrections_gw8",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\identity_corrections_gw8.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "identity_corrections_gw9",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\identity_corrections_gw9.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "identity_corrections_gw10",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\identity_corrections_gw10.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "core_identity_propagation",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\core_identity_propagation.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "understat_identity_propagation",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\understat_identity_propagation.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "whoscored_identity_propagation",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\whoscored_identity_propagation.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "participation",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\participation.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "unified_models",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\unified_models.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "team_analytics",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\team_analytics.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "team_tactical",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\team_tactical.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "semantic_validation_gw1",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\semantic_validation_gw1.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "semantic_validation_gw2",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\semantic_validation_gw2.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "semantic_validation_gw3",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\semantic_validation_gw3.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "semantic_validation_gw4",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\semantic_validation_gw4.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "semantic_validation_gw5",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\semantic_validation_gw5.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "semantic_validation_gw6",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\semantic_validation_gw6.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "semantic_validation_gw7",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\semantic_validation_gw7.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "semantic_validation_gw8",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\semantic_validation_gw8.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "semantic_validation_gw9",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\semantic_validation_gw9.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "semantic_validation_gw10",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\semantic_validation_gw10.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "propagation_audit",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\propagation_audit.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "refresh_status",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\refresh_status.log",
+      "returncode": 0,
+      "attempts": 1
+    },
+    {
+      "stage": "final_refresh_status",
+      "status": "PASS",
+      "log": "C:\\fantrax\\fantrax_data_v5\\.test_artifacts\\refresh_logs\\final_refresh_status.log",
+      "returncode": 0,
+      "attempts": 1
+    }
+  ],
+  "problems": [
+    "Last Understat acquisition: PROVIDER_UNAVAILABLE; HTML maintenance response",
+    "Provider data is incomplete or still preliminary; full completion and publication withheld",
+    "Provider correction window remains preliminary"
+  ],
+  "optional_warnings": [],
+  "models_rebuilt": [
+    "core_build",
+    "understat_products",
+    "bzzoiro_products",
+    "whoscored_products",
+    "identity_corrections_gw1",
+    "identity_corrections_gw2",
+    "identity_corrections_gw3",
+    "identity_corrections_gw4",
+    "identity_corrections_gw5",
+    "identity_corrections_gw6",
+    "identity_corrections_gw7",
+    "identity_corrections_gw8",
+    "identity_corrections_gw9",
+    "identity_corrections_gw10",
+    "core_identity_propagation",
+    "understat_identity_propagation",
+    "whoscored_identity_propagation",
+    "participation",
+    "unified_models",
+    "team_analytics",
+    "team_tactical",
+    "semantic_validation_gw1",
+    "semantic_validation_gw2",
+    "semantic_validation_gw3",
+    "semantic_validation_gw4",
+    "semantic_validation_gw5",
+    "semantic_validation_gw6",
+    "semantic_validation_gw7",
+    "semantic_validation_gw8",
+    "semantic_validation_gw9",
+    "semantic_validation_gw10",
+    "propagation_audit",
+    "refresh_status"
+  ],
+  "models_skipped": [],
+  "publication": {
+    "status": "SKIPPED",
+    "reason": "cache-only / no-publish / quality is not PASS"
+  },
+  "recovered_interrupted_build": false,
+  "schedule_sync": "CACHED_ONLY_NOT_REFRESHED",
+  "initial_plan": {
+    "schedule_sync": "CURRENT",
+    "season": "2627",
+    "fantrax_current_period": 10,
+    "previous_gw_status": "COMPLETE_PENDING_CORRECTIONS",
+    "previous_correction_checked": false,
+    "fantrax_maturity": "COMPLETE_PENDING_CORRECTIONS",
+    "pending_correction_confirmation": true,
+    "manager_csv_expected": 12,
+    "manager_csv_current": 12,
+    "all_player_state": "CURRENT",
+    "matchup_data": {
+      "status": "AUTHORITATIVE_CURRENT",
+      "matchups": 6,
+      "teams": 12,
+      "acquired_at": "2026-11-13T23:30:20+00:00"
+    },
+    "team_models": {
+      "rows": 200,
+      "completed_matches": 100,
+      "clubs": 20,
+      "whoscored_team_coverage": 200,
+      "understat_xg_coverage": 80,
+      "formation_coverage": 200,
+      "manager_coverage": 200,
+      "fantasy_position_rows": 796,
+      "historical_reference_available": true,
+      "tactical_methodology_version": "team_tactical_v1",
+      "current_tactical_rows": 20,
+      "current_tactical_clubs": 20,
+      "trait_confidence_state": "Established",
+      "tactical_products_status": "CURRENT",
+      "status": "CURRENT"
+    },
+    "fantrax_targets": [],
+    "fantrax_auth_state_present": true,
+    "whoscored": {
+      "fixtures_scheduled": 380,
+      "future": 280,
+      "too_recent": 0,
+      "stable": 100,
+      "historical_validated": 100,
+      "preliminary": 0,
+      "missing_eligible": 0,
+      "failed_retryable": 0,
+      "provider_ids_resolved": 380,
+      "would_acquire": 0,
+      "would_recheck": 0,
+      "maturity": {
+        "provider": "whoscored",
+        "expected": 100,
+        "present": 100,
+        "missing": 0,
+        "preliminary": 0,
+        "stable": 100,
+        "due_for_recheck": 0
+      }
+    },
+    "understat": {
+      "expected_completed_matches": 100,
+      "cached_completed_matches": 40,
+      "missing_matches": 60,
+      "gameweeks": "1-10",
+      "would_acquire": 60,
+      "recheck_match_ids": [
+        31180,
+        31181,
+        31182,
+        31183,
+        31184,
+        31185,
+        31186,
+        31187,
+        31188,
+        31189,
+        31190,
+        31191,
+        31192,
+        31193,
+        31194,
+        31195,
+        31196,
+        31197,
+        31198,
+        31199,
+        31200,
+        31201,
+        31202,
+        31203,
+        31204,
+        31205,
+        31206,
+        31207,
+        31208,
+        31209,
+        31210,
+        31211,
+        31212,
+        31213,
+        31214,
+        31215,
+        31216,
+        31217,
+        31218,
+        31219
+      ],
+      "cache_state": "PARTIAL",
+      "maturity": {
+        "provider": "understat",
+        "expected": 100,
+        "present": 40,
+        "missing": 60,
+        "preliminary": 40,
+        "stable": 0,
+        "due_for_recheck": 40
+      }
+    },
+    "bzzoiro": {
+      "completed_matches": 100,
+      "cached_completed_matches": 100,
+      "missing_matches": 0,
+      "status": "CURRENT"
+    },
+    "model_rebuild_required": true,
+    "period_selection": {
+      "current": 10,
+      "periods": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "targets": [],
+      "completed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "match_states": {
+      "scheduled": 280,
+      "live_or_recent": 0,
+      "completed_validated": 100,
+      "awaiting_provider": 0,
+      "postponed_or_unknown": 0
+    }
+  },
+  "periods": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "final_plan": {
+    "schedule_sync": "CURRENT",
+    "season": "2627",
+    "fantrax_current_period": 10,
+    "previous_gw_status": "COMPLETE_PENDING_CORRECTIONS",
+    "previous_correction_checked": false,
+    "fantrax_maturity": "COMPLETE_PENDING_CORRECTIONS",
+    "pending_correction_confirmation": true,
+    "manager_csv_expected": 12,
+    "manager_csv_current": 12,
+    "all_player_state": "CURRENT",
+    "matchup_data": {
+      "status": "AUTHORITATIVE_CURRENT",
+      "matchups": 6,
+      "teams": 12,
+      "acquired_at": "2026-11-13T23:30:20+00:00"
+    },
+    "team_models": {
+      "rows": 200,
+      "completed_matches": 100,
+      "clubs": 20,
+      "whoscored_team_coverage": 200,
+      "understat_xg_coverage": 80,
+      "formation_coverage": 200,
+      "manager_coverage": 200,
+      "fantasy_position_rows": 796,
+      "historical_reference_available": true,
+      "tactical_methodology_version": "team_tactical_v1",
+      "current_tactical_rows": 20,
+      "current_tactical_clubs": 20,
+      "trait_confidence_state": "Established",
+      "tactical_products_status": "CURRENT",
+      "status": "CURRENT"
+    },
+    "fantrax_targets": [],
+    "fantrax_auth_state_present": true,
+    "whoscored": {
+      "fixtures_scheduled": 380,
+      "future": 280,
+      "too_recent": 0,
+      "stable": 100,
+      "historical_validated": 100,
+      "preliminary": 0,
+      "missing_eligible": 0,
+      "failed_retryable": 0,
+      "provider_ids_resolved": 380,
+      "would_acquire": 0,
+      "would_recheck": 0,
+      "maturity": {
+        "provider": "whoscored",
+        "expected": 100,
+        "present": 100,
+        "missing": 0,
+        "preliminary": 0,
+        "stable": 100,
+        "due_for_recheck": 0
+      }
+    },
+    "understat": {
+      "expected_completed_matches": 100,
+      "cached_completed_matches": 40,
+      "missing_matches": 60,
+      "gameweeks": "1-10",
+      "would_acquire": 60,
+      "recheck_match_ids": [
+        31180,
+        31181,
+        31182,
+        31183,
+        31184,
+        31185,
+        31186,
+        31187,
+        31188,
+        31189,
+        31190,
+        31191,
+        31192,
+        31193,
+        31194,
+        31195,
+        31196,
+        31197,
+        31198,
+        31199,
+        31200,
+        31201,
+        31202,
+        31203,
+        31204,
+        31205,
+        31206,
+        31207,
+        31208,
+        31209,
+        31210,
+        31211,
+        31212,
+        31213,
+        31214,
+        31215,
+        31216,
+        31217,
+        31218,
+        31219
+      ],
+      "cache_state": "PARTIAL",
+      "maturity": {
+        "provider": "understat",
+        "expected": 100,
+        "present": 40,
+        "missing": 60,
+        "preliminary": 40,
+        "stable": 0,
+        "due_for_recheck": 40
+      }
+    },
+    "bzzoiro": {
+      "completed_matches": 100,
+      "cached_completed_matches": 100,
+      "missing_matches": 0,
+      "status": "CURRENT"
+    },
+    "model_rebuild_required": true,
+    "period_selection": {
+      "current": 10,
+      "periods": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "targets": [],
+      "completed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "match_states": {
+      "scheduled": 280,
+      "live_or_recent": 0,
+      "completed_validated": 100,
+      "awaiting_provider": 0,
+      "postponed_or_unknown": 0
+    }
+  },
+  "match_states": {
+    "scheduled": 280,
+    "live_or_recent": 0,
+    "completed_validated": 100,
+    "awaiting_provider": 0,
+    "postponed_or_unknown": 0
+  },
+  "coverage": {
+    "manager_csv_current": 12,
+    "manager_csv_expected": 12,
+    "whoscored": {
+      "fixtures_scheduled": 380,
+      "future": 280,
+      "too_recent": 0,
+      "stable": 100,
+      "historical_validated": 100,
+      "preliminary": 0,
+      "missing_eligible": 0,
+      "failed_retryable": 0,
+      "provider_ids_resolved": 380,
+      "would_acquire": 0,
+      "would_recheck": 0,
+      "maturity": {
+        "provider": "whoscored",
+        "expected": 100,
+        "present": 100,
+        "missing": 0,
+        "preliminary": 0,
+        "stable": 100,
+        "due_for_recheck": 0
+      }
+    },
+    "understat": {
+      "expected_completed_matches": 100,
+      "cached_completed_matches": 40,
+      "missing_matches": 60,
+      "gameweeks": "1-10",
+      "would_acquire": 60,
+      "recheck_match_ids": [
+        31180,
+        31181,
+        31182,
+        31183,
+        31184,
+        31185,
+        31186,
+        31187,
+        31188,
+        31189,
+        31190,
+        31191,
+        31192,
+        31193,
+        31194,
+        31195,
+        31196,
+        31197,
+        31198,
+        31199,
+        31200,
+        31201,
+        31202,
+        31203,
+        31204,
+        31205,
+        31206,
+        31207,
+        31208,
+        31209,
+        31210,
+        31211,
+        31212,
+        31213,
+        31214,
+        31215,
+        31216,
+        31217,
+        31218,
+        31219
+      ],
+      "cache_state": "PARTIAL",
+      "maturity": {
+        "provider": "understat",
+        "expected": 100,
+        "present": 40,
+        "missing": 60,
+        "preliminary": 40,
+        "stable": 0,
+        "due_for_recheck": 40
+      }
+    },
+    "bzzoiro": {
+      "completed_matches": 100,
+      "cached_completed_matches": 100,
+      "missing_matches": 0,
+      "status": "CURRENT"
+    }
+  },
+  "understat_result": {
+    "expected_completed_matches": 100,
+    "cached_completed_matches": 40,
+    "missing_matches": 60,
+    "gameweeks": "1-10",
+    "would_acquire": 60,
+    "recheck_match_ids": [
+      31180,
+      31181,
+      31182,
+      31183,
+      31184,
+      31185,
+      31186,
+      31187,
+      31188,
+      31189,
+      31190,
+      31191,
+      31192,
+      31193,
+      31194,
+      31195,
+      31196,
+      31197,
+      31198,
+      31199,
+      31200,
+      31201,
+      31202,
+      31203,
+      31204,
+      31205,
+      31206,
+      31207,
+      31208,
+      31209,
+      31210,
+      31211,
+      31212,
+      31213,
+      31214,
+      31215,
+      31216,
+      31217,
+      31218,
+      31219
+    ],
+    "cache_state": "PARTIAL",
+    "maturity": {
+      "provider": "understat",
+      "expected": 100,
+      "present": 40,
+      "missing": 60,
+      "preliminary": 40,
+      "stable": 0,
+      "due_for_recheck": 40
+    },
+    "status": "PROVIDER_UNAVAILABLE",
+    "reason": "HTML maintenance response",
+    "endpoint": "https://understat.com/getLeagueData/EPL/2026",
+    "existing_valid_matches_preserved": 40,
+    "checked_at": "2026-11-13T23:31:27.528719+00:00"
+  },
+  "core_promoted": true,
+  "corrections": {
+    "1": {
+      "period": 1,
+      "snapshot_count": 5,
+      "previous_snapshot": "20260824T2341120000",
+      "new_snapshot": "20260825T1454070000",
+      "players_changed": 3,
+      "stat_fields_changed": 4,
+      "managers_affected": 2,
+      "period_state": "COMPLETE_PENDING_CORRECTIONS"
+    },
+    "2": {
+      "period": 2,
+      "snapshot_count": 6,
+      "previous_snapshot": "20261111T0017540000",
+      "new_snapshot": "20261113T2324280000",
+      "players_changed": 0,
+      "stat_fields_changed": 0,
+      "managers_affected": 0,
+      "period_state": "COMPLETE_PENDING_CORRECTIONS"
+    },
+    "3": {
+      "period": 3,
+      "snapshot_count": 4,
+      "previous_snapshot": "20261111T0018360000",
+      "new_snapshot": "20261113T2325100000",
+      "players_changed": 0,
+      "stat_fields_changed": 0,
+      "managers_affected": 0,
+      "period_state": "COMPLETE_PENDING_CORRECTIONS"
+    },
+    "4": {
+      "period": 4,
+      "snapshot_count": 3,
+      "previous_snapshot": "20261111T0019180000",
+      "new_snapshot": "20261113T2325530000",
+      "players_changed": 0,
+      "stat_fields_changed": 0,
+      "managers_affected": 0,
+      "period_state": "COMPLETE_PENDING_CORRECTIONS"
+    },
+    "5": {
+      "period": 5,
+      "snapshot_count": 3,
+      "previous_snapshot": "20261111T0020010000",
+      "new_snapshot": "20261113T2326350000",
+      "players_changed": 0,
+      "stat_fields_changed": 0,
+      "managers_affected": 0,
+      "period_state": "COMPLETE_PENDING_CORRECTIONS"
+    },
+    "6": {
+      "period": 6,
+      "snapshot_count": 2,
+      "previous_snapshot": "20261111T0020430000",
+      "new_snapshot": "20261113T2327180000",
+      "players_changed": 0,
+      "stat_fields_changed": 0,
+      "managers_affected": 0,
+      "period_state": "COMPLETE_PENDING_CORRECTIONS"
+    },
+    "7": {
+      "period": 7,
+      "snapshot_count": 2,
+      "previous_snapshot": "20261111T0021250000",
+      "new_snapshot": "20261113T2328020000",
+      "players_changed": 0,
+      "stat_fields_changed": 0,
+      "managers_affected": 0,
+      "period_state": "COMPLETE_PENDING_CORRECTIONS"
+    },
+    "8": {
+      "period": 8,
+      "snapshot_count": 2,
+      "previous_snapshot": "20261111T0022080000",
+      "new_snapshot": "20261113T2328440000",
+      "players_changed": 0,
+      "stat_fields_changed": 0,
+      "managers_affected": 0,
+      "period_state": "COMPLETE_PENDING_CORRECTIONS"
+    },
+    "9": {
+      "period": 9,
+      "snapshot_count": 2,
+      "previous_snapshot": "20261111T0022510000",
+      "new_snapshot": "20261113T2329270000",
+      "players_changed": 0,
+      "stat_fields_changed": 0,
+      "managers_affected": 0,
+      "period_state": "COMPLETE_PENDING_CORRECTIONS"
+    },
+    "10": {
+      "period": 10,
+      "snapshot_count": 2,
+      "previous_snapshot": "20261111T0023330000",
+      "new_snapshot": "20261113T2330100000",
+      "players_changed": 0,
+      "stat_fields_changed": 0,
+      "managers_affected": 0,
+      "period_state": "COMPLETE_PENDING_CORRECTIONS"
+    }
+  },
+  "sections": {
+    "League Hub / Managers": "CURRENT",
+    "Players / Player Pitch / Teams WhoScored": "CURRENT",
+    "Players / Teams Understat": "PARTIAL",
+    "Bzzoiro Provider Products": "CURRENT"
+  },
+  "fixture_coverage_path": "C:\\fantrax\\fantrax_data_v5\\data\\quality\\season_2627\\refresh_fixture_coverage_2627.csv",
+  "finished_at": "2026-11-14T00:25:39.248413+00:00"
+}

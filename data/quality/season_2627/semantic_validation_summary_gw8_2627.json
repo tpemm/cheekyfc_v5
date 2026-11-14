@@ -1,0 +1,15 @@
+{
+  "exact_observations": 168,
+  "players": 168,
+  "clubs": 20,
+  "matches": 10,
+  "periods_included": [
+    8
+  ],
+  "started": 139,
+  "substitutes": 29,
+  "fantasy_assist_only": 9,
+  "clearance_mismatches": 17,
+  "provider_corrections": 0,
+  "elapsed_seconds": 1.691
+}

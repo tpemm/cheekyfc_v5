@@ -1,0 +1,56 @@
+{
+  "transaction": {
+    "rows_read": 199,
+    "events_normalized": 199,
+    "total_events_stored": 199,
+    "duplicate_events_removed": 199,
+    "player_resolved": 199,
+    "player_unresolved": 0,
+    "manager_resolved": 199,
+    "manager_unresolved": 0,
+    "unique_players_resolved": 133,
+    "unique_managers_resolved": 12,
+    "gameweeks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "timestamp_parse_failures": 0,
+    "quality_flags": {
+      "": 199
+    },
+    "transaction_groups": 109,
+    "raw_types": {
+      "Claim": 104,
+      "Drop": 93,
+      "Lineup Change": 2
+    },
+    "bid_parse_results": {
+      "EMPTY": 166,
+      "PARSED_NEUTRAL": 33
+    }
+  },
+  "lineup": {
+    "rows_read": 372,
+    "events_normalized": 372,
+    "total_events_stored": 372,
+    "duplicate_events_removed": 372,
+    "player_resolved": 372,
+    "player_unresolved": 0,
+    "manager_resolved": 372,
+    "manager_unresolved": 0,
+    "unique_players_resolved": 159,
+    "unique_managers_resolved": 11,
+    "gameweeks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "timestamp_parse_failures": 0,
+    "quality_flags": {
+      "": 372
+    }
+  }
+}

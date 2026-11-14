@@ -1,0 +1,18 @@
+fantrax_player_id,player_name,club,canonical_match_id,minutes,start,clearances,ws_clearances,explanation
+032f9,Jordan Pickford,EVE,soccerdata:sofascore:16363891,90.0,1.0,4.0,1.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+03rzp,Antonee Robinson,FUL,soccerdata:sofascore:16363894,90.0,1.0,9.0,10.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+0427d,James Tarkowski,EVE,soccerdata:sofascore:16363891,90.0,1.0,4.0,5.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+04e1e,Benjamin White,ARS,soccerdata:sofascore:16363891,90.0,1.0,3.0,4.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+04qor,Bernd Leno,FUL,soccerdata:sofascore:16363894,90.0,1.0,2.0,1.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+05oh0,Jan Paul van Hecke,TOT,soccerdata:sofascore:16363893,90.0,1.0,4.0,5.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+05oz3,James Trafford,LEE,soccerdata:sofascore:16363900,90.0,1.0,3.0,1.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+05tqx,David Raya Martín,ARS,soccerdata:sofascore:16363891,90.0,1.0,1.0,0.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+06fuw,Đorđe Petrović,BOU,soccerdata:sofascore:16363899,90.0,1.0,2.0,0.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+06mgd,Abdul Fatawu,IPS,soccerdata:sofascore:16363897,72.0,1.0,0.0,1.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+070f9,Yéremy Pino Santos,CRY,soccerdata:sofascore:16363895,90.0,1.0,0.0,1.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+070hs,Gianluigi Donnarumma,MCI,soccerdata:sofascore:16363892,90.0,1.0,1.0,0.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+076d3,Jack Rudoni,COV,soccerdata:sofascore:16363894,90.0,1.0,1.0,2.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+07848,Johan Manzambi,AVL,soccerdata:sofascore:16363892,65.0,1.0,2.0,3.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+0784y,Tarik Muharemovic,LEE,soccerdata:sofascore:16363900,90.0,1.0,10.0,11.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+078az,Konstantinos Tzolakis,HUL,soccerdata:sofascore:16363896,90.0,1.0,3.0,1.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION
+078wl,Zion Suzuki,AVL,soccerdata:sofascore:16363892,90.0,1.0,1.0,0.0,PROVIDER_DEFINITION_OR_STAT_CORRECTION

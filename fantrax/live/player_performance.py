@@ -83,7 +83,7 @@ def load_cached_weekly_exports(raw_root: Path) -> pd.DataFrame:
             except (OSError,ValueError): metadata={}
         retrieved=str(metadata.get("retrieved_at") or datetime.fromtimestamp(path.stat().st_mtime,timezone.utc).isoformat())
         normalized=normalize_weekly_export(pd.read_csv(path),retrieved_at=retrieved,period=metadata.get("period"))
-        if metadata: normalized["period_complete"]=bool(metadata.get("finalized",False))
+        if metadata: normalized["period_complete"]=bool(metadata.get("period_complete",metadata.get("finalized",False)))
         parts.append(normalized)
     if not parts: return empty_weekly()
     return pd.concat(parts,ignore_index=True).drop_duplicates(["fantrax_player_id","period"],keep="last").reindex(columns=WEEKLY_COLUMNS)
@@ -122,6 +122,11 @@ def aggregate_player_window(weekly: pd.DataFrame, window: str="Season", *, inclu
     for column in ("registry_player_id","canonical_name","player_name","club","fantrax_position","canonical_position","current_manager_id","current_manager_name","roster_status"): aggregations[column]=(column,"last")
     out=source.groupby("fantrax_player_id",as_index=False).agg(**aggregations); out["periods_covered"]=source.groupby("fantrax_player_id")["period"].nunique().values
     out["games_played"]=out["appearance"];out["starts"]=out["start"]
+    played=pd.to_numeric(source.appearance,errors='coerce').gt(0)
+    for metric in ('xg','xa','xgi'):
+        if metric not in source or metric not in out:continue
+        missing=source.loc[played & pd.to_numeric(source[metric],errors='coerce').isna(),'fantrax_player_id']
+        out.loc[out.fantrax_player_id.isin(missing),metric]=float('nan')
     out=add_canonical_rates(out,tuple(x for x in ("fantasy_points","ghost_points",*EVENT_FIELDS,"xg","xa","xgi") if x in out))
     out["start_percentage"]=pd.to_numeric(out["start"],errors="coerce").mul(100).div(pd.to_numeric(out["appearance"],errors="coerce").where(pd.to_numeric(out["appearance"],errors="coerce").gt(0)))
     out["minutes_per_game"]=pd.to_numeric(out["minutes"],errors="coerce").div(pd.to_numeric(out["appearance"],errors="coerce").where(pd.to_numeric(out["appearance"],errors="coerce").gt(0)))

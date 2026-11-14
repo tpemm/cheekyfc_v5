@@ -1,0 +1,27 @@
+{
+  "League Hub": {
+    "exceptions": [],
+    "dataframes": 1,
+    "metrics": 0
+  },
+  "Managers": {
+    "exceptions": [],
+    "dataframes": 5,
+    "metrics": 16
+  },
+  "Players": {
+    "exceptions": [],
+    "dataframes": 1,
+    "metrics": 0
+  },
+  "Teams": {
+    "exceptions": [],
+    "dataframes": 11,
+    "metrics": 39
+  },
+  "Operations Center": {
+    "exceptions": [],
+    "dataframes": 2,
+    "metrics": 0
+  }
+}

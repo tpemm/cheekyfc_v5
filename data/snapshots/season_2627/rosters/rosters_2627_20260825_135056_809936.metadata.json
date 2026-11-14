@@ -1,0 +1,15 @@
+{
+  "checksum": "7ae967c66fd4cbb427f047d0512cf458c59d70bbff0b090506d9177ab9fd6b05",
+  "created": true,
+  "league_id": "o1wb36vdmrp1z5t8",
+  "manager_count": 12,
+  "materially_changed": true,
+  "observed_at": "2026-08-25T13:50:56.809936+00:00",
+  "previous_snapshot_checksum": "758294a47d234f629449d8f77cd77126ad2488983589144d882c2498fa4b287d",
+  "row_count": 190,
+  "scoring_period": 1,
+  "season_id": "2627",
+  "snapshot_path": "C:\\Users\\tpemrick\\OneDrive - Clarke Mosquito Control Products, Inc\\Documents\\Fantrax\\Website\\fantrax_data_v5\\data\\snapshots\\season_2627\\rosters\\rosters_2627_20260825_135056_809936.csv",
+  "source_retrieved_at": "2026-08-25T13:28:08.545749+00:00",
+  "validation_result": "valid"
+}

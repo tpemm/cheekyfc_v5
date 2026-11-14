@@ -33,13 +33,24 @@ def derive_refresh_status(root:Path|None=None,season:str='2627')->pd.DataFrame:
     rows=[];live=root/f'data/models/season_{season}/live_season_manifest_{season}.json'
     rows.append({'area':'Core Data','state':'Current' if live.exists() else 'Unavailable','last_successful_refresh':_mtime(live),'coverage':pd.NA,'detail':'Registered Fantrax/API build manifest' if live.exists() else 'No live build manifest'})
     model=root/f'data/models/season_{season}';quality=root/f'data/quality/season_{season}'
-    report=_json(quality/'weekly_commissioner_refresh_latest.json');plan=report.get('final_plan',{})
+    report=_json(quality/'weekly_commissioner_refresh_latest.json')
+    smart=_json(quality/'smart_refresh_latest.json')
+    if smart.get('final_plan') and (not (quality/'weekly_commissioner_refresh_latest.json').exists() or (quality/'smart_refresh_latest.json').stat().st_mtime >= (quality/'weekly_commissioner_refresh_latest.json').stat().st_mtime):
+        report=smart
+    plan=report.get('final_plan',{})
+    if smart:
+        rows.append({'area':'Smart Refresh','state':{'PASS':'Current','WARN':'Partial','PARTIAL':'Partial','FAIL':'Failed'}.get(smart.get('quality'),'Running'),
+                     'last_successful_refresh':smart.get('finished_at') if smart.get('quality')=='PASS' else None,
+                     'coverage':str(smart.get('match_states',{})),
+                     'detail':'; '.join(smart.get('problems',[])) or smart.get('quality','Unknown')})
     periods=_frame(quality/f'weekly_period_status_{season}.csv')
     period=int(pd.to_numeric(periods.period,errors='coerce').max()) if not periods.empty else plan.get('fantrax_current_period')
     latest=periods[pd.to_numeric(periods.period,errors='coerce').eq(period)].iloc[-1].to_dict() if not periods.empty else {}
     expected=int(plan.get('manager_csv_expected') or 12)
     same_period=plan.get('fantrax_current_period')==period
     acquired=int(plan.get('manager_csv_current',0)) if same_period else 0
+    metadata=_json(root/f'data/raw/fantrax/{season}/player_stats/period_{int(period or 1):02d}/metadata.json')
+    if metadata:acquired=int(metadata.get('manager_exports_acquired',0))
     all_rows=int(latest.get('row_count',0));maturity=plan.get('fantrax_maturity','MISSING')
     weekly_state='Current' if acquired==expected and all_rows and latest.get('validation_status')=='valid' else ('Partial' if acquired or all_rows else 'Unavailable')
     rows.append({'area':'Fantrax Weekly Exports','state':weekly_state,'last_successful_refresh':latest.get('retrieved_at'),'coverage':f'{acquired}/{expected} managers','detail':f"GW{period or '?'} {maturity} | all-player {all_rows} rows | {max(expected-acquired,0)} manager exports missing"})
@@ -56,11 +67,11 @@ def derive_refresh_status(root:Path|None=None,season:str='2627')->pd.DataFrame:
     rows.append({'area':'Player / Matchup Reconciliation','state':'Current' if len(recon)==12 and exact_live==12 else ('Partial' if len(recon) else 'Unavailable'),'last_successful_refresh':_mtime(recon_path),'coverage':f'{exact_live}/12 live exact','detail':f'{exact_all} all-source exact · {len(recon)-exact_all} documented CSV source-state differences'})
     unified_manifest=root/f'data/quality/season_{season}/weekly_unified_latest_{season}.json';unified=_json(unified_manifest);unified_rows=int(unified.get('unified_rows',0));waiver_rows=int(unified.get('waiver_rows',0));fantasy_allowed_rows=int(unified.get('fantasy_allowed_rows',0));unified_state='Current' if unified_rows else ('Blocked' if unified.get('status') else 'Unavailable')
     rows.append({'area':'Unified Player-Week','state':unified_state,'last_successful_refresh':_mtime(unified_manifest),'coverage':f'{unified_rows} players · {waiver_rows} waivers','detail':f"{fantasy_allowed_rows} Fantasy Allowed rows · {unified.get('status','no build manifest')}"})
-    schedule_path=root/f'data/reference/whoscored_season_manifest_{season}.csv';schedule=pd.read_csv(schedule_path) if schedule_path.exists() else pd.DataFrame();expected=int(schedule.is_completed.sum()) if not schedule.empty and 'is_completed' in schedule else int(schedule.planner_status.isin(['ELIGIBLE_MISSING','ELIGIBLE_PRELIMINARY','FAILED_RETRYABLE','STABLE']).sum()) if 'planner_status' in schedule else 0
+    schedule_path=root/f'data/reference/whoscored_season_manifest_{season}.csv';schedule=pd.read_csv(schedule_path) if schedule_path.exists() else pd.DataFrame();expected=int(schedule.is_completed.sum()) if not schedule.empty and 'is_completed' in schedule else int(schedule.planner_status.isin(['ELIGIBLE_MISSING','ELIGIBLE_PRELIMINARY','FAILED_RETRYABLE','STABLE','HISTORICAL_VALIDATED']).sum()) if 'planner_status' in schedule else 0
     validation=root/f'data/quality/season_{season}/whoscored_raw_cache_validation_{season}.csv'
     candidates=[validation,root/f'data/quality/season_{season}/whoscored_season_acquisition_manifest_{season}.csv',root/f'data/quality/season_{season}/whoscored_weekly_acquisition_manifest_{season}.csv',root/f'data/quality/season_{season}/whoscored_acquisition_manifest_{season}.csv'];acq_path=next((p for p in candidates if p.exists()),candidates[-1]);acq=pd.read_csv(acq_path) if acq_path.exists() else pd.DataFrame();valid=int(acq.classification.eq('VALID').sum()) if 'classification' in acq else (int(acq.cache_valid.eq(True).sum()) if not acq.empty else 0);failed=int(acq.status.isin(['FAILED','TIMEOUT']).sum()) if 'status' in acq else int(acq.classification.eq('INVALID').sum()) if 'classification' in acq else 0
     if 'cache_status' in schedule:
-        valid=int(schedule.cache_status.isin(['PRELIMINARY','STABLE']).sum());failed=int(schedule.acquisition_status.isin(['FAILED','TIMEOUT']).sum()) if 'acquisition_status' in schedule else 0;preliminary=int(schedule.cache_status.eq('PRELIMINARY').sum());stable=int(schedule.cache_status.eq('STABLE').sum())
+        valid=int(schedule.cache_status.isin(['PRELIMINARY','STABLE','HISTORICAL_VALIDATED']).sum());failed=int(schedule.acquisition_status.isin(['FAILED','TIMEOUT']).sum()) if 'acquisition_status' in schedule else 0;preliminary=int(schedule.cache_status.eq('PRELIMINARY').sum());stable=int(schedule.cache_status.isin(['STABLE','HISTORICAL_VALIDATED']).sum())
     else:preliminary=stable=0
     state='Unavailable' if not expected else ('Complete' if valid==expected and not failed else ('Partial' if valid else 'Stale'))
     valid_mask=acq.classification.eq('VALID') if 'classification' in acq else acq.cache_valid.eq(True) if 'cache_valid' in acq else pd.Series(False,index=acq.index)
@@ -70,6 +81,11 @@ def derive_refresh_status(root:Path|None=None,season:str='2627')->pd.DataFrame:
     represented=pd.to_numeric(us.get('period',pd.Series(dtype=float)),errors='coerce').max()
     us_report=_json(root/f'data/quality/season_{season}/understat_live_latest_{season}.json');matches=int(us_report.get('matches',0));team_rows=int(us_report.get('team_rows',0));player_rows=int(us_report.get('player_rows',0));unresolved=int(us_report.get('unresolved_players',0));us_state='Current' if matches and team_rows==matches*2 else ('Partial' if len(us) else 'Unavailable')
     rows.append({'area':'Schedule / Understat','state':us_state,'last_successful_refresh':_mtime(understat),'coverage':f'{matches} matches · {team_rows} team · {player_rows} player','detail':f'Latest completed GW {represented} · {unresolved} unresolved player identities' if pd.notna(represented) else 'No completed match evidence'})
+    if matches < expected:
+        rows[-1]['state']='Partial' if matches else 'Unavailable'
+        rows[-1]['detail']+=f' | {expected-matches} completed matches missing; missing xG unavailable'
+    bz_report=_json(root/f'data/quality/season_{season}/bzzoiro_live_latest_{season}.json');bz_matches=int(bz_report.get('completed_matches',0));bz_total=int(bz_report.get('player_identity_total',0));bz_mapped=int(bz_report.get('player_identity_mapped',0))
+    rows.append({'area':'Bzzoiro Provider','state':'Current' if bz_matches and bz_matches==expected else ('Partial' if bz_matches else 'Unavailable'),'last_successful_refresh':bz_report.get('built_at'),'coverage':f'{bz_matches}/{expected} matches · {bz_mapped}/{bz_total} players mapped','detail':f"{bz_report.get('shot_rows',0)} shots · provider-specific xG/xA"})
     canonical=root/f'data/models/season_{season}/advanced';advanced=canonical/f'advanced_player_match_{season}.csv';events=canonical/f'whoscored_event_{season}.csv'
     if not advanced.exists():advanced=root/f'data/models/season_{season}/advanced_player_match_scale_{season}.csv'
     if not events.exists():events=root/f'data/models/season_{season}/whoscored_event_scale_{season}.csv'
@@ -81,4 +97,13 @@ def derive_refresh_status(root:Path|None=None,season:str='2627')->pd.DataFrame:
     rows.append({'area':'Quality','state':'Current' if not g.empty and fail==0 else ('Failed' if fail else 'Unavailable'),'last_successful_refresh':_mtime(gates),'coverage':f'{len(g)-fail}/{len(g)} gates' if len(g) else pd.NA,'detail':f'{fail} failed validation gates'})
     team=_frame(model/f'team_match_analytics_{season}.csv')
     rows.append({'area':'Team Models','state':team_model_status(team),'last_successful_refresh':_mtime(model/f'team_match_analytics_{season}.csv'),'coverage':f"{team.get('canonical_match_id',pd.Series(dtype=str)).nunique()} matches | {len(team)} team rows",'detail':'Published canonical team products'})
+    if season=='2627':
+        sync=_json(quality/'schedule_sync_latest.json')
+        checked=pd.to_datetime(sync.get('checked_at'),utc=True,errors='coerce')
+        healthy=sync.get('status')=='CURRENT' and pd.notna(checked) and pd.Timestamp.now(tz='UTC')-checked<=pd.Timedelta(hours=48)
+        rows.append({'area':'Fixture Schedule','state':'Current' if healthy else 'Blocked','last_successful_refresh':sync.get('checked_at'),'coverage':str(sync.get('states',{})),'detail':sync.get('error',sync.get('status','Synchronization required'))})
+        if not healthy:
+            for row in rows:
+                if row['area'] in {'Advanced Models','Team Models','Unified Player-Week','Quality','WhoScored Advanced','Schedule / Understat'}:
+                    row['state']='Blocked';row['detail']+=' | Schedule synchronization required'
     return pd.DataFrame(rows)

@@ -1,7 +1,7 @@
 {
-  "status": "SUCCESS",
-  "started_at": "2026-09-07T14:12:09.422232+00:00",
-  "elapsed_seconds": 66.816,
+  "status": "PARTIAL",
+  "started_at": "2026-11-14T00:41:35.848896+00:00",
+  "elapsed_seconds": 220.448,
   "stages": [
     {
       "stage": "fantrax_weekly",
@@ -12,11 +12,15 @@
       "returncode": 0
     },
     {
-      "stage": "core_build",
+      "stage": "schedule_sync",
       "returncode": 0
     },
     {
       "stage": "understat_acquisition",
+      "returncode": 75
+    },
+    {
+      "stage": "core_build",
       "returncode": 0
     },
     {
@@ -52,17 +56,23 @@
       "returncode": 0
     },
     {
+      "stage": "commissioner_finalization",
+      "returncode": 2,
+      "detail": "period or authoritative matchup reconciliation gate failed"
+    },
+    {
       "stage": "refresh_status",
       "returncode": 0
     }
   ],
   "final_plan": {
+    "schedule_sync": "CURRENT",
     "season": "2627",
-    "fantrax_current_period": 3,
-    "previous_gw_status": "LIVE",
-    "previous_correction_checked": true,
-    "fantrax_maturity": "LIVE",
-    "pending_correction_confirmation": false,
+    "fantrax_current_period": 10,
+    "previous_gw_status": "COMPLETE_PENDING_CORRECTIONS",
+    "previous_correction_checked": false,
+    "fantrax_maturity": "COMPLETE_PENDING_CORRECTIONS",
+    "pending_correction_confirmation": true,
     "manager_csv_expected": 12,
     "manager_csv_current": 12,
     "all_player_state": "CURRENT",
@@ -70,66 +80,115 @@
       "status": "AUTHORITATIVE_CURRENT",
       "matchups": 6,
       "teams": 12,
-      "acquired_at": "2026-09-07T14:11:47+00:00"
+      "acquired_at": "2026-11-14T00:38:45+00:00"
     },
     "team_models": {
-      "rows": 60,
-      "completed_matches": 30,
+      "rows": 200,
+      "completed_matches": 100,
       "clubs": 20,
-      "whoscored_team_coverage": 60,
-      "understat_xg_coverage": 60,
-      "formation_coverage": 60,
-      "manager_coverage": 60,
-      "fantasy_position_rows": 238,
+      "whoscored_team_coverage": 200,
+      "understat_xg_coverage": 80,
+      "formation_coverage": 200,
+      "manager_coverage": 200,
+      "fantasy_position_rows": 796,
       "historical_reference_available": true,
       "tactical_methodology_version": "team_tactical_v1",
       "current_tactical_rows": 20,
       "current_tactical_clubs": 20,
-      "trait_confidence_state": "Emerging",
+      "trait_confidence_state": "Established",
       "tactical_products_status": "CURRENT",
-      "status": "STALE_OR_MISSING"
+      "status": "CURRENT"
     },
     "fantrax_targets": [
-      3
+      10
     ],
     "fantrax_auth_state_present": true,
     "whoscored": {
       "fixtures_scheduled": 380,
-      "future": 350,
+      "future": 280,
       "too_recent": 0,
-      "stable": 20,
-      "preliminary": 10,
+      "stable": 100,
+      "historical_validated": 100,
+      "preliminary": 0,
       "missing_eligible": 0,
       "failed_retryable": 0,
       "provider_ids_resolved": 380,
       "would_acquire": 0,
-      "would_recheck": 10,
+      "would_recheck": 0,
       "maturity": {
         "provider": "whoscored",
-        "expected": 30,
-        "present": 30,
+        "expected": 100,
+        "present": 100,
         "missing": 0,
-        "preliminary": 10,
-        "stable": 20,
+        "preliminary": 0,
+        "stable": 100,
         "due_for_recheck": 0
       }
     },
     "understat": {
-      "expected_completed_matches": 30,
-      "cached_completed_matches": 30,
-      "missing_matches": 0,
-      "gameweeks": "1-3",
-      "would_acquire": 0,
-      "cache_state": "COMPLETE",
+      "expected_completed_matches": 100,
+      "cached_completed_matches": 40,
+      "missing_matches": 60,
+      "gameweeks": "1-10",
+      "would_acquire": 60,
+      "recheck_match_ids": [
+        31180,
+        31181,
+        31182,
+        31183,
+        31184,
+        31185,
+        31186,
+        31187,
+        31188,
+        31189,
+        31190,
+        31191,
+        31192,
+        31193,
+        31194,
+        31195,
+        31196,
+        31197,
+        31198,
+        31199,
+        31200,
+        31201,
+        31202,
+        31203,
+        31204,
+        31205,
+        31206,
+        31207,
+        31208,
+        31209,
+        31210,
+        31211,
+        31212,
+        31213,
+        31214,
+        31215,
+        31216,
+        31217,
+        31218,
+        31219
+      ],
+      "cache_state": "PARTIAL",
       "maturity": {
         "provider": "understat",
-        "expected": 30,
-        "present": 30,
-        "missing": 0,
-        "preliminary": 30,
+        "expected": 100,
+        "present": 40,
+        "missing": 60,
+        "preliminary": 40,
         "stable": 0,
-        "due_for_recheck": 0
+        "due_for_recheck": 40
       }
+    },
+    "bzzoiro": {
+      "completed_matches": 100,
+      "cached_completed_matches": 100,
+      "missing_matches": 0,
+      "status": "CURRENT"
     },
     "model_rebuild_required": true
   }

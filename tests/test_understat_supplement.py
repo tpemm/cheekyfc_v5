@@ -12,18 +12,21 @@ from fantrax.live.understat_live import (
 
 
 def test_live_gw1_understat_products_are_exact_reciprocal_and_preserve_played_zero():
-    identity=pd.read_csv("data/reference/understat_match_identity_2627.csv")
-    players=pd.read_csv("data/models/season_2627/understat_player_match_2627.csv")
-    teams=pd.read_csv("data/models/season_2627/understat_team_match_2627.csv")
-    assert len(identity)==30 and identity.resolution_status.isin(["RESOLVED_EXACT","RESOLVED_EXACT_PAIR"]).all()
-    assert len(teams)==60 and teams.canonical_club_id.nunique()==20
+    # Exercise current cached inputs in memory, not potentially stale model files.
+    schedule=pd.read_csv("data/raw/understat/2627/understat_schedule_2627_ENG-Premier_League.csv")
+    raw=pd.read_csv("data/raw/understat/2627/understat_player_match_stats_2627_ENG-Premier_League.csv")
+    identity,players,teams,_=build_understat_match_products(
+        schedule,raw,pd.read_csv("data/models/season_2627/premier_league_clubs_2627.csv"),
+        pd.read_csv("data/models/season_2627/team_matches_2627.csv"),
+        pd.read_csv("data/reference/player_registry_2627.csv"),retrieved_at="test")
+    assert len(identity)==len(schedule) and identity.resolution_status.isin(["RESOLVED_EXACT","RESOLVED_EXACT_PAIR"]).all()
+    assert len(teams)==2*len(schedule) and teams.canonical_club_id.nunique()==20
     for _,rows in teams.groupby("canonical_match_id"):
         assert len(rows)==2
         assert rows.iloc[0].xg==rows.iloc[1].xga and rows.iloc[0].xga==rows.iloc[1].xg
-    # GW1-GW3 has 929 provider observations; only proven identities are mapped.
-    assert len(players)==929 and players.canonical_player_id.notna().sum()==790
-    sangare=players[players.understat_player_id.eq(13917)]
-    assert len(sangare)==3 and sangare.canonical_player_id.notna().all()
+    assert len(players)==len(raw) and players.canonical_match_id.notna().all()
+    sangare=players[pd.to_numeric(players.understat_player_id).eq(13917)]
+    assert len(sangare)==int(raw.player_id.eq(13917).sum()) and sangare.canonical_player_id.notna().all()
     assert ((players.minutes>0)&players.xg.eq(0)&players.xa.eq(0)).any()
 
 

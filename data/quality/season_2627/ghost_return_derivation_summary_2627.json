@@ -1,15 +1,15 @@
 {
-  "component_derived_ghost_observations": 484,
-  "derived_ghost_observations": 435,
-  "waiver_derived_observations": 435,
+  "component_derived_ghost_observations": 647,
+  "derived_ghost_observations": 2431,
+  "waiver_derived_observations": 2431,
   "partial_observations": 0,
   "missing_observations": 0,
-  "comparable_component_observations": 484,
-  "exact_agreement": 484,
-  "agreement_rate": 1.0,
-  "mae": 0.0,
+  "comparable_component_observations": 647,
+  "exact_agreement": 612,
+  "agreement_rate": 0.9459041731066461,
+  "mae": 0.13060278207109738,
   "median_absolute_difference": 0.0,
-  "total_component_derived_ghost": 3067.0,
-  "total_derived_ghost": 3067.0,
-  "mismatch_count": 0
+  "total_component_derived_ghost": 4057.5,
+  "total_derived_ghost": 4061.0,
+  "mismatch_count": 35
 }

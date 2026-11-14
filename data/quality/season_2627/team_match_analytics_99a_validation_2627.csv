@@ -43,6 +43,8 @@ soccerdata:sofascore:16363262,aston_villa,hull_city,A,Unai Emery,4231,0,0,1.6352
 soccerdata:sofascore:16363262,hull_city,aston_villa,H,Sergej Jakirovic,541,0,0,0.812385,1.63526,266,67.29323308270676,9,21,2,15,9,11,0,16,6,16,17,29,30,17,26.20967741935484,18,496,PASS
 soccerdata:sofascore:16363263,coventry_city,manchester_city,A,Frank Lampard,3421,0,1,1.49306,2.19038,250,62.8,9,15,5,16,5,12,0,16,10,18,26,37,37,16,22.905027932960895,33,537,PASS
 soccerdata:sofascore:16363263,manchester_city,coventry_city,H,Enzo Maresca,4231,1,0,2.19038,1.49306,855,90.29239766081871,11,19,5,23,12,15,1,13,6,5,26,41,37,21,20.316622691292874,51,1137,PASS
+soccerdata:sofascore:16363264,fulham,liverpool,A,Álvaro Arbeloa,4231,0,0,0.922453,1.79832,445,73.93258426966293,9,17,4,11,3,10,0,15,10,11,34,40,20,7,18.61777150916784,38,709,PASS
+soccerdata:sofascore:16363264,liverpool,fulham,H,Andoni Iraola,4231,0,0,1.79832,0.922453,548,81.02189781021897,13,25,5,18,5,14,0,12,10,11,24,35,20,13,27.07045735475896,23,809,PASS
 soccerdata:sofascore:16363266,brentford,leeds_united,A,Keith Andrews,4231,1,1,1.61344,1.14993,480,75.0,16,30,9,18,10,22,1,19,14,10,39,45,39,18,30.1840490797546,54,815,PASS
 soccerdata:sofascore:16363266,leeds_united,brentford,H,Daniel Farke,3421,1,1,1.14993,1.61344,421,71.25890736342043,7,25,3,25,9,12,1,19,7,11,47,40,39,21,20.895522388059703,29,737,PASS
 soccerdata:sofascore:16363269,crystal_palace,fulham,A,Pierre Sage,3421,3,2,2.35981,2.88274,403,77.41935483870968,8,7,0,10,5,10,3,18,12,12,29,35,23,15,16.95906432748538,25,684,PASS
@@ -59,3 +61,141 @@ soccerdata:sofascore:16363637,afc_bournemouth,newcastle_united,A,Marco Rose,4231
 soccerdata:sofascore:16363637,newcastle_united,afc_bournemouth,H,Matthias Jaissle,4231,2,2,0.771636,1.63891,493,80.73022312373224,6,11,2,24,13,9,3,5,2,6,15,48,41,20,18.939393939393938,35,792,PASS
 soccerdata:sofascore:16363638,nottingham_forest,tottenham_hotspur,H,Oliver Glasner,3421,0,0,0.831692,1.48446,348,73.27586206896552,8,19,1,11,3,12,0,28,15,6,30,47,31,16,21.732522796352583,24,658,PASS
 soccerdata:sofascore:16363638,tottenham_hotspur,nottingham_forest,A,Roberto De Zerbi,4231,0,0,1.48446,0.831692,506,81.6205533596838,7,24,6,42,16,11,0,14,8,6,26,34,31,15,21.48148148148148,43,810,PASS
+soccerdata:sofascore:16363639,aston_villa,nottingham_forest,H,Unai Emery,4231,1,2,1.08786,2.79451,462,80.08658008658008,6,15,3,24,6,7,1,17,6,7,13,30,21,8,24.859550561797754,27,712,PASS
+soccerdata:sofascore:16363639,nottingham_forest,aston_villa,A,Oliver Glasner,3421,2,1,2.79451,1.08786,392,84.94897959183673,19,14,9,16,3,22,2,23,15,8,37,42,21,13,24.207492795389047,39,694,PASS
+soccerdata:sofascore:16363640,afc_bournemouth,brentford,H,Marco Rose,4231,2,2,2.54949,0.794238,550,79.27272727272727,15,20,6,15,5,20,2,17,10,21,35,49,49,23,23.549107142857142,32,896,PASS
+soccerdata:sofascore:16363640,brentford,afc_bournemouth,A,Keith Andrews,4231,2,2,0.794238,2.54949,417,68.82494004796163,5,13,4,19,9,8,2,19,10,10,35,43,49,26,25.336927223719677,36,742,PASS
+soccerdata:sofascore:16363641,chelsea,hull_city,H,Xabi Alonso,4231,2,2,1.21374,1.80363,642,84.26791277258567,8,28,6,23,9,12,2,11,4,13,15,37,27,15,29.14409534127844,62,923,PASS
+soccerdata:sofascore:16363641,hull_city,chelsea,A,Sergej Jakirovic,541,2,2,1.80363,1.21374,299,70.23411371237458,9,13,7,10,5,14,2,17,10,8,32,34,27,12,21.440536013400337,24,597,PASS
+soccerdata:sofascore:16363642,brighton_hove_albion,coventry_city,A,Fabian Hürzeler,4231,5,0,2.76518,1.04812,616,87.82467532467533,15,17,3,9,4,22,5,10,6,3,33,37,51,18,24.972004479283314,37,893,PASS
+soccerdata:sofascore:16363642,coventry_city,brighton_hove_albion,H,Frank Lampard,3421,0,5,1.04812,2.76518,274,68.61313868613139,10,12,5,8,2,14,0,6,3,5,32,22,51,33,25.41743970315399,47,539,PASS
+soccerdata:sofascore:16363643,crystal_palace,ipswich_town,H,Pierre Sage,3421,2,3,0.937888,2.03423,433,77.13625866050808,8,20,2,13,5,11,2,18,12,7,36,41,26,11,22.099447513812155,36,724,PASS
+soccerdata:sofascore:16363643,ipswich_town,crystal_palace,A,Gary O'Neil,4231,3,2,2.03423,0.937888,501,79.64071856287426,10,21,5,12,6,12,3,12,6,12,26,37,26,15,26.854219948849106,37,782,PASS
+soccerdata:sofascore:16363644,leeds_united,newcastle_united,H,Daniel Farke,352,4,1,2.2902,0.793165,480,80.83333333333333,9,16,6,24,7,14,3,18,11,9,28,42,33,17,20.51948051948052,42,770,PASS
+soccerdata:sofascore:16363644,newcastle_united,leeds_united,A,Matthias Jaissle,4231,1,4,0.793165,2.2902,474,80.16877637130801,6,18,1,18,6,8,2,19,14,5,38,41,33,16,21.532364597093792,28,757,PASS
+soccerdata:sofascore:16363645,manchester_city,manchester_united,A,Enzo Maresca,4231,1,0,1.14073,0.943406,433,80.13856812933025,3,14,3,19,10,6,1,13,7,10,26,39,23,13,16.949152542372882,27,708,PASS
+soccerdata:sofascore:16363645,manchester_united,manchester_city,H,Michael Carrick,4231,0,1,0.943406,1.14073,533,84.42776735459663,11,27,6,19,10,16,0,18,11,8,13,50,23,10,32.7930174563591,41,802,PASS
+soccerdata:sofascore:16363646,arsenal,sunderland,A,Mikel Arteta,4231,2,0,1.98905,2.07033,420,83.33333333333333,10,7,3,11,2,11,2,13,6,8,24,25,32,20,22.580645161290324,26,682,PASS
+soccerdata:sofascore:16363646,sunderland,arsenal,H,Régis Le Bris,4231,0,2,2.07033,1.98905,323,73.37461300309597,8,16,5,9,3,12,0,12,7,5,20,36,32,12,25.0,42,576,PASS
+soccerdata:sofascore:16363647,everton,tottenham_hotspur,A,David Moyes,4141,0,0,1.60056,0.736856,422,81.04265402843602,8,17,4,14,8,12,0,24,18,8,22,37,19,10,19.11764705882353,37,680,PASS
+soccerdata:sofascore:16363647,tottenham_hotspur,everton,H,Roberto De Zerbi,4231,0,0,0.736856,1.60056,689,90.85631349782294,10,23,5,28,11,14,0,13,9,7,29,41,19,9,30.761316872427983,51,972,PASS
+soccerdata:sofascore:16363648,afc_bournemouth,liverpool,H,Marco Rose,4231,0,1,,,448,74.33035714285714,8,27,6,13,2,9,0,17,11,6,26,39,29,10,28.767123287671232,36,730,PASS
+soccerdata:sofascore:16363648,liverpool,afc_bournemouth,A,Andoni Iraola,4231,1,0,,,511,80.03913894324853,8,13,1,20,6,12,1,16,10,8,35,37,29,19,20.3955500618047,26,809,PASS
+soccerdata:sofascore:16363649,brentford,chelsea,H,Keith Andrews,4231,3,0,,,386,77.20207253886011,7,13,5,15,4,13,3,15,8,7,34,35,32,15,20.919881305637983,37,674,PASS
+soccerdata:sofascore:16363649,chelsea,brentford,A,Xabi Alonso,3421,0,3,,,564,81.38297872340425,8,28,2,18,8,12,0,20,14,13,28,38,32,17,26.840855106888363,50,842,PASS
+soccerdata:sofascore:16363650,arsenal,brighton_hove_albion,A,Mikel Arteta,4231,0,3,,,562,83.62989323843416,10,16,6,21,9,11,0,13,8,6,15,32,34,16,21.33492252681764,49,839,PASS
+soccerdata:sofascore:16363650,brighton_hove_albion,arsenal,H,Fabian Hürzeler,4231,3,0,,,371,74.66307277628033,10,15,6,16,4,17,3,19,11,11,24,45,34,18,24.847560975609756,41,656,PASS
+soccerdata:sofascore:16363651,everton,ipswich_town,H,David Moyes,4231,1,0,,,551,82.03266787658802,16,16,4,8,4,21,1,14,12,10,29,53,36,17,24.246079613992762,34,829,PASS
+soccerdata:sofascore:16363651,ipswich_town,everton,A,Gary O'Neil,4231,0,1,,,509,80.5500982318271,9,13,3,19,8,13,0,8,6,13,16,44,36,19,19.047619047619047,29,777,PASS
+soccerdata:sofascore:16363652,fulham,manchester_united,H,Álvaro Arbeloa,4231,1,1,,,481,86.27858627858627,11,10,3,13,7,12,0,13,8,6,41,38,21,9,16.37816245006658,24,751,PASS
+soccerdata:sofascore:16363652,manchester_united,fulham,A,Michael Carrick,4231,1,1,,,659,86.94992412746586,21,31,7,15,7,30,2,8,8,9,13,43,21,12,35.61030235162374,70,893,PASS
+soccerdata:sofascore:16363866,crystal_palace,leeds_united,A,Pierre Sage,3421,0,0,,,455,77.8021978021978,7,10,1,13,4,12,0,17,11,8,34,45,35,14,23.458445040214478,27,746,PASS
+soccerdata:sofascore:16363866,leeds_united,crystal_palace,H,Daniel Farke,3421,0,0,,,468,76.92307692307692,5,17,4,22,8,13,0,17,9,17,19,41,35,21,18.57707509881423,28,759,PASS
+soccerdata:sofascore:16363867,manchester_city,sunderland,H,Enzo Maresca,4231,5,3,,,519,83.04431599229287,11,19,4,16,5,16,5,6,3,7,29,26,29,14,26.788036410923276,41,769,PASS
+soccerdata:sofascore:16363867,sunderland,manchester_city,A,Régis Le Bris,4231,3,5,,,419,79.23627684964201,14,17,5,13,10,17,3,18,11,14,22,26,29,15,21.940298507462686,40,670,PASS
+soccerdata:sofascore:16363868,hull_city,newcastle_united,A,Sergej Jakirovic,541,1,2,,,450,74.88888888888889,16,33,6,16,10,22,1,20,11,6,13,36,31,16,30.886426592797783,58,722,PASS
+soccerdata:sofascore:16363868,newcastle_united,hull_city,H,Matthias Jaissle,4231,2,1,,,566,86.04240282685512,10,16,3,24,8,12,2,13,10,7,54,39,31,15,18.623024830699773,25,886,PASS
+soccerdata:sofascore:16363869,coventry_city,nottingham_forest,A,Frank Lampard,3421,1,0,,,343,72.8862973760933,8,14,5,17,8,10,1,12,5,15,40,38,45,22,19.224806201550386,22,645,PASS
+soccerdata:sofascore:16363869,nottingham_forest,coventry_city,H,Oliver Glasner,3421,0,1,,,570,81.75438596491227,19,32,10,20,10,24,0,9,7,3,29,39,45,23,33.48837209302326,57,860,PASS
+soccerdata:sofascore:16363870,aston_villa,tottenham_hotspur,A,Unai Emery,4231,3,2,,,360,82.22222222222223,13,6,0,33,14,15,3,18,10,15,35,43,10,6,16.76300578034682,22,692,PASS
+soccerdata:sofascore:16363870,tottenham_hotspur,aston_villa,H,Roberto De Zerbi,4231,2,3,,,631,83.51822503961965,13,30,6,23,13,20,2,35,15,10,9,52,10,4,36.36363636363637,48,935,PASS
+soccerdata:sofascore:16363871,arsenal,leeds_united,H,Mikel Arteta,4231,2,1,,,552,84.23913043478261,11,15,7,13,6,13,2,12,8,7,25,38,38,18,30.760233918128655,53,855,PASS
+soccerdata:sofascore:16363871,leeds_united,arsenal,A,Daniel Farke,3421,1,2,,,403,75.93052109181141,7,23,6,10,3,11,1,10,6,8,26,37,38,20,19.765739385065885,30,683,PASS
+soccerdata:sofascore:16363872,aston_villa,brentford,H,Unai Emery,4231,2,2,,,428,78.97196261682242,14,8,1,13,4,20,2,16,6,4,42,38,34,17,22.029372496662216,43,749,PASS
+soccerdata:sofascore:16363872,brentford,aston_villa,A,Keith Andrews,4231,2,2,,,410,74.39024390243902,9,21,5,17,6,14,2,21,10,8,28,51,34,17,22.74618585298197,43,721,PASS
+soccerdata:sofascore:16363873,afc_bournemouth,chelsea,A,Marco Rose,4231,1,5,,,520,80.0,6,27,5,13,7,9,1,18,9,13,14,50,30,15,21.58365261813538,33,783,PASS
+soccerdata:sofascore:16363873,chelsea,afc_bournemouth,H,Xabi Alonso,4231,5,1,,,517,81.81818181818181,6,8,2,25,9,10,5,18,10,8,32,41,30,15,13.801756587202007,23,797,PASS
+soccerdata:sofascore:16363874,coventry_city,newcastle_united,H,Frank Lampard,4231,4,1,,,288,67.36111111111111,4,9,2,14,3,9,4,13,8,8,32,35,31,11,24.187725631768952,24,554,PASS
+soccerdata:sofascore:16363874,newcastle_united,coventry_city,A,Matthias Jaissle,4231,1,4,,,592,84.79729729729729,17,17,3,13,7,19,1,14,9,8,24,41,31,20,24.214202561117578,51,859,PASS
+soccerdata:sofascore:16363875,crystal_palace,nottingham_forest,H,Pierre Sage,3421,3,1,,,416,74.27884615384616,10,15,6,8,2,13,3,21,10,6,38,47,32,18,22.70861833105335,38,731,PASS
+soccerdata:sofascore:16363875,nottingham_forest,crystal_palace,A,Oliver Glasner,3421,1,3,,,547,78.9762340036563,13,29,10,19,10,24,1,13,7,11,19,56,32,14,29.68568102444703,67,859,PASS
+soccerdata:sofascore:16363876,everton,hull_city,A,David Moyes,4231,2,2,,,642,85.202492211838,14,22,5,12,5,15,2,15,8,7,33,50,33,24,23.15112540192926,45,933,PASS
+soccerdata:sofascore:16363876,hull_city,everton,H,Sergej Jakirovic,541,2,2,,,345,68.40579710144928,8,23,3,15,11,9,2,14,8,9,21,46,33,9,23.263327948303715,39,619,PASS
+soccerdata:sofascore:16363877,fulham,ipswich_town,A,Álvaro Arbeloa,4231,1,2,,,543,82.32044198895028,9,14,5,15,3,13,1,17,9,6,29,37,28,16,19.03584672435105,31,809,PASS
+soccerdata:sofascore:16363877,ipswich_town,fulham,H,Gary O'Neil,4231,2,1,,,494,82.99595141700405,7,19,4,14,5,11,2,18,9,8,22,40,28,12,29.403973509933774,32,755,PASS
+soccerdata:sofascore:16363878,liverpool,manchester_city,H,Andoni Iraola,4231,0,3,,,329,76.89969604863222,9,13,2,21,9,13,0,15,10,15,18,32,23,10,20.299500831946755,28,601,PASS
+soccerdata:sofascore:16363878,manchester_city,liverpool,A,Enzo Maresca,4231,3,0,,,604,86.58940397350993,13,12,2,24,13,15,3,10,6,4,13,32,23,13,22.273249138920782,43,871,PASS
+soccerdata:sofascore:16363879,manchester_united,tottenham_hotspur,H,Michael Carrick,4231,1,1,,,495,82.22222222222223,10,9,2,18,9,12,1,29,15,25,21,59,16,7,22.584541062801932,33,828,PASS
+soccerdata:sofascore:16363879,tottenham_hotspur,manchester_united,A,Roberto De Zerbi,4231,1,1,,,504,81.34920634920636,7,18,3,31,11,12,1,17,12,18,12,56,16,9,25.94859241126071,47,817,PASS
+soccerdata:sofascore:16363880,brighton_hove_albion,sunderland,A,Fabian Hürzeler,4231,2,0,,,346,65.3179190751445,8,13,3,15,3,13,2,19,10,7,46,43,36,22,15.946348733233979,21,671,PASS
+soccerdata:sofascore:16363880,sunderland,brighton_hove_albion,H,Régis Le Bris,4231,0,2,,,565,74.86725663716814,11,27,5,29,11,12,0,16,13,9,22,44,36,14,27.976878612716764,38,865,PASS
+soccerdata:sofascore:16363881,afc_bournemouth,sunderland,H,Marco Rose,4141,2,0,,,619,80.93699515347335,18,27,7,10,3,29,2,10,8,4,37,51,41,26,31.29689174705252,70,933,PASS
+soccerdata:sofascore:16363881,sunderland,afc_bournemouth,A,Régis Le Bris,4231,0,2,,,346,61.5606936416185,2,16,4,13,5,3,0,11,6,7,40,37,41,15,20.508744038155804,25,629,PASS
+soccerdata:sofascore:16363882,brentford,liverpool,H,Keith Andrews,4231,1,2,,,362,70.7182320441989,6,16,2,20,7,10,1,16,10,15,35,47,31,13,19.622093023255815,35,688,PASS
+soccerdata:sofascore:16363882,liverpool,brentford,A,Andoni Iraola,4231,2,1,,,547,79.89031078610603,16,15,2,30,18,21,2,14,8,9,31,43,31,18,30.327868852459016,56,854,PASS
+soccerdata:sofascore:16363883,brighton_hove_albion,crystal_palace,H,Fabian Hürzeler,4231,5,0,,,549,83.06010928961749,11,21,5,18,8,17,4,12,5,10,31,41,24,13,25.454545454545453,39,825,PASS
+soccerdata:sofascore:16363883,crystal_palace,brighton_hove_albion,A,Pierre Sage,3421,0,5,,,419,76.6109785202864,4,12,1,13,6,6,1,12,6,9,31,28,24,11,10.334788937409025,16,687,PASS
+soccerdata:sofascore:16363884,chelsea,everton,A,Xabi Alonso,4231,2,0,,,503,82.10735586481114,14,14,3,15,9,18,2,14,8,4,29,27,33,20,22.988505747126435,29,783,PASS
+soccerdata:sofascore:16363884,everton,chelsea,H,David Moyes,4231,0,2,,,452,77.65486725663717,6,20,3,14,5,6,0,7,4,7,24,35,33,13,26.019690576652604,31,711,PASS
+soccerdata:sofascore:16363885,fulham,hull_city,H,Álvaro Arbeloa,4231,1,0,,,809,88.50432632880099,15,26,5,29,15,18,1,16,8,6,24,39,20,12,28.703703703703702,73,1080,PASS
+soccerdata:sofascore:16363885,hull_city,fulham,A,Sergej Jakirovic,541,0,1,,,254,62.59842519685039,1,8,0,11,4,5,0,19,11,4,35,30,20,8,16.384180790960453,14,531,PASS
+soccerdata:sofascore:16363886,leeds_united,manchester_united,H,Daniel Farke,3421,1,1,,,590,80.16949152542372,9,29,4,18,6,12,1,11,6,2,19,42,44,25,21.44495412844037,34,872,PASS
+soccerdata:sofascore:16363886,manchester_united,leeds_united,A,Michael Carrick,4231,1,1,,,381,74.54068241469817,12,10,2,10,3,13,1,20,9,14,37,36,44,19,18.46381093057607,20,677,PASS
+soccerdata:sofascore:16363887,ipswich_town,manchester_city,A,Gary O'Neil,3421,2,3,,,345,78.84057971014492,7,15,5,19,6,8,2,28,12,12,26,52,22,12,16.972477064220183,22,654,PASS
+soccerdata:sofascore:16363887,manchester_city,ipswich_town,H,Enzo Maresca,4231,3,2,,,792,89.01515151515152,16,20,8,17,9,19,3,16,11,6,13,45,22,10,30.046948356807512,50,1065,PASS
+soccerdata:sofascore:16363888,aston_villa,newcastle_united,A,Unai Emery,4231,1,0,,,456,79.3859649122807,12,10,2,24,11,15,1,24,14,11,38,39,33,7,20.76923076923077,32,780,PASS
+soccerdata:sofascore:16363888,newcastle_united,aston_villa,H,Matthias Jaissle,4231,0,1,,,460,79.1304347826087,12,29,5,22,8,16,0,13,9,12,16,45,33,26,30.53040103492885,53,773,PASS
+soccerdata:sofascore:16363889,arsenal,nottingham_forest,A,Mikel Arteta,4231,1,0,,,687,87.33624454148472,8,27,7,16,7,9,1,9,2,8,15,34,33,19,28.900523560209425,40,955,PASS
+soccerdata:sofascore:16363889,nottingham_forest,arsenal,H,Oliver Glasner,3421,0,1,,,252,67.06349206349206,11,14,1,14,8,14,0,22,11,7,32,36,33,14,18.574108818011258,25,533,PASS
+soccerdata:sofascore:16363890,coventry_city,tottenham_hotspur,A,Frank Lampard,4231,1,3,,,326,74.23312883435582,10,21,6,16,7,12,1,17,7,12,25,26,44,20,20.64516129032258,36,620,PASS
+soccerdata:sofascore:16363890,tottenham_hotspur,coventry_city,H,Roberto De Zerbi,3142,3,1,,,609,86.20689655172414,11,25,4,21,7,16,3,13,8,6,30,44,44,24,24.483133841131664,31,919,PASS
+soccerdata:sofascore:16363891,arsenal,everton,H,Mikel Arteta,4231,2,0,,,569,84.53427065026362,17,23,5,19,6,20,2,14,8,4,16,31,25,10,33.091787439613526,69,828,PASS
+soccerdata:sofascore:16363891,everton,arsenal,A,David Moyes,4231,0,2,,,401,82.54364089775561,7,16,2,12,7,8,0,17,9,8,31,34,25,15,21.958456973293767,25,674,PASS
+soccerdata:sofascore:16363892,aston_villa,manchester_city,H,Unai Emery,4231,2,1,,,339,79.35103244837758,7,5,0,21,7,8,2,31,13,11,22,29,17,9,14.353312302839116,18,634,PASS
+soccerdata:sofascore:16363892,manchester_city,aston_villa,A,Enzo Maresca,4231,1,2,,,582,87.97250859106529,14,22,9,51,21,15,1,13,9,10,14,33,17,8,32.45412844036697,75,872,PASS
+soccerdata:sofascore:16363893,chelsea,tottenham_hotspur,H,Xabi Alonso,4231,0,2,,,318,71.06918238993711,6,12,1,18,4,8,1,23,13,7,21,40,24,7,19.86970684039088,27,614,PASS
+soccerdata:sofascore:16363893,tottenham_hotspur,chelsea,A,Roberto De Zerbi,4231,2,0,,,691,85.383502170767,9,15,3,21,12,15,1,21,13,7,13,47,24,17,16.835699797160242,37,986,PASS
+soccerdata:sofascore:16363894,coventry_city,fulham,H,Frank Lampard,4231,0,1,,,403,76.1786600496278,5,22,7,20,8,13,0,9,7,12,28,33,32,13,26.132930513595166,35,662,PASS
+soccerdata:sofascore:16363894,fulham,coventry_city,A,Álvaro Arbeloa,4231,1,0,,,693,88.31168831168831,10,19,4,10,4,12,1,17,12,5,35,34,32,19,20.87227414330218,34,963,PASS
+soccerdata:sofascore:16363895,crystal_palace,newcastle_united,H,Pierre Sage,3421,0,2,,,433,66.74364896073904,11,20,3,20,8,17,0,21,17,16,28,47,39,14,23.726541554959784,51,746,PASS
+soccerdata:sofascore:16363895,newcastle_united,crystal_palace,A,Matthias Jaissle,4231,2,0,,,385,68.31168831168831,9,14,3,20,8,10,2,11,6,10,42,47,39,25,23.333333333333332,31,720,PASS
+soccerdata:sofascore:16363896,brentford,hull_city,A,Keith Andrews,4231,1,1,,,513,78.94736842105263,12,28,7,29,8,14,1,17,9,13,28,46,33,19,29.24187725631769,51,831,PASS
+soccerdata:sofascore:16363896,hull_city,brentford,H,Sergej Jakirovic,541,1,1,,,365,67.67123287671232,8,19,5,22,13,12,1,28,20,7,31,44,33,14,23.760932944606413,38,686,PASS
+soccerdata:sofascore:16363897,ipswich_town,nottingham_forest,H,Gary O'Neil,4231,1,1,,,511,79.06066536203522,3,6,1,27,11,7,1,15,8,8,23,48,21,9,20.302648171500632,18,793,PASS
+soccerdata:sofascore:16363897,nottingham_forest,ipswich_town,A,Oliver Glasner,3421,1,1,,,522,77.77777777777777,10,22,5,14,7,17,1,22,11,13,8,57,21,12,20.775969962453065,35,799,PASS
+soccerdata:sofascore:16363898,brighton_hove_albion,liverpool,A,Fabian Hürzeler,4231,0,2,,,624,81.41025641025641,13,23,5,20,7,18,1,15,10,12,18,45,34,11,25.506937033084313,49,937,PASS
+soccerdata:sofascore:16363898,liverpool,brighton_hove_albion,H,Andoni Iraola,4231,2,0,,,358,68.15642458100558,10,5,2,15,6,13,1,19,9,5,36,42,34,23,22.740963855421686,37,664,PASS
+soccerdata:sofascore:16363899,afc_bournemouth,manchester_united,A,Marco Rose,4231,3,0,,,408,71.07843137254902,10,12,4,21,7,10,3,26,16,17,25,58,30,12,19.18918918918919,28,740,PASS
+soccerdata:sofascore:16363899,manchester_united,afc_bournemouth,H,Michael Carrick,4231,0,3,,,693,82.25108225108225,13,16,3,22,14,17,0,16,10,10,18,53,30,18,20.841683366733466,41,998,PASS
+soccerdata:sofascore:16363900,leeds_united,sunderland,A,Daniel Farke,3421,0,0,,,424,70.51886792452831,9,22,6,21,10,11,0,15,5,10,36,23,22,12,23.823109843081312,32,701,PASS
+soccerdata:sofascore:16363900,sunderland,leeds_united,H,Régis Le Bris,4231,0,0,,,429,71.7948717948718,10,20,3,18,5,15,0,11,4,15,43,30,22,10,21.267605633802816,30,710,PASS
+soccerdata:sofascore:16363901,aston_villa,fulham,H,Unai Emery,4231,1,1,,,469,84.00852878464819,12,17,6,18,7,17,2,18,9,5,17,37,21,9,25.136612021857925,38,732,PASS
+soccerdata:sofascore:16363901,fulham,aston_villa,A,Álvaro Arbeloa,4231,1,1,,,570,86.66666666666667,8,18,6,17,7,14,0,15,8,13,30,40,21,12,23.653395784543324,54,854,PASS
+soccerdata:sofascore:16363902,afc_bournemouth,leeds_united,H,Marco Rose,4231,2,0,,,447,75.16778523489933,9,10,2,17,7,11,2,8,6,14,35,44,41,20,19.65006729475101,21,743,PASS
+soccerdata:sofascore:16363902,leeds_united,afc_bournemouth,A,Daniel Farke,3421,0,2,,,574,78.397212543554,6,21,5,15,9,10,0,13,6,5,34,45,41,21,20.32146957520092,29,871,PASS
+soccerdata:sofascore:16363903,brentford,nottingham_forest,H,Keith Andrews,433,2,0,,,370,69.72972972972973,3,10,2,16,6,7,1,20,8,13,35,56,27,15,14.38953488372093,21,688,PASS
+soccerdata:sofascore:16363903,nottingham_forest,brentford,A,Oliver Glasner,3421,0,2,,,530,75.09433962264151,10,18,4,13,4,16,1,18,12,9,23,63,27,12,24.08312958435208,35,818,PASS
+soccerdata:sofascore:16363904,chelsea,manchester_united,H,Xabi Alonso,4231,2,0,,,594,86.36363636363636,14,14,4,24,8,19,2,21,15,16,11,51,21,12,24.33920704845815,55,908,PASS
+soccerdata:sofascore:16363904,manchester_united,chelsea,A,Michael Carrick,4231,0,2,,,425,76.23529411764706,9,13,3,14,4,12,0,22,15,17,18,43,21,9,18.87052341597796,37,726,PASS
+soccerdata:sofascore:16363905,coventry_city,sunderland,H,Frank Lampard,4231,3,1,,,377,74.0053050397878,7,13,5,12,5,12,3,12,6,7,32,38,39,16,20.060331825037707,29,663,PASS
+soccerdata:sofascore:16363905,sunderland,coventry_city,A,Régis Le Bris,4231,1,3,,,499,77.55511022044088,10,22,3,13,8,17,1,10,9,7,30,43,39,23,21.88295165394402,42,786,PASS
+soccerdata:sofascore:16363906,hull_city,ipswich_town,H,Sergej Jakirovic,541,2,2,,,385,71.68831168831169,5,16,3,13,8,9,2,20,5,6,23,43,35,19,19.610778443113773,35,668,PASS
+soccerdata:sofascore:16363906,ipswich_town,hull_city,A,Gary O'Neil,4231,2,2,,,599,86.31051752921536,12,11,2,21,9,15,2,10,6,8,35,49,35,16,17.841409691629956,39,908,PASS
+soccerdata:sofascore:16363907,arsenal,liverpool,A,Mikel Arteta,4231,1,0,,,405,72.8395061728395,11,10,4,19,7,10,1,24,17,6,38,40,44,19,23.663101604278076,36,748,PASS
+soccerdata:sofascore:16363907,liverpool,arsenal,H,Andoni Iraola,4231,0,1,,,526,77.9467680608365,12,33,5,23,6,17,0,17,11,12,23,44,44,25,33.97358943577431,78,833,PASS
+soccerdata:sofascore:16363908,brighton_hove_albion,manchester_city,A,Fabian Hürzeler,4231,1,0,,,400,76.5,7,7,2,14,3,7,1,22,15,16,34,46,28,14,11.428571428571429,12,735,PASS
+soccerdata:sofascore:16363908,manchester_city,brighton_hove_albion,H,Enzo Maresca,433,0,1,,,655,83.3587786259542,18,24,10,27,15,21,0,19,11,5,14,52,28,14,27.070063694267517,82,942,PASS
+soccerdata:sofascore:16363909,everton,newcastle_united,A,David Moyes,4231,1,0,,,434,76.72811059907833,12,22,7,13,9,16,1,10,4,6,24,43,37,24,25.742574257425744,42,707,PASS
+soccerdata:sofascore:16363909,newcastle_united,everton,H,Matthias Jaissle,4231,0,1,,,473,77.80126849894292,13,24,7,4,1,17,0,8,4,2,33,37,37,13,24.026845637583893,39,745,PASS
+soccerdata:sofascore:16363910,crystal_palace,tottenham_hotspur,A,Pierre Sage,3421,0,2,,,236,66.94915254237289,2,2,0,9,6,2,0,31,19,13,49,33,29,11,6.702898550724638,4,552,PASS
+soccerdata:sofascore:16363910,tottenham_hotspur,crystal_palace,H,Roberto De Zerbi,4231,2,0,,,879,90.21615472127418,27,39,10,31,14,34,2,16,11,9,8,51,29,18,49.62343096234309,94,1195,PASS
+soccerdata:sofascore:16363911,arsenal,hull_city,H,Mikel Arteta,4231,1,0,,,632,84.33544303797468,17,21,5,20,10,21,1,9,6,5,27,48,30,20,31.28491620111732,63,895,PASS
+soccerdata:sofascore:16363911,hull_city,arsenal,A,Sergej Jakirovic,532,0,1,,,312,69.55128205128206,5,15,6,9,2,7,0,15,9,10,34,29,30,10,18.35016835016835,29,594,PASS
+soccerdata:sofascore:16363912,brentford,brighton_hove_albion,A,Keith Andrews,442,0,2,,,249,67.06827309236948,4,7,2,14,2,5,0,11,9,13,32,27,35,16,12.82565130260521,14,499,PASS
+soccerdata:sofascore:16363912,brighton_hove_albion,brentford,H,Fabian Hürzeler,4231,2,0,,,715,87.83216783216783,16,36,15,12,3,20,2,14,10,4,17,31,35,19,37.330552659019816,64,959,PASS
+soccerdata:sofascore:16363913,crystal_palace,liverpool,H,Pierre Sage,3421,1,3,,,467,76.44539614561027,15,22,6,8,1,19,1,13,6,7,25,43,29,14,23.892617449664428,46,745,PASS
+soccerdata:sofascore:16363913,liverpool,crystal_palace,A,Andoni Iraola,4231,3,1,,,401,75.31172069825436,16,21,8,21,8,20,3,10,4,17,31,47,29,15,25.35816618911175,54,698,PASS
+soccerdata:sofascore:16363914,coventry_city,everton,A,Frank Lampard,4231,1,3,,,490,77.95918367346938,12,13,3,27,8,15,1,20,14,14,22,39,50,18,23.852040816326532,38,784,PASS
+soccerdata:sofascore:16363914,everton,coventry_city,H,David Moyes,4231,3,1,,,478,79.2887029288703,12,20,6,24,11,15,3,21,14,9,34,35,50,32,23.05732484076433,50,785,PASS
+soccerdata:sofascore:16363915,fulham,newcastle_united,H,Álvaro Arbeloa,4231,1,1,,,561,80.21390374331551,6,14,3,23,9,11,1,11,6,7,27,51,25,10,22.35722964763062,38,823,PASS
+soccerdata:sofascore:16363915,newcastle_united,fulham,A,Matthias Jaissle,4231,1,1,,,414,76.81159420289855,7,11,3,15,6,9,1,16,10,13,35,39,25,15,15.629522431259044,26,691,PASS
+soccerdata:sofascore:16363916,afc_bournemouth,ipswich_town,A,Marco Rose,4231,2,1,,,436,73.85321100917432,8,12,1,15,7,15,1,17,8,17,27,42,54,24,22.207621550591327,29,761,PASS
+soccerdata:sofascore:16363916,ipswich_town,afc_bournemouth,H,Gary O'Neil,4231,1,2,,,559,77.28085867620752,7,13,2,16,9,11,2,17,8,8,21,39,54,30,19.35483870967742,28,868,PASS
+soccerdata:sofascore:16363917,leeds_united,tottenham_hotspur,H,Daniel Farke,3421,1,0,,,370,73.24324324324324,9,30,5,12,7,16,1,26,14,10,41,34,29,16,23.416789396170838,40,679,PASS
+soccerdata:sofascore:16363917,tottenham_hotspur,leeds_united,A,Roberto De Zerbi,433,0,1,,,593,81.45025295109612,7,24,6,17,5,7,0,15,11,4,34,40,29,13,21.714922048997774,25,898,PASS
+soccerdata:sofascore:16363918,aston_villa,manchester_united,A,Unai Emery,4231,4,4,,,432,83.79629629629629,9,5,2,27,8,12,4,11,8,12,35,41,22,13,15.782312925170068,22,735,PASS
+soccerdata:sofascore:16363918,manchester_united,aston_villa,H,Michael Carrick,4231,4,4,,,551,83.8475499092559,20,30,5,14,8,26,4,26,14,12,12,55,22,9,34.49519230769231,62,832,PASS
+soccerdata:sofascore:16363919,manchester_city,nottingham_forest,A,Enzo Maresca,4231,1,3,,,821,86.72350791717417,10,23,7,24,11,12,1,13,9,1,17,40,24,15,24.150943396226417,45,1060,PASS
+soccerdata:sofascore:16363919,nottingham_forest,manchester_city,H,Oliver Glasner,3421,3,1,,,234,63.24786324786325,7,12,2,13,6,11,3,20,13,13,32,43,24,9,18.66913123844732,25,541,PASS
+soccerdata:sofascore:16363920,chelsea,sunderland,A,Xabi Alonso,4321,0,1,,,700,87.14285714285714,7,23,6,22,6,10,0,12,8,12,17,48,28,16,23.921971252566735,34,974,PASS
+soccerdata:sofascore:16363920,sunderland,chelsea,H,Régis Le Bris,4231,1,0,,,327,66.97247706422019,5,9,4,16,6,9,1,24,15,4,26,45,28,12,19.152542372881356,20,590,PASS
