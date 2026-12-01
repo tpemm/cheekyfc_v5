@@ -39,6 +39,14 @@ def roster_url(league_id:str,period:int,team_id:str)->str:
             f"seasonOrProjection={SEASON_PERIOD_CODE};timeframeTypeCode=BY_PERIOD")
 
 
+def weekly_csv_export_control(page):
+    """Find the visible Fantrax button across labeled and icon-only layouts."""
+    return page.locator(
+        'button[mattooltip="Download all as CSV"]:visible, '
+        'button:has(mat-icon:text-is("get_app")):visible'
+    ).first
+
+
 def validate_csv_response(content:bytes,*,required:set[str],label:str)->pd.DataFrame:
     """Reject login/HTML bodies and malformed exports before promotion."""
     from io import BytesIO
@@ -195,11 +203,7 @@ def playwright_fetch_period(*,league_id:str,period:int,teams:dict[str,dict],proj
                 page.goto(url,wait_until="domcontentloaded",timeout=timeout_ms); page.wait_for_timeout(1400)
                 if page.get_by_text("Login",exact=True).count()>0: raise RuntimeError("Fantrax authenticated session expired")
                 if expected_team_name and expected_team_name.casefold() not in page.locator("body").inner_text().casefold():raise RuntimeError(f"Wrong Fantrax team page: expected {expected_team_name}")
-                # The current Angular UI renders an icon-only `get_app` button.
-                # `mattooltip` is present on the button itself and is more stable
-                # than the generated tooltip/aria-describedby relationship.
-                trigger=page.locator('button[mattooltip="Download all as CSV"]').first
-                if not trigger.count():trigger=page.locator('button:has(mat-icon:text-is("get_app"))').first
+                trigger=weekly_csv_export_control(page)
                 trigger.wait_for(state="visible",timeout=15_000)
                 dismiss=page.get_by_role("button",name="Never",exact=True)
                 if dismiss.count():dismiss.click()
