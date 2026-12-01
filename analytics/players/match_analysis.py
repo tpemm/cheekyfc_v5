@@ -23,7 +23,7 @@ def prepare_match_research_frame(source:pd.DataFrame,player_id:str,*,season:str)
     historical=season.startswith("2025")
     aliases={
         "match_id":"canonical_match_id","period":"fantrax_period","opponent":"opponent_id","venue":"venue","date":"date","minutes":"minutes","formation":"formation","rating":"rating","xg":"xg","xa":"xa","xgot":"xgot","xg_provider":"xg_provider","xa_provider":"xa_provider","goals":"goals","key_passes":"key_passes","shots_on_target":"shots_on_target","interceptions":"interceptions","clearances":"clearances","aerials_won":"aerial_wins" if not historical else "aerial_wins","fantasy_points":"fantrax_points","ghost_points":"ghost_points",
-        "started":"started","position":"fantrax_position" if not historical else "actual_tactical_role","role":"tactical_role" if not historical else "actual_tactical_role","assists":"assists","accurate_crosses":"accurate_crosses" if not historical else "raw_crosses","tackles_won":"tackles_won" if not historical else "mgr_tkw","clean_sheets":"clean_sheets",
+        "started":"started","position":"fantrax_position" if not historical else "actual_tactical_role","role":"tactical_role" if not historical else "actual_tactical_role","assists":"assists","accurate_crosses":"accurate_crosses" if not historical else "mgr_ac","tackles_won":"tackles_won" if not historical else "mgr_tkw","clean_sheets":"clean_sheets",
     }
     result=pd.DataFrame(index=own.index)
     for target,column in aliases.items():result[target]=_series(own,column)
@@ -32,19 +32,31 @@ def prepare_match_research_frame(source:pd.DataFrame,player_id:str,*,season:str)
         result["result"]=_num(own,"team_goals_for").astype("Int64").astype("string")+"–"+_num(own,"team_goals_against").astype("Int64").astype("string")
     else:
         result["appearance"]=_num(own,"started").fillna(0).gt(0)|_num(own,"fantrax_points").notna()|_num(own,"rating").notna();result["assist_source"]="WHOSCORED_OFFICIAL_ASSIST";result["ghost_source"]=np.where(_num(own,"ghost_points").notna(),"FANTRAX_HISTORICAL","MISSING");result["clean_sheet_source"]="MISSING";result["result"]=pd.NA
+        for field in ("xg","xa"):
+            result[field+"_provider"]=pd.Series("UNDERSTAT",index=own.index).where(_num(own,field).notna())
     result["season"]=season;result["appearance_type"]=np.where(_num(result,"started").gt(0),"Started",np.where(pd.Series(result["appearance"],index=result.index).fillna(False).astype(bool),"Sub",pd.NA))
+    for field in ("minutes_source","ghost_component_coverage","ghost_return_completeness","assist_semantics"):
+        result[field]=_series(own,field)
     result["venue"]=_series(result,"venue").astype("string").str.upper().replace({"HOME":"H","AWAY":"A"})
-    result["xgi"]=_num(result,"xg")+_num(result,"xa")
+    xgp=result.xg_provider.astype("string");xap=result.xa_provider.astype("string")
+    compatible=(xgp.notna()&xgp.eq(xap)&~xgp.isin(["MISSING","MIXED_METRICS"])).fillna(False)
+    result["xgi"]=(_num(result,"xg")+_num(result,"xa")).where(compatible)
     return result.sort_values(["period","date"],kind="stable").reset_index(drop=True)
 
 def match_research_summary(frame:pd.DataFrame)->dict:
-    starts=frame[_num(frame,"started").gt(0)&_num(frame,"fantasy_points").notna()]
-    points=_num(starts,"fantasy_points");ghost=_num(starts,"ghost_points");minutes=_num(starts,"minutes")
-    count=len(points);enough=count>=10
-    total=_num(frame,"fantasy_points").sum(min_count=1);ghost_total=_num(frame,"ghost_points").sum(min_count=1)
-    exact_ghost=_series(frame,"ghost_source").dropna().astype(str).str.contains("FANTRAX",case=False).all() and _series(frame,"ghost_source").notna().any()
-    dependency=(total-ghost_total)/total*100 if exact_ghost and pd.notna(total) and total!=0 and pd.notna(ghost_total) else np.nan
-    return {"starts":count,"fpts_per_start":points.mean(),"ghost_per_start":ghost.mean(),"fpts_per_90":_num(frame,"fantasy_points").sum(min_count=1)*90/_num(frame,"minutes").sum(min_count=1) if _num(frame,"minutes").sum(min_count=1)>0 else np.nan,"minutes_per_start":minutes.mean(),"median":points.median(),"floor":points.quantile(.10) if enough else np.nan,"ceiling":points.quantile(.90) if enough else np.nan,"std_dev":points.std(ddof=0) if count>=2 else np.nan,"return_dependency":dependency,"return_dependency_estimated":not exact_ghost}
+    from analytics.players.metric_engine import evaluate_player
+    from analytics.players.windows import WindowScope,WindowSpec
+    own=frame.rename(columns={"match_id":"canonical_match_id","period":"fantrax_period","fantasy_points":"fantrax_points","appearance":"appeared","ghost_source":"ghost_points_source"}).copy()
+    if "canonical_match_id" not in own:own["canonical_match_id"]=[f"observed:{i}" for i in own.index]
+    if "fantrax_period" not in own:own["fantrax_period"]=1
+    if "date" not in own:own["date"]=pd.NaT
+    scope=WindowScope(str(frame.season.iloc[0]) if "season" in frame and len(frame) else "unknown",WindowSpec("match",match_id="selected"),tuple(sorted(_num(own,"fantrax_period").dropna().astype(int).unique())),tuple(own.canonical_match_id),"Selected observed matches","match-analysis-selected")
+    metrics=evaluate_player(own,pd.DataFrame(columns=["period"]),scope,pd.DataFrame())
+    mapping={"starts":"starts","fpts_per_start":"fantasy_points_per_start","ghost_per_start":"ghost_points_per_start","fpts_per_90":"fantasy_points_per_90","minutes_per_start":"minutes_per_start","median":"median_fantasy_points_per_start","floor":"floor_p10","ceiling":"ceiling_p90","std_dev":"start_score_stddev","return_dependency":"return_dependency"}
+    out={key:metrics[field].value if metrics[field].value is not None else np.nan for key,field in mapping.items()}
+    out["starts"]=int(out["starts"]) if pd.notna(out["starts"]) else 0
+    out["return_dependency_estimated"]=metrics["return_dependency"].value is None
+    return out
 
 def production_distribution(frame:pd.DataFrame)->pd.DataFrame:
     points=_num(frame[_num(frame,"started").gt(0)],"fantasy_points").dropna();bins=[-np.inf,10,15,20,np.inf];labels=("<10","10–14.9","15–19.9","20+")
@@ -130,12 +142,12 @@ def prepare_gameweek_table(frame:pd.DataFrame,*,home_away:str="All",appearance:s
 
 
 def calculate_home_away_split(frame:pd.DataFrame,basis:str)->pd.DataFrame:
+    from analytics.players.metric_engine import rate_from_period_observations
     rows=[]
     for label,venue in (("Home","H"),("Away","A")):
-        own=frame[frame.get("venue",pd.Series(index=frame.index,dtype=object)).eq(venue)]; points=_num(own,"fantasy_points")
-        if basis=="Per Game": denominator=int((_num(own,"appearance").gt(0)|_num(own,"minutes").gt(0)).sum()); value=points.sum(min_count=1)/denominator if denominator else np.nan
-        elif basis=="Per Start": denominator=int(_num(own,"start").gt(0).sum()); value=points.sum(min_count=1)/denominator if denominator else np.nan
-        else: denominator=_num(own,"minutes").sum(min_count=1); value=points.sum(min_count=1)*90/denominator if pd.notna(denominator) and denominator>0 else np.nan
+        own=frame[frame.get("venue",pd.Series(index=frame.index,dtype=object)).eq(venue)]
+        metric=rate_from_period_observations(own,basis)
+        value=metric.value if metric.value is not None else np.nan;denominator=metric.denominator
         rows.append({"Venue":label,"Average":value,"Sample":denominator})
     return pd.DataFrame(rows)
 

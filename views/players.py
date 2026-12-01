@@ -27,13 +27,17 @@ from fantrax.live.current_state import ROSTER_STATUS_OPTIONS, filter_roster_stat
 from core.services.data_manager import DataManager
 from core.services.season_manager import SeasonManager
 from core.services.historical_advanced import get_historical_player_advanced,load_historical_advanced_frame
+from core.services.player_period_research import player_period_research
+from core.services.player_metrics import apply_metric_window,scope_advanced_data
+from core.services.player_research_ui import ResearchUI, FIELD_MAP, Metric
 from views.live_league_hub import _load
 
-LIVE_RATE_BASES=("Per Game","Per Start","Per 90")
+LIVE_RATE_BASES=("Per Game","Per Start","Per 90","Per GW")
 LIVE_RATE_FIELDS={
     "Per Game":("current_points_per_game","current_ghost_per_game","current_xgi_per_game","Pts / Game","Ghost / Game","xGI / Game"),
     "Per Start":("current_points_per_start","current_ghost_per_start","current_xgi_per_start","Pts / Start","Ghost / Start","xGI / Start"),
     "Per 90":("current_points_per_90","current_ghost_per_90","current_xgi_per_90","Pts / 90","Ghost / 90","xGI / 90"),
+    "Per GW":("current_points_per_gw","current_ghost_per_gw","__unsupported_xgi_per_gw","Pts / GW","Ghost / GW","xGI / GW unavailable"),
 }
 SORT_OPTIONS=("Points","Ghost","xGI","Minutes Outlook","Next 5 Fixture Ease","Projected Points")
 RADAR_METRICS={
@@ -89,6 +93,9 @@ def live_database_frame(frame:pd.DataFrame,rate_basis:str)->pd.DataFrame:
     result=pd.DataFrame(index=frame.index);result["Player"]=frame.get("player_name");result["Club"]=frame.get("premier_league_club");result["Position"]=frame.get("fantrax_position");result["Fantasy Manager / Available"]=frame.apply(ownership_text,axis=1);result["Ownership %"]=pd.to_numeric(frame.get("rostered_pct",pd.Series(pd.NA,index=frame.index)),errors="coerce")
     for label,field in (("FPts","current_fantasy_points"),("FPts/Game","current_points_per_game"),("FPts/Start","current_points_per_start"),("Ghost/Start","current_ghost_per_start"),("GP","current_appearances"),("Starts","current_starts"),("Minutes","current_minutes"),("Goals","current_goals"),("Assists","current_assists"),("KP","current_key_passes"),("TkW","current_tackles_won"),("Interceptions","current_interceptions"),("Aerial Wins","current_aerials_won"),("Accurate Crosses","current_accurate_crosses"),("Clean Sheets","current_clean_sheets"),("xG","current_xg"),("xA","current_xa"),("xG/90","current_xg_per_90"),("xA/90","current_xa_per_90")):
         result[label]=pd.to_numeric(frame.get(field,pd.Series(pd.NA,index=frame.index)),errors="coerce")
+    for label,field in (("FPts/90","current_points_per_90"),("Ghost/90","current_ghost_per_90"),("FPts/GW","current_points_per_gw"),("Ghost/GW","current_ghost_per_gw")):
+        result[label]=pd.to_numeric(frame.get(field,pd.Series(pd.NA,index=frame.index)),errors="coerce")
+    if "Research coverage" in frame:result["Research coverage"]=frame["Research coverage"]
     return result
 
 
@@ -207,7 +214,8 @@ def overlay_provider_matches(match_log:pd.DataFrame,provider:pd.DataFrame)->pd.D
         if chosen in out:out[metric]=pd.to_numeric(out[chosen],errors="coerce")
     out["xgot"]=pd.to_numeric(out.get("selected_xgot"),errors="coerce")
     out["xg_provider"]=out.get("selected_xg_provider");out["xa_provider"]=out.get("selected_xa_provider");out["xgot_provider"]=out.get("selected_xgot_provider")
-    out["xgi"]=pd.to_numeric(out.get("xg"),errors="coerce")+pd.to_numeric(out.get("xa"),errors="coerce")
+    same=out.xg_provider.eq(out.xa_provider)&out.xg_provider.notna()&~out.xg_provider.isin(["MISSING","MIXED_METRICS"])
+    out["xgi"]=(pd.to_numeric(out.get("xg"),errors="coerce")+pd.to_numeric(out.get("xa"),errors="coerce")).where(same)
     return out
 
 
@@ -216,6 +224,16 @@ def _open_player(click_key: str, ids: list[str]) -> None:
     if click and 0 <= int(click["row"]) < len(ids):
         st.session_state["live_player_id"]=ids[int(click["row"])]
         st.session_state["players_subview"]="Player Profile"
+
+
+def _remove_shared_selection(state,pid=None,label=None):
+    if pid is None:clear_compare(state);state["player_compare_selector"]=[]
+    else:
+        remove_compare(state,pid)
+        state["player_compare_selector"]=[value for value in state.get("player_compare_selector",[]) if value!=label]
+    preferences=dict(state.get("_player_research_preferences",{}))
+    preferences["player_compare_selector"]=state["player_compare_selector"]
+    state["_player_research_preferences"]=preferences
 
 
 def _metric_grid(ui: Any, row: pd.Series, metrics: tuple[tuple[str,str],...]) -> None:
@@ -229,28 +247,43 @@ def _safe_int(value:object)->int:
     return 0 if pd.isna(numeric) else int(numeric)
 
 
-def _advanced_history(ui:Any,row:pd.Series,supp:pd.DataFrame,profiles:pd.DataFrame,roles:pd.DataFrame,set_pieces:pd.DataFrame,players:pd.DataFrame=pd.DataFrame(),historical_row:pd.Series|None=None)->str|None:
-    fantrax_id=str(row.get("fantrax_player_id",""));matches=supp[supp.get("fantrax_player_id",pd.Series(index=supp.index,dtype=object)).astype(str).eq(fantrax_id)].copy()
+def _advanced_history(ui:Any,row:pd.Series,supp:pd.DataFrame,profiles:pd.DataFrame,roles:pd.DataFrame,set_pieces:pd.DataFrame,players:pd.DataFrame=pd.DataFrame(),historical_row:pd.Series|None=None,season:str="2627",research:ResearchUI|None=None)->str|None:
+    fantrax_id=str(row.get("fantrax_player_id",""));lookup_id=research.historical_id(fantrax_id) if research is not None and season=="2526" else fantrax_id;matches=supp[supp.get("fantrax_player_id",pd.Series(index=supp.index,dtype=object)).astype(str).eq(lookup_id)].copy()
     if matches.empty: ui.info("Validated advanced observations are unavailable for this player.");return None
     canonical=str(matches.canonical_player_id.iloc[0]);profile=profiles[profiles.canonical_player_id.astype(str).eq(canonical)]
-    current_observation=pd.to_datetime(matches.get('date'),errors='coerce').dt.year.max()>=2026
-    rate=ui.selectbox("Rate Basis",["Total","Per Start","Per 90"],index=0 if current_observation else 2,key=f"advanced_rate_{fantrax_id}_{'current' if current_observation else 'historical'}")
-    p=aggregate_advanced(matches);observed_positions=matches.get('ghost_scoring_position',pd.Series(index=matches.index,dtype=object)).dropna().astype(str);scoring_position=observed_positions.mode().iat[0] if len(observed_positions) else primary_position(row);season_label="2026/27 current" if current_observation else "2025/26 historical";section_header(ui,"Advanced Player Analytics",f"{season_label} · {rate} · {p.appearances:g} appearance(s), {p.starts:g} start(s), {'—' if pd.isna(p.minutes) else f'{p.minutes:g}'} minutes")
+    current_observation=season=="2627"
+    rate=ui.selectbox("Rate Basis",["Total","Per Start","Per 90"],index=2,key=f"advanced_rate_{fantrax_id}_{'current' if current_observation else 'historical'}")
+    p=aggregate_advanced(matches,season=season,expected_provider="UNDERSTAT");observed_positions=matches.get('ghost_scoring_position',pd.Series(index=matches.index,dtype=object)).dropna().astype(str);scoring_position=observed_positions.mode().iat[0] if len(observed_positions) else primary_position(row);season_label="2026/27 current" if current_observation else "2025/26 historical";section_header(ui,"Advanced Player Analytics",f"{season_label} · {rate} · {p.appearances:g} appearance(s), {p.starts:g} start(s), {'—' if pd.isna(p.minutes) else f'{p.minutes:g}'} minutes")
+    if research is not None:
+        fields={field for values in METRIC_GROUPS.values() for label,field in values}|{"fantrax_points","ghost_points"}
+        for field in fields:
+            canonical_field="fantasy_points" if field=="fantrax_points" else field
+            for basis in ("Total","Per Start","Per 90"):
+                evidence=research.evidence(fantrax_id,Metric(canonical_field,basis),historical=not current_observation) if canonical_field not in {"rating","pass_completion_pct","cross_success_pct","dribble_success_pct","aerial_win_pct","xg_per_shot","sot_rate"} else None
+                if evidence:
+                    p.attrs["metric_results"][(field,basis)]=evidence.result
+                    if basis=="Total":p[field]=evidence.result.value
+        ui.caption("Shared summary metrics use the selected window/provider policy. Native event components and source-specific ratios retain their explicitly observed subsets; manager/role filters below do not change these summaries.")
     production=ui.columns(4);shown=lambda value:"—" if pd.isna(value) else f"{value:,.2f}"
     basis_suffix={"Total":"","Per Start":" / Start","Per 90":" / 90"}[rate]
     for card,(label,field) in zip(production,(("FPts","fantrax_points"),("Ghost","ghost_points"),("Return Points","return_points"),("Rating","rating"))):
-        raw=return_points(p,scoring_position) if field=="return_points" else p.get(field)
-        value=raw if field=="rating" or rate=="Total" else (raw/p.starts if rate=="Per Start" and p.starts else raw*90/p.minutes if rate=="Per 90" and pd.notna(p.minutes) and p.minutes>0 else pd.NA);card.metric(label+(basis_suffix if field!="rating" else ""),shown(value))
+        if field=="return_points":
+            units=p.attrs.get("native_scoring_units",matches)
+            if rate=="Per Start":units=units[units.started.fillna(False).astype(bool)]
+            scoped=aggregate_advanced(units,season=season);raw=return_points(scoped,scoring_position,season=season)
+            value=raw if rate=="Total" else raw/scoped.starts if rate=="Per Start" and scoped.starts else raw*90/scoped.minutes if rate=="Per 90" and pd.notna(scoped.minutes) and scoped.minutes>0 else pd.NA
+        else:value=metric_value(p,field,rate)
+        card.metric(label+(basis_suffix if field!="rating" else ""),shown(value))
     underlying=ui.columns(4)
     for card,(label,field) in zip(underlying,(("xG","xg"),("xA","xa"),("Key Passes","key_passes"),("Successful Dribbles","successful_dribbles"))):card.metric(label+basis_suffix,shown(metric_value(p,field,rate)))
     role=roles[roles.canonical_player_id.astype(str).eq(canonical)].sort_values(["manager_name","role_rank"])
     if not role.empty:
-        section_header(ui,"Tactical Role","Observed starts and share; Fantrax eligibility remains separate.")
+        section_header(ui,"Tactical Role","Full-season role context; Fantrax eligibility remains separate.")
         managers=sorted(role.manager_name.dropna().astype(str).unique());manager=ui.selectbox("Manager Context",["All",*managers],key=f"advanced_manager_{fantrax_id}") if len(managers)>1 else "All"
         chart=role_share_frame(role,manager)
         if not chart.empty:ui.bar_chart(chart.set_index("Observed Role")[["Starts"]],horizontal=True)
         ui.dataframe(role.rename(columns={"manager_name":"Manager","formation":"Formation","actual_tactical_role":"Observed Role","role_starts":"Starts","role_share":"Manager Share"})[["Manager","Formation","Observed Role","Starts","Manager Share"]],hide_index=True,use_container_width=True)
-    section_header(ui,"Statistical Components",f"All compatible groups use the shared {rate} denominator; percentages and rating remain fixed.")
+    section_header(ui,"Statistical Components",f"{rate} · percentages and ratios remain fixed. Shared expected fields use the selected named model; source-specific event ratios retain their native sample. Partial rates describe their covered sample.")
     group_columns=ui.columns(2)
     for index,group in enumerate(METRIC_GROUPS):
         with group_columns[index%2]:
@@ -258,7 +291,7 @@ def _advanced_history(ui:Any,row:pd.Series,supp:pd.DataFrame,profiles:pd.DataFra
             if not values.empty:ui.dataframe(values[["Metric","Value"]],hide_index=True,use_container_width=True)
     pieces=set_pieces[set_pieces.canonical_player_id.astype(str).eq(canonical)&set_pieces.window.eq("SEASON")].sort_values(["set_piece_type","rank"])
     if not pieces.empty:
-        section_header(ui,"Set-Piece Role","Observed hierarchy with attempt, share, and sample evidence.")
+        section_header(ui,"Set-Piece Role","Full-season context: observed hierarchy, attempts, share, and sample.")
         ui.dataframe(pieces.rename(columns={"set_piece_type":"Type","rank":"Rank","attempts":"Attempts","player_share":"Share","sample_size":"Club Sample"})[["Type","Rank","Attempts","Share","Club Sample"]],hide_index=True,use_container_width=True)
     if current_observation:
         section_header(ui,"Fantasy Component Analysis","Official FPts remains authoritative; known components use the centralized 2026/27 scoring configuration.")
@@ -266,16 +299,25 @@ def _advanced_history(ui:Any,row:pd.Series,supp:pd.DataFrame,profiles:pd.DataFra
         if not contributions.empty:ui.dataframe(contributions[["Component","Stat","Scoring Weight","Fantasy Contribution","Source"]],hide_index=True,use_container_width=True)
         reconcile_cards=ui.columns(3)
         for card,(label,value) in zip(reconcile_cards,(("Observed FPts",recon["official_fpts"]),("Known Components",recon["known_component_contribution"]),("Unreconciled Difference",recon["unreconciled_difference"]))):card.metric(label,shown(value))
-        ui.caption(f"Fantrax scoring position: {scoring_position} · eligibility: {row.get('fantrax_position','—')} · observed tactical role is not used as a scoring-position substitute.")
+        ui.caption(f"Scoring-position context: {scoring_position} (fallback where unobserved) · eligibility: {row.get('fantrax_position','—')} · observed tactical role is not used as a scoring-position substitute.")
     if not players.empty and current_observation:
         metrics=(("FPts / Start","current_points_per_start"),("Ghost / Start","current_ghost_per_start"),("KP / Start","current_key_passes_per_start"),("xG / 90","current_xg_per_90"),("xA / 90","current_xa_per_90"),("CoS / Start","current_successful_dribbles_per_start"))
-        context=positional_context(players,fantrax_id,row.get("fantrax_position"),metrics)
-        if not context.empty:section_header(ui,"Positional / League Context","Deterministic primary Fantrax position cohort; current sample shown above.");ui.dataframe(context,hide_index=True,use_container_width=True)
+        context=positional_context(players,fantrax_id,row.get("fantrax_position"),metrics) if research is None else pd.DataFrame([{"Metric":r["metric"],"Basis":r["rate_basis"],"Value":r["value"],"Position":r["comparison_position"],"Position Average":r["position_average"],"Percentile":r["percentile"],"Rank":r["competition_rank"],"Eligible Peers":r["eligible_peer_count"],"Source":r["provider"],"Coverage":"; ".join(r["suppression_reasons"])} for r in research.rows(fantrax_id,[FIELD_MAP[field] for label,field in metrics])])
+        if not context.empty:section_header(ui,"Positional / League Context","Shared Fantrax position cohorts; at least 20 eligible peers for percentiles.");ui.dataframe(context,hide_index=True,use_container_width=True)
     if historical_row is not None and current_observation:
-        comparison=current_historical_comparison(row,historical_row,(("FPts / Start","current_points_per_start","historical_points_per_start"),("Ghost / Start","current_ghost_per_start","historical_ghost_per_start"),("xG / 90","current_xg_per_90","historical_xg_per_90"),("xA / 90","current_xa_per_90","historical_xa_per_90")))
-        section_header(ui,"Current vs Historical","Absolute differences only; missing historical /90 remains missing.");ui.dataframe(comparison,hide_index=True,use_container_width=True)
+        fields=(("FPts / Start","current_points_per_start","historical_points_per_start"),("Ghost / Start","current_ghost_per_start","historical_ghost_per_start"),("xG / 90","current_xg_per_90","historical_xg_per_90"),("xA / 90","current_xa_per_90","historical_xa_per_90"))
+        comparison=research.historical_table(fantrax_id,fields) if research else current_historical_comparison(row,historical_row,fields)
+        section_header(ui,"Current vs Historical","Separate populations; raw differences require proven definition/model compatibility.");ui.dataframe(comparison,hide_index=True,use_container_width=True)
     with ui.expander("Metric provenance and semantics"):
         provenance=pd.DataFrame([{"Metric":label,"Canonical Field":field,"Source":"Fantrax > validated provider observation > source-specific observation > missing","Semantics":"Rate-compatible" if field not in {"rating","pass_completion_pct","cross_success_pct","dribble_success_pct","aerial_win_pct"} else "Fixed / not rate-transformed"} for group in METRIC_GROUPS.values() for label,field in group])
+        # Enrich the existing provenance table; no additional visual surface.
+        prepared=p.attrs.get("metric_results",{})
+        for index,entry in provenance.iterrows():
+            field=entry["Canonical Field"];metric=prepared.get((field,rate))
+            if metric is not None:
+                provenance.loc[index,"Source"]=f"{metric.source} · {metric.observed_observations}/{metric.expected_observations} covered · {metric.exactness}"
+                fixed=field in {"rating","pass_completion_pct","cross_success_pct","dribble_success_pct","aerial_win_pct","xg_per_shot","sot_rate"}
+                provenance.loc[index,"Semantics"]=f"{'Fixed' if fixed else rate} · {metric.status} · {metric.reason}"
         ui.dataframe(provenance.drop_duplicates(),hide_index=True,use_container_width=True)
     return canonical
 
@@ -318,23 +360,30 @@ def _pitch_detail(ui:Any,shown:pd.DataFrame,matches:pd.DataFrame,layer:str="Acti
 
 def _profile_controls(ui: Any, *, prefix: str, default_mode: str = "Projection") -> tuple[str,str,str,tuple[str,...]]:
     controls=ui.columns(3)
+    state=getattr(ui,"session_state",st.session_state)
+    if state.get(f"{prefix}_basis") not in {None,"Position"}:state[f"{prefix}_basis"]="Position"
     display_modes=("Projection","2025/26 Historical","Current Season","Draft Profile","Custom")
     display_default="2025/26 Historical" if default_mode=="Historical" else default_mode
     chosen_mode=controls[0].selectbox("Mode",display_modes,index=display_modes.index(display_default),key=f"{prefix}_mode")
     mode="Historical" if chosen_mode=="2025/26 Historical" else chosen_mode
     rate=controls[1].selectbox("Rate Basis",LIVE_RATE_BASES,index=1,key=f"{prefix}_rate")
-    basis=controls[2].selectbox("Percentile Basis",PERCENTILE_BASES,key=f"{prefix}_basis")
+    basis=controls[2].selectbox("Percentile Basis",("Position",),key=f"{prefix}_basis",help="Approved research percentiles use Fantrax position cohorts; league/context ranks retain separate definitions.")
     allowed=metrics_for_mode(mode)
     defaults=tuple(key for key in MODE_DEFAULTS[mode] if key in allowed)
     labels={CATALOG[key].label:key for key in allowed}
+    metric_widget=f"{prefix}_metrics"
+    if metric_widget in state and any(label not in labels for label in state[metric_widget]):del state[metric_widget]
     selected_labels=ui.multiselect("Edit Metrics (3–8)",list(labels),default=[CATALOG[key].label for key in defaults if key in CATALOG],max_selections=8,key=f"{prefix}_metrics")
     keys=tuple(labels[label] for label in selected_labels)
     if len(keys)<3: ui.warning("Choose at least three metrics to draw the comparison radar.")
     return mode,rate,basis,keys
 
 
-def _dynamic_profile(ui:Any, frame:pd.DataFrame, players:pd.DataFrame, current_weekly:pd.DataFrame, historical_weekly:pd.DataFrame, *, prefix:str, default_mode:str="Projection") -> None:
+def _dynamic_profile(ui:Any, frame:pd.DataFrame, players:pd.DataFrame, current_weekly:pd.DataFrame, historical_weekly:pd.DataFrame, *, prefix:str, default_mode:str="Projection",research:ResearchUI|None=None) -> None:
     mode,rate,basis,keys=_profile_controls(ui,prefix=prefix,default_mode=default_mode)
+    if research is not None:
+        _shared_comparison(ui,players,mode,rate,keys,research,current_weekly,historical_weekly,prefix,frame)
+        return
     cards=comparison_cards(players,mode,rate,current_weekly,historical_weekly)
     ui.markdown(COMPARE_CARD_CSS,unsafe_allow_html=True)
     for column,card in zip(ui.columns(len(cards)),cards): column.markdown(comparison_card_html(card),unsafe_allow_html=True)
@@ -351,6 +400,70 @@ def _dynamic_profile(ui:Any, frame:pd.DataFrame, players:pd.DataFrame, current_w
         ui.dataframe(comparison_table_styler(exact,directions),hide_index=True,use_container_width=True)
     if any(metric["low_peers"] for record in records for metric in record["metrics"]): ui.warning("One or more positional peer groups contain fewer than five valid players; interpret percentiles cautiously.")
     ui.caption(f"{basis} percentiles · {rate} basis · presentation-derived from registered live player analytics. Missing values are not plotted as zero.")
+
+
+def _shared_comparison_axes(keys,rate):
+    axes=[]
+    replacements={"current_fantasy_points":"current_points_per_gw","current_ghost_points":"current_ghost_per_gw","historical_fantasy_points":"historical_points_per_gw","historical_ghost_points":"historical_ghost_per_gw"}
+    for key in keys:
+        metric=CATALOG[key];label=metric.label_for(rate);field=metric.field_for(rate)
+        if rate=="Per GW" and field in replacements and "Natural" not in metric.fields:label+=" / GW";field=replacements[field]
+        elif rate not in metric.fields and "Natural" not in metric.fields:label+=" (Total)"
+        axes.append((label,field))
+    return axes
+
+
+def _shared_comparison(ui,players,mode,rate,keys,research,current_weekly,historical_weekly,prefix,frame):
+    historical=mode=="Historical"
+    players=research.overlay(players,historical=historical)
+    cards=comparison_cards(players,mode,rate,current_weekly,historical_weekly)
+    ui.markdown(COMPARE_CARD_CSS,unsafe_allow_html=True)
+    for column,card in zip(ui.columns(len(cards)),cards):column.markdown(comparison_card_html(card),unsafe_allow_html=True)
+    axes=_shared_comparison_axes(keys,rate)
+    records=research.records(players,axes,historical=historical)
+    if 3<=len(keys)<=8 and any(field not in FIELD_MAP for label,field in axes):
+        legacy=radar_records(frame,players,keys,rate,"League")
+        for record,context_record in zip(records,legacy):
+            for index,(label,field) in enumerate(axes):
+                if field not in FIELD_MAP:
+                    item=dict(context_record["metrics"][index]);item["label"]+=" (context)"
+                    item["source"]="Legacy full-current-pool context benchmark · "+item["source"]
+                    if item["peer_count"]<20:item["percentile"]=None;item["rank"]=None
+                    record["metrics"][index]=item
+    figure=build_player_radar(shared_radar_records(records),minimum_metrics=3)
+    prefix_field="historical" if historical else "current"
+    definitions=[("Window FPts",f"{prefix_field}_fantasy_points")]
+    for stem in ("points","ghost"):
+        definitions.extend((f"{stem.title()} / {label}",f"{prefix_field}_{stem}_{suffix}") for label,suffix in (("App","per_game"),("Start","per_start"),("90","per_90"),("GW","per_gw")))
+    definitions.extend([(label,field) for label,field in axes if field in FIELD_MAP])
+    definitions=list(dict.fromkeys(definitions))
+    metric_defs=tuple(dict.fromkeys(FIELD_MAP[field] for _,field in definitions))
+    service=research.selected_service(metric_defs,historical=historical)
+    ids=[research.historical_id(str(pid)) if historical else str(pid) for pid in players.fantrax_player_id]
+    known=[pid for pid in ids if pid in service.identities]
+    rows=service.compare(known)["rows"] if len(known)>=2 else [r for pid in known for r in service.inspect(pid)]
+    lookup={(r["player_id"],r["metric"],r["rate_basis"]):r for r in rows}
+    exact=[]
+    for label,field in definitions:
+        metric=FIELD_MAP[field];entry={"Stat":label}
+        for pid,(_,player) in zip(ids,players.iterrows()):
+            r=lookup.get((pid,metric.field,metric.basis));entry[str(player.player_name)]=r["value"] if r else None
+        exact.append(entry)
+    # Unapproved projection/context metrics remain raw and retain their own
+    # definitions; there is no fabricated shared-engine percentile or winner.
+    for label,field in axes:
+        if field not in FIELD_MAP:exact.append({"Stat":label+" (context)",**{str(p.player_name):p.get(field) for _,p in players.iterrows()}})
+    radar_column,table_column=ui.columns([3,2])
+    with radar_column:
+        if figure is None:ui.info("Fewer than three common qualified axes; raw observations remain in the table.")
+        else:ui.plotly_chart(figure,use_container_width=True,key=f"{prefix}_radar")
+    with table_column:
+        section_header(ui,"Exact Comparison","Shared definitions; unavailable values remain missing.")
+        table=pd.DataFrame(exact);numeric=[c for c in table if c!="Stat"]
+        ui.dataframe(table.style.format({c:lambda v:"—" if pd.isna(v) else f"{float(v):,.2f}" for c in numeric}),hide_index=True,use_container_width=True)
+    ui.caption(f"{service.population.scope_label} · Fantrax position cohorts · provider policy: {service.population.query.provider_policy} · at least 20 eligible peers and metric-specific samples required. Home/Away cards use observed venue subsets. Projection/context axes retain their separate legacy full-current-pool benchmark; they are labeled context, not shared research percentiles.")
+    with ui.expander("Comparison coverage and samples"):
+        ui.dataframe(pd.DataFrame([{"Player":r["player_name"],"Metric":r["metric"],"Basis":r["rate_basis"],"Position":r["comparison_position"],"Provider":r["provider"],"Denominator":r["metric_result"]["denominator"] if r["metric_result"] else None,"Covered":f"{r['metric_result']['observed_observations']}/{r['metric_result']['expected_observations']}" if r["metric_result"] else "Unavailable","Quality":r["metric_result"]["exactness"] if r["metric_result"] else "Unavailable","Peers":r["eligible_peer_count"],"Percentile":r["percentile"],"Rank":r["competition_rank"],"Reason":"; ".join(r["suppression_reasons"])} for r in rows]),hide_index=True,use_container_width=True)
 
 
 def _profile(ui: Any, row: pd.Series, events: pd.DataFrame, history: pd.DataFrame, frame:pd.DataFrame|None=None) -> None:
@@ -467,13 +580,19 @@ def _performance_match_analysis_legacy(ui:Any,row:pd.Series,basis:str,current_we
     ui.caption("Rows are aggregated at the Fantrax scoring-period level. Opponent and H/A come from the registered Fantrax opponent field; FDR remains blank where no registered player-week value exists.")
 
 
-def _performance_match_analysis(ui:Any,row:pd.Series,basis:str,current_matches:pd.DataFrame,historical_matches:pd.DataFrame)->None:
+def _performance_match_analysis(ui:Any,row:pd.Series,basis:str,current_matches:pd.DataFrame,historical_matches:pd.DataFrame,research:ResearchUI|None=None)->None:
     player_id=str(row.get("fantrax_player_id",""));historical_value=row.get("historical_fantrax_player_id");historical_id=str(historical_value) if pd.notna(historical_value) and str(historical_value).strip() else player_id
     current=prepare_match_research_frame(current_matches,player_id,season="2026/27");historical=prepare_match_research_frame(historical_matches,historical_id,season="2025/26")
     available=[label for label,data in (("2026/27 Current",current),("2025/26 Historical",historical)) if not data.empty]
     if not available:ui.info("No observed current or finalized historical matches are available for this player.");return
     season=ui.selectbox("Match Analysis Season",available,index=0 if "2026/27 Current" in available else available.index("2025/26 Historical"),key=f"match_season_{stable_player_id(row)}");selected=current if season.startswith("2026/27") else historical
     summary=match_research_summary(selected);show=lambda value,digits=1:"—" if pd.isna(value) else f"{value:,.{digits}f}"
+    if research is not None:
+        mapping={"starts":("starts","Natural"),"fpts_per_start":("fantasy_points","Per Start"),"ghost_per_start":("ghost_points","Per Start"),"fpts_per_90":("fantasy_points","Per 90"),"minutes_per_start":("minutes_per_start","Natural"),"median":("median_fantasy_points_per_start","Natural"),"floor":("floor_p10","Natural"),"ceiling":("ceiling_p90","Natural"),"std_dev":("start_score_stddev","Natural"),"return_dependency":("return_dependency","Natural")}
+        for key,(field,rate) in mapping.items():
+            evidence=research.evidence(player_id,Metric(field,rate),historical=season.startswith("2025"))
+            summary[key]=evidence.result.value if evidence and evidence.result.value is not None else float("nan")
+        ui.caption("Summary uses the shared selected window (historical: frozen full season); charts and table show individually observed matches. Table filters below do not change summary metrics.")
     primary=ui.columns(4)
     for column,(label,key,help_text) in zip(primary,(("FPts / Start","fpts_per_start","Observed Fantrax points among starts."),("Ghost / Start","ghost_per_start","Exact Fantrax Ghost where available; partial derivations retain provenance."),("FPts / 90","fpts_per_90","Uses observed match minutes only."),("Min / Start","minutes_per_start","Mean observed minutes among starts."))):column.metric(label,show(summary[key]),help=help_text)
     secondary=ui.columns(5);dependency="—" if pd.isna(summary["return_dependency"]) else f"{summary['return_dependency']:.0f}%"
@@ -569,111 +688,183 @@ def _compact_profile_legacy(ui: Any, row: pd.Series, events: pd.DataFrame, histo
             if not changed.empty: ui.dataframe(changed,use_container_width=True,hide_index=True)
 
 
-def _compact_profile(ui: Any,row:pd.Series,events:pd.DataFrame,history:pd.DataFrame,frame:pd.DataFrame,weekly:pd.DataFrame,historical_weekly:pd.DataFrame,supplemental:pd.DataFrame=pd.DataFrame(),advanced_profiles:pd.DataFrame=pd.DataFrame(),role_usage:pd.DataFrame=pd.DataFrame(),set_pieces:pd.DataFrame=pd.DataFrame(),event_data:pd.DataFrame=pd.DataFrame(),advanced_season:str="2026/27 Current",match_log:pd.DataFrame=pd.DataFrame(),fixtures:pd.DataFrame=pd.DataFrame(),data_manager:DataManager|None=None,historical_match_log:pd.DataFrame=pd.DataFrame())->None:
-    """Draft-Academical-style, fixed current-season research hierarchy."""
-    player_id=stable_player_id(row);fantrax_id=str(row.get("fantrax_player_id",""));owner=ownership_text(row);status=owner if owner.startswith("Available") else "Unknown" if owner=="Ownership unknown" else "Rostered"
-    ui.markdown(f'<div class="player-identity"><div><div class="ft-eyebrow">2026/27 Player Research</div><div class="player-name">{row.get("player_name","Player")}</div><div class="player-club">{row.get("premier_league_club","")} · <span class="ft-badge ft-badge-accent">{row.get("fantrax_position","")}</span></div></div><div class="player-owner"><span>{status}</span><b>{owner}</b></div></div>',unsafe_allow_html=True)
-    kpis=overview_kpis(row);primary=ui.columns(6)
-    for column,item in zip(primary,kpis[:6]):
-        column.metric(item["label"],format_overview_value(item["key"],item["value"]),help="Fantrax" if "ghost" not in item["key"] else "Fantrax when observed; otherwise a provenance-retaining partial derived estimate.")
-    secondary=ui.columns(2)
-    for column,item in zip(secondary,kpis[6:]):
-        metric="xg" if "xg" in item["key"] else "xa";provider=row.get(f"{metric}_provider","MISSING")
-        column.metric(item["label"],format_overview_value(item["key"],item["value"]),help=f"Current-season {provider} consistent-provider aggregate; historical values never fill this card.")
-    ui.caption(f"Advanced season source Â· xG: {row.get('xg_provider','MISSING')} ({_safe_int(row.get('xg_observations'))} observations) Â· xA: {row.get('xa_provider','MISSING')} ({_safe_int(row.get('xa_observations'))} observations). Provider models remain separate.")
-    candidates=supplemental[supplemental.get("fantrax_player_id",pd.Series(index=supplemental.index,dtype=object)).astype(str).eq(fantrax_id)]
-    canonical=None if candidates.empty else str(candidates.canonical_player_id.iloc[0])
-    pieces=set_pieces[set_pieces.get("canonical_player_id",pd.Series(index=set_pieces.index,dtype=object)).astype(str).eq(str(canonical))&set_pieces.get("window",pd.Series(index=set_pieces.index,dtype=object)).eq("SEASON")].copy() if canonical else pd.DataFrame()
-    if not pieces.empty:
-        labels=set_piece_chips(pieces);ui.markdown('<div class="chip-row">'+''.join(f'<span class="research-chip">{label}</span>' for label in labels[:6])+'</div>',unsafe_allow_html=True)
-    tabs=ui.tabs(["Overview","Match Analysis","Role & Tactical","Advanced"])
+@st.fragment
+def _compact_profile(ui: Any,row:pd.Series,events:pd.DataFrame,history:pd.DataFrame,frame:pd.DataFrame,weekly:pd.DataFrame,historical_weekly:pd.DataFrame,supplemental:pd.DataFrame=pd.DataFrame(),advanced_profiles:pd.DataFrame=pd.DataFrame(),role_usage:pd.DataFrame=pd.DataFrame(),set_pieces:pd.DataFrame=pd.DataFrame(),event_data:pd.DataFrame=pd.DataFrame(),advanced_season:str="2026/27 Current",match_log:pd.DataFrame=pd.DataFrame(),fixtures:pd.DataFrame=pd.DataFrame(),data_manager:DataManager|None=None,historical_match_log:pd.DataFrame=pd.DataFrame(),research:ResearchUI|None=None,ownership_context:dict|None=None,trends_only:bool=False)->None:
+    """Quick assessment with explicitly lazy research sections."""
+    from html import escape
+    from components.player_overview import CSS, cards_html, recent_html, fixtures_html, radar_display_records, number, axis_evidence, missing_axis_reason
+    player_id=stable_player_id(row);fantrax_id=str(row.get("fantrax_player_id",""));owner=ownership_text(row)
+    status=owner if owner.startswith("Available") else "Unknown" if owner=="Ownership unknown" else "Rostered"
+    ui.markdown(CSS,unsafe_allow_html=True)
+    ui.markdown(f'<div class="player-identity"><div><div class="ft-eyebrow">2026/27 · {escape(research.service.population.scope_label if research and not trends_only else "Player Research")}</div><div class="player-name">{escape(str(row.get("player_name","Player")))}</div><div class="player-club">{escape(str(row.get("premier_league_club","")))} · <span class="ft-badge ft-badge-accent">{escape(str(row.get("fantrax_position","")))}</span></div></div><div class="player-owner"><span>{escape(status)}</span><b>{escape(owner)}</b></div></div>',unsafe_allow_html=True)
+    if ownership_context is not None:
+        freshness=ownership_context.get('freshness_state')
+        notice='Ownership live' if ownership_context.get('healthy') and freshness!='stale' else 'Ownership snapshot stale · Live availability unavailable' if freshness=='stale' else 'Ownership freshness unverified · Live availability unavailable'
+        ui.caption(notice,help=freshness_caption(ownership_context))
     ownlog=match_log[match_log.get("fantrax_player_id",pd.Series(index=match_log.index,dtype=object)).astype(str).eq(fantrax_id)].copy()
-    with tabs[0]:
-        availability=historical_profile_availability(row)
-        has_history=any(section["available"] for section in availability.values())
-        historical=ui.toggle("Compare to 2025/26",value=False,disabled=not has_history,key=f"overview_history_{player_id}",help="Historical profiles use best-available Fantrax, WhoScored, and Understat observations.")
-        if not has_history:ui.caption("No defensible 2025/26 Premier League profile is available for this player.")
-        profile_columns=ui.columns(4)
-        for column,(title,axes) in zip(profile_columns[:3],(("Fantasy Profile",FANTASY_AXES),("Attacking Profile",ATTACKING_AXES),("Defensive Profile",DEFENSIVE_AXES))):
-            records,cohort=fixed_radar_records(frame,row,axes,historical);figure=build_player_radar(records,minimum_metrics=3,simple_hover=True)
-            with column:
-                ui.markdown(f'<div class="profile-card-title">{title}</div><div class="profile-card-copy">Percentile among Fantrax-eligible {cohort}</div>',unsafe_allow_html=True)
-                if figure is None:ui.info("Insufficient observed metrics for this profile.")
-                else:ui.plotly_chart(figure,use_container_width=True,key=f"{title.lower().replace(' ','_')}_{player_id}_{historical}")
-                starts=pd.to_numeric(row.get("current_starts"),errors="coerce");ui.caption(f"Current sample · {int(starts) if pd.notna(starts) else 0} start(s)")
-        with profile_columns[3]:
-            ui.markdown('<div class="profile-card-title">Season Trend</div><div class="profile-card-copy">Current Fantrax observations</div>',unsafe_allow_html=True)
+    canonical=str(ownlog.canonical_player_id.iloc[0]) if not ownlog.empty and "canonical_player_id" in ownlog else None
+    def load_current(include_pitch):
+        nonlocal supplemental,advanced_profiles,role_usage,set_pieces,event_data,canonical
+        if data_manager is not None:
+            advanced=scope_advanced_data(get_historical_player_advanced(data_manager,fantrax_id,season="2627",ui=ui,include_pitch=include_pitch),match_log)
+            supplemental,advanced_profiles,role_usage,set_pieces,event_data=(advanced[k] for k in ("supplemental","profile","roles","set_pieces","pitch"))
+            if not supplemental.empty:canonical=str(supplemental.canonical_player_id.iloc[0])
+    tabs=ui.tabs(["Overview","Match Analysis","Role & Tactical","Advanced","Performance & Trends"],key="profile_section",on_change="rerun")
+    if trends_only and not tabs[4].open:
+        ui.info("A supplemental input is missing. Performance & Trends remains available.")
+    if tabs[0].open and not trends_only:
+      with tabs[0]:
+        if research is None:
+            ui.info("Shared Overview records are unavailable.")
+            return
+        scoring=research.overview_scoring(fantrax_id)
+        acquired=scoring['latest_acquired']
+        scoring_notice=f"Fantasy scoring acquired through GW{acquired}" if acquired is not None else 'Fantasy scoring not acquired'
+        if scoring['pending_periods']:scoring_notice+=' · '+', '.join(f'GW{p}' for p in scoring['pending_periods'])+' pending'
+        ui.caption(scoring_notice,help='Scoring acquisition is separate from period completion, finalization, player eligibility and ownership freshness.')
+        ui.markdown(cards_html(research.overview_cards(fantrax_id),scoring),unsafe_allow_html=True)
+        recent_heading,recent_control=ui.columns([2,1])
+        recent_heading.markdown('**Recent fantasy production**')
+        recent_n=recent_control.segmented_control("Completed gameweeks",[5,10],default=5,key="overview_recent_horizon",format_func=lambda n:f"{n} GWs",selection_mode="single") or 5
+        ui.markdown(recent_html(research.recent_tiles(fantrax_id,n=recent_n)),unsafe_allow_html=True)
+        ui.caption("Official completed Fantrax periods · independent of the selected statistical window · scores counted once in double gameweeks.")
+        mode=ui.segmented_control("Radar comparison",["Position","League","Last Season"],default="Position",key="overview_radar_mode",selection_mode="single") or "Position"
+        cohort="Overall · deduplicated players" if mode=="League" else research.position or research.service.identities[fantrax_id].default_position
+        ui.caption(f"{cohort} · Attacking and Defensive: Per Start · Start % / Appearances has no directional percentile.")
+        charts=research.overview_radars(fantrax_id,mode)
+        for column,chart in zip(ui.columns(3),charts):
+          with column:
+            ui.markdown(f'**{chart["chart"]} Profile**')
+            records=radar_display_records(chart,fantrax_id,str(row.get("player_name","Player")))
+            figure=build_player_radar(records,minimum_metrics=3,simple_hover=True,overview=True)
+            if figure is None:
+              with ui.container(height=330,border=False):
+                qualified=sum(a['current_percentile'] is not None for a in chart['axes'])
+                ui.info(f"{chart['chart']} profile unavailable: only {qualified} of {len(chart['axes'])} axes qualify.")
+                for axis in chart['axes']:
+                    if axis['current_percentile'] is not None:ui.caption(f"{axis['axis']}: {number(axis['current_value'])} · Qualified")
+                    else:
+                        ui.caption(f"{axis['axis']}: {missing_axis_reason(axis)}")
+            else:ui.plotly_chart(figure,use_container_width=True,key=f'overview_radar_{chart["chart"]}')
+        # A separate row keeps evidence controls aligned when a chart is absent.
+        for column,chart in zip(ui.columns(3),charts):
+          with column:
+            with ui.expander("Axis values and evidence"):
+                ui.dataframe(pd.DataFrame(axis_evidence(chart)),hide_index=True,use_container_width=True)
+                if mode=="Last Season":
+                    compatible=[{"Axis":a["axis"],"Current":a["current_value"],"2025/26":a["historical_value"]} for a in chart["axes"] if a["compatibility"]["compatible"]]
+                    if compatible:ui.dataframe(pd.DataFrame(compatible),hide_index=True,use_container_width=True)
+                    if not chart['overlay_eligible']:ui.caption(chart['overlay_reason']+'. No historical polygon published.')
+        ui.markdown('**Upcoming fixtures · 2026/27 current club**')
+        fixture_n=ui.segmented_control("Fixture horizon",[5,8,10],default=5,key="overview_fixture_horizon",format_func=lambda n:f"{n} GWs",selection_mode="single") or 5
+        fixture_record=research.fixture_tiles(fantrax_id,n=fixture_n)
+        ui.markdown(fixtures_html(fixture_record),unsafe_allow_html=True)
+        ui.caption("Green: favorable · Amber: neutral · Red: difficult · Gray: unknown. Difficulty = 100 − (50% team win probability + 50% inverse opponent rating). Hover for confidence and schedule provenance.")
+        if fixture_record.get("unresolved_fixtures"):ui.caption("Unresolved fixtures are excluded from confirmed gameweek attribution; inspect schedule evidence.")
+        gameweeks=ui.expander("Full gameweek statistics",key="overview_gameweek_details",on_change="rerun")
+        if gameweeks.open:
+          with gameweeks:
+            gameweek=overview_gameweek_table(match_log,fantrax_id,fixtures).rename(columns={"FPts":"Pts","Start":"GS","Minutes":"Min","Goals":"G","Assists":"A","Accurate Crosses":"AC","Successful Dribbles":"CoS","Tackles Won":"TkW","Interceptions":"Int","Clearances":"CLR","Aerial Wins":"AER","Clean Sheets":"CS"})
+            ui.dataframe(gameweek,hide_index=True,use_container_width=True,column_config={"CoS":ui.column_config.NumberColumn("CoS",help="Successful Dribbles")})
+        with ui.expander("Season Trend"):
             if ownlog.empty:ui.info("No current appearance observation.")
             else:
-                recent=ownlog.sort_values(["fantrax_period","date"]).tail(5)
+                recent=weekly[weekly.fantrax_player_id.astype(str).eq(fantrax_id)].sort_values("period").tail(5)
                 def trend_score(gameweek:object,points:object)->str:
                     gw=pd.to_numeric(gameweek,errors="coerce");score=pd.to_numeric(points,errors="coerce")
                     return f"GW{'—' if pd.isna(gw) else int(gw)} {'—' if pd.isna(score) else f'{score:g}'}"
-                scores=" · ".join(trend_score(g,p) for g,p in recent[["fantrax_period","fantrax_points"]].itertuples(index=False,name=None))
-                venue=ownlog.groupby("venue").fantrax_points.mean();home=venue.get("H",pd.NA);away=venue.get("A",pd.NA);total=pd.to_numeric(ownlog.fantrax_points,errors="coerce").sum(min_count=1);ghost=pd.to_numeric(ownlog.ghost_points,errors="coerce").sum(min_count=1)
+                scores=" · ".join(trend_score(g,p) for g,p in recent[["period","fantasy_points"]].itertuples(index=False,name=None))
+                venue=ownlog[ownlog.started.fillna(False).astype(bool)].groupby("venue").fantrax_points.mean();home=venue.get("H",pd.NA);away=venue.get("A",pd.NA);total=pd.to_numeric(row.get("current_fantasy_points"),errors="coerce");ghost=pd.to_numeric(row.get("current_ghost_points"),errors="coerce")
                 shown=lambda value:"—" if pd.isna(value) else f"{value:.1f}"
-                ui.markdown(f'<div class="trend-stack"><div class="trend-item"><span>Last 5 Gameweeks</span><b>{scores}</b></div><div class="trend-item"><span>Home vs Away</span><b>H {shown(home)} · A {shown(away)}</b></div><div class="trend-item"><span>Points Breakdown ⓘ</span><b>Ghost {shown(ghost)} · Major {shown(total-ghost)}</b></div></div><div class="trend-note">{"Limited sample · " if len(ownlog)<3 else ""}Ghost may be a partial derived estimate.</div>',unsafe_allow_html=True)
-        if historical:ui.dataframe(historical_comparison_frame(row,"Per Start"),hide_index=True,use_container_width=True)
-        club_id=ownlog.club_id.iloc[0] if not ownlog.empty else "";section_header(ui,"Next Fixtures","Next five · established FDR methodology.");ui.markdown(fixture_cards_html(next_fixtures(fixtures,str(club_id))),unsafe_allow_html=True)
-        section_header(ui,"Full Gameweek Stats","Canonical participation and best-available current metrics.");gameweek=overview_gameweek_table(match_log,fantrax_id,fixtures).rename(columns={"FPts":"Pts","Start":"GS","Minutes":"Min","Goals":"G","Assists":"A","Accurate Crosses":"AC","Successful Dribbles":"CoS","Tackles Won":"TkW","Interceptions":"Int","Clearances":"CLR","Aerial Wins":"AER","Clean Sheets":"CS"});ui.dataframe(gameweek,hide_index=True,use_container_width=True,column_config={**{c:ui.column_config.NumberColumn(c,format="%.1f") for c in ("Pts","Ghost") if c in gameweek},**({"CoS":ui.column_config.NumberColumn("CoS",help="Successful Dribbles")} if "CoS" in gameweek else {})})
-        ui.caption("Fantrax detail wins; validated provider fallback remains provenance-labeled in the model. Rendering is cache-only.")
-    with tabs[1]:_performance_match_analysis(ui,row,"Per Start",match_log,historical_match_log)
-    with tabs[2]:
+                ui.markdown(f'<div class="trend-stack"><div class="trend-item"><span>Recent Fantrax GWs (up to 5)</span><b>{scores}</b></div><div class="trend-item"><span>Observed starts: Home vs Away</span><b>H {shown(home)} · A {shown(away)}</b></div><div class="trend-item"><span>Window Points Breakdown ⓘ</span><b>Ghost {shown(ghost)} · Major {shown(total-ghost)}</b></div></div><div class="trend-note">{"Limited sample · " if len(ownlog)<3 else ""}Ghost quality is shown above; missing coverage remains unavailable.</div>',unsafe_allow_html=True)
+        details=ui.expander("Set pieces and player information",key="overview_supporting",on_change="rerun")
+        if details.open:
+          with details:
+            if data_manager is not None:
+                pieces=load_historical_advanced_frame(data_manager,"player_set_piece_usage",season="2627",ui=ui)
+                pieces=pieces[pieces.get("canonical_player_id",pd.Series(index=pieces.index,dtype=object)).astype(str).eq(str(canonical))]
+                if pieces.empty:ui.info("No observed set-piece records for this player.")
+                else:ui.dataframe(pieces,hide_index=True,use_container_width=True)
+            ui.caption(research.caption(fantrax_id))
+            ui.dataframe(pd.DataFrame({"Field":row.index.astype(str),"Value":row.astype(str).values}),hide_index=True,use_container_width=True)
+        historical_detail=ui.expander("Historical comparison details · 2025/26",key="overview_historical_details",on_change="rerun")
+        if historical_detail.open:
+          with historical_detail:
+            ui.dataframe(research.historical_table(fantrax_id,(("FPts / Start","current_points_per_start","historical_points_per_start"),("Ghost / Start","current_ghost_per_start","historical_ghost_per_start"),("xGI / 90","current_xgi_per_90","historical_xgi_per_90"))),hide_index=True,use_container_width=True)
+    if tabs[1].open and not trends_only:
+      with tabs[1]:
+        if data_manager is not None:historical_match_log=load_historical_advanced_frame(data_manager,"supplemental_player_match",ui=ui)
+        _performance_match_analysis(ui,row,"Per Start",match_log,historical_match_log,research=research)
+    if tabs[2].open and not trends_only:
+      with tabs[2]:
+        load_current(True)
         available=(["2026/27 Current"] if not supplemental.empty else [])+["2025/26 Historical"]
         advanced_season=ui.selectbox("Advanced data season",available,index=0,key=f"player_advanced_season_{fantrax_id}")
-        if advanced_season=="2025/26 Historical" and data_manager is not None:selected_advanced=get_historical_player_advanced(data_manager,fantrax_id,ui=ui)
+        if advanced_season=="2025/26 Historical" and data_manager is not None:selected_advanced=get_historical_player_advanced(data_manager,research.historical_id(fantrax_id) if research else fantrax_id,ui=ui)
         else:selected_advanced={"supplemental":supplemental,"profile":advanced_profiles,"roles":role_usage,"set_pieces":set_pieces,"pitch":event_data}
-        section_header(ui,"Role & Tactical",f"Where and how the player is used · {advanced_season}.");_pitch_history(ui,canonical,selected_advanced["pitch"],selected_advanced["supplemental"])
-        if not selected_advanced["set_pieces"].empty:section_header(ui,"Set-Piece Usage","Observed rank, attempts, share, and sample.");ui.dataframe(selected_advanced["set_pieces"],hide_index=True,use_container_width=True)
-    with tabs[3]:
+        scope_label=row.get("metric_scope_label","Full Season") if advanced_season.startswith("2026") else "Historical Full Season"
+        selected_canonical=str(selected_advanced["supplemental"].canonical_player_id.iloc[0]) if not selected_advanced["supplemental"].empty else canonical
+        section_header(ui,"Role & Tactical",f"Where and how the player is used · {advanced_season} · {scope_label}.");_pitch_history(ui,selected_canonical,selected_advanced["pitch"],selected_advanced["supplemental"])
+        if not selected_advanced["set_pieces"].empty:section_header(ui,"Set-Piece Usage","Full-season context: observed rank, attempts, share, and sample.");ui.dataframe(selected_advanced["set_pieces"],hide_index=True,use_container_width=True)
+    if tabs[3].open and not trends_only:
+      with tabs[3]:
+        load_current(False)
         advanced_options=(['2026/27 Current'] if not supplemental.empty else [])+['2025/26 Historical'];analysis_season=ui.selectbox('Advanced Season',advanced_options,index=0,key=f'advanced_analysis_season_{fantrax_id}')
-        if analysis_season=='2025/26 Historical' and data_manager is not None:analysis_data=get_historical_player_advanced(data_manager,fantrax_id,ui=ui,include_pitch=False)
+        if analysis_season=='2025/26 Historical' and data_manager is not None:analysis_data=get_historical_player_advanced(data_manager,research.historical_id(fantrax_id) if research else fantrax_id,ui=ui,include_pitch=False)
         else:analysis_data={'supplemental':overlay_fantrax_authority(supplemental,ownlog),'profile':advanced_profiles,'roles':role_usage,'set_pieces':set_pieces}
         if analysis_season=='2026/27 Current':
             section_header(ui,"Provider-Aware Expected Statistics","Each season metric uses one named provider; match fallback remains provenance-labeled.")
             _metric_grid(ui,row,(("xG","current_xg"),("xA","current_xa"),("xGOT","xgot"),("Shots","shots")))
             ui.caption(f"xG {row.get('xg_provider','MISSING')} Â· xA {row.get('xa_provider','MISSING')} Â· xGOT {row.get('xgot_provider','MISSING')} Â· missing observations remain unavailable, not zero.")
-        section_header(ui,analysis_season,"Deep statistical components, fantasy contribution, peer context, and provenance.");_advanced_history(ui,row,analysis_data['supplemental'],analysis_data['profile'],analysis_data['roles'],analysis_data['set_pieces'],frame,row)
+        historical=ui.toggle("Include historical comparison",key="overview_history_advanced")
+        historical_context=row if research is None or historical else None
+        if research is not None and not historical:ui.caption("Enable Include historical comparison to load the historical table.")
+        section_header(ui,analysis_season,"Deep statistical components, fantasy contribution, peer context, and provenance.");_advanced_history(ui,row,analysis_data['supplemental'],analysis_data['profile'],analysis_data['roles'],analysis_data['set_pieces'],frame,historical_context,season="2627" if analysis_season.startswith("2026") else "2526",research=research)
+    if tabs[4].open:
+      with tabs[4]:
+        from components.player_trends import render_trends
+        if research is None:
+            ui.info("Performance & Trends records are unavailable.")
+        else:
+            historical_id = row.get("historical_fantrax_player_id", row.get("historical_player_id"))
+            render_trends(ui, research, fantrax_id,
+                          historical_id=str(historical_id) if pd.notna(historical_id) and historical_id else fantrax_id)
+    # Fragment interactions skip render()'s footer; persist their controls here too.
+    state=ui.session_state
+    preferences=dict(state.get("_player_research_preferences",{}))
+    for key in list(state):
+        if key=="profile_section" or key.startswith(("trends_","overview_","match_","advanced_rate_","advanced_analysis_season_","player_advanced_season_")):
+            preferences[key]=state[key]
+    state["_player_research_preferences"]=preferences
+
 
 
 def render(season_id: str, *, data_manager: DataManager | None = None, season_manager: SeasonManager | None = None, ui: Any = st) -> None:
     seasons=season_manager or SeasonManager(); data=data_manager or DataManager(season_manager=seasons); namespace=seasons.resolve_namespace(season_id)
+    state=getattr(ui,"session_state",st.session_state)
+    # Streamlit removes widget keys on hidden subviews. Permanent preferences
+    # restore those keys before widgets are instantiated on a later visit.
+    for key,value in state.get("_player_research_preferences",{}).items():
+        if key not in state:state[key]=value
     ui.markdown(SHARED_COMPONENT_CSS,unsafe_allow_html=True); page_header(ui,"Players",badge="2026/27 · Live")
+    subview=ui.segmented_control("Players view",["Player Database","Player Profile","Player Comparison"],default="Player Database",key="players_subview",label_visibility="collapsed",width="stretch")
     frame=_load(data,"live_player_analytics",season_id,namespace,ui); events=_load(data,"roster_change_events",season_id,namespace,ui); history=_load(data,"roster_history",season_id,namespace,ui); ownership=_load(data,"player_ownership",season_id,namespace,ui); weekly=_load(data,"live_player_weekly_enriched",season_id,namespace,ui); summary=_load(data,"current_player_season_summary",season_id,namespace,ui); match_log=_load(data,"current_player_match_log",season_id,namespace,ui);historical_profile=_load(data,"historical_player_research_profile",season_id,namespace,ui);provider_season=_load(data,"provider_player_season",season_id,namespace,ui);provider_matches=_load(data,"provider_player_match",season_id,namespace,ui)
+    match_log,summary=player_period_research(data,season_id,match_log,summary)
     frame=preserve_canonical_club(frame)
     if weekly.empty:weekly=_load(data,"current_player_weekly",season_id,namespace,ui)
     clubs=_load(data,"premier_league_clubs",season_id,namespace,ui); fixtures=_load(data,"team_fixtures",season_id,namespace,ui)
     if not frame.empty and not clubs.empty and not fixtures.empty:
         frame=enrich_players_with_fixtures(frame,clubs,fixtures)
     if frame.empty: ui.info("Run Refresh League in Operations Center to build live player analytics."); return
-    if weekly.empty:
-        window_label="No completed scoring periods"
-    else:
-        window=ui.selectbox("Performance window",["Season","Last 3","Last 5","Last 10"],key="live_player_window"); frame,window_label=apply_live_window(frame,weekly,window); ui.caption(f"Current performance coverage: {window_label}")
-    if not summary.empty:frame=overlay_current_summary(frame,summary,match_log)
-    frame=overlay_provider_season(frame,provider_season);match_log=overlay_provider_matches(match_log,provider_matches)
     live_state=get_current_state()
     frame=overlay_player_state(frame,ownership,live_state)
-    ui.caption(freshness_caption(live_state))
     if not historical_profile.empty:frame=overlay_historical_advanced(frame,historical_profile)
-    state=getattr(ui,"session_state",st.session_state)
-    subview=ui.segmented_control("Players view",["Player Database","Player Profile","Player Comparison"],default="Player Database",key="players_subview",label_visibility="collapsed",width="stretch")
-    if subview=="Player Database":
-        a,b,c,d,e=ui.columns(5)
-        search=a.text_input("Search"); availability=b.selectbox("Roster Status",ROSTER_STATUS_OPTIONS,index=0); rate_basis=c.selectbox("Rate Basis",LIVE_RATE_BASES,index=1,key="live_database_rate"); position=d.selectbox("Position",["All","G","D","M","F"])
-        default_sort="Points" if live_sort_field(frame,rate_basis)!="fantrax_projected_points" else "Projected Points"
-        sort_by=e.selectbox("Sort By",SORT_OPTIONS,index=SORT_OPTIONS.index(default_sort))
-        filtered=filter_players(frame,search=search,position=position)
-        filtered=filter_roster_status(filtered,availability)
-        filtered=sort_players(filtered,live_sort_field(frame,rate_basis,sort_by),False)
-        display=live_database_frame(filtered,rate_basis); cols=list(display.columns)
-        if ui is st:
-            key="live_player_click"; config={"Player":st.column_config.ButtonColumn("Player",type="tertiary",on_click=_open_player,args=(key,filtered["fantrax_player_id"].astype(str).tolist()),key=key)}
-            ui.data_editor(display[cols],hide_index=True,use_container_width=True,disabled=[x for x in cols if x!="Player"],column_config=config,key="live_player_database")
-        else: ui.dataframe(display[cols],hide_index=True,use_container_width=True)
-    elif subview=="Player Profile":
-        historical_weekly=_load(data,"master_player_weekly","2526",seasons.resolve_namespace("2526"),ui)
-        historical_match_log=load_historical_advanced_frame(data,"supplemental_player_match",ui=ui)
+    profile_view=subview=="Player Profile"
+    trends_only = profile_view and str(season_id) == "2627" and hasattr(data, "resolve_path") and any(
+        not data.resolve_path(key, season_id, "working").is_file()
+        for key in ("provider_player_match", "supplemental_player_match")
+    )
+    if profile_view:
         options=dict(zip(frame["player_name"].fillna("Unknown").astype(str)+" · "+frame["fantrax_player_id"].astype(str),frame["fantrax_player_id"].astype(str)))
         labels=[]; seen={}
         for _,player in frame.iterrows():
@@ -683,26 +874,75 @@ def render(season_id: str, *, data_manager: DataManager | None = None, season_ma
         default=next((label for label,pid in options.items() if pid==str(state.get("live_player_id",""))),next(iter(options)))
         label=ui.selectbox("Player",list(options),index=list(options).index(default),key="profile_player_selector")
         state["live_player_id"]=options[label]
-        advanced=get_historical_player_advanced(data,options[label],season="2627",ui=ui)
-        _compact_profile(ui,frame[frame["fantrax_player_id"].astype(str).eq(options[label])].iloc[0],events,history,frame,weekly,historical_weekly,advanced["supplemental"],advanced["profile"],advanced["roles"],advanced["set_pieces"],advanced["pitch"],"2026/27 Current",match_log,fixtures,data,historical_match_log)
+        selected_player=options[label]
+    profile_controls=ui.columns(3) if profile_view else None
+    window="Season"
+    if weekly.empty:
+        window_label="No completed scoring periods"
+    else:
+        window=(profile_controls[0] if profile_controls else ui).selectbox("Performance window",["Season","Last 3","Last 5","Last 10"],key="live_player_window",format_func=lambda value:"Full Season" if value=="Season" else value+" Fantrax GWs")
+        if not trends_only:
+            frame,match_log,weekly,summary,window_label=apply_metric_window(data,season_id,frame,weekly,match_log,summary,window)
+        if not profile_view:ui.caption(f"Current performance coverage: {window_label}. Fantasy rates use starts; Per Game means Per Appearance. Metric coverage and estimated Ghost remain available in provenance.")
+    match_log=overlay_provider_matches(match_log,provider_matches)
+    if not profile_view:ui.caption(freshness_caption(live_state))
+    research=None
+    if str(season_id)=="2627" and hasattr(data,"resolve_path"):
+        controls=profile_controls[1:] if profile_controls else ui.columns(2)
+        provider=controls[0].selectbox("Current expected-stat provider",["BZZOIRO","UNDERSTAT"],key="research_provider",help="One named current model across summaries. Missing rows are never filled from the other model; frozen 2526 expected statistics retain Understat.")
+        position=controls[1].selectbox("Comparison position",["Player default","G","D","M","F"],key="research_position",help="Multi-position players belong to every eligible Fantrax cohort; an ineligible selection suppresses their ranks.")
+        root=data.resolve_path("current_player_match_log",season_id,"working").parents[3]
+        research=ResearchUI(root,window,provider,None if position=="Player default" else position)
+        if not trends_only:
+            frame=research.overlay(frame)
+        if not profile_view:ui.caption("Shared research definitions · full eligibility populations stay independent of database filters · exact/estimated status and covered denominators are retained. Per-GW eligibility can remain qualified.")
+    state=getattr(ui,"session_state",st.session_state)
+    if subview=="Player Database":
+        a,b,c,d,e=ui.columns(5)
+        search=a.text_input("Search"); availability=b.selectbox("Roster Status",ROSTER_STATUS_OPTIONS,index=0); rate_basis=c.selectbox("Rate Basis",LIVE_RATE_BASES,index=1,key="live_database_rate"); position=d.selectbox("Position",["All","G","D","M","F"])
+        default_sort="Points" if live_sort_field(frame,rate_basis)!="fantrax_projected_points" else "Projected Points"
+        sort_by=e.selectbox("Sort By",SORT_OPTIONS,index=SORT_OPTIONS.index(default_sort))
+        if rate_basis=="Per GW" and sort_by=="xGI":ui.caption("xGI per-GW sorting is unavailable: provider-specific period eligibility is not proven. Values remain missing for this sort.")
+        filtered=filter_players(frame,search=search,position=position)
+        filtered=filter_roster_status(filtered,availability)
+        filtered=sort_players(filtered,live_sort_field(frame,rate_basis,sort_by),False)
+        display=live_database_frame(filtered,rate_basis); cols=list(display.columns)
+        if ui is st:
+            key="live_player_click"; config={"Player":st.column_config.ButtonColumn("Player",type="tertiary",on_click=_open_player,args=(key,filtered["fantrax_player_id"].astype(str).tolist()),key=key)}
+            ui.data_editor(display[cols],hide_index=True,use_container_width=True,disabled=[x for x in cols if x!="Player"],column_config=config,key="live_player_database")
+        else: ui.dataframe(display[cols],hide_index=True,use_container_width=True)
+    elif subview=="Player Profile":
+        _compact_profile(ui,frame[frame["fantrax_player_id"].astype(str).eq(selected_player)].iloc[0],events,history,frame,weekly,pd.DataFrame(),match_log=match_log,fixtures=fixtures,data_manager=data,research=research,ownership_context=live_state,trends_only=trends_only)
     else:
         state.setdefault(COMPARE_KEY,[])
         section_header(ui,"Compare Players","Select two to five players, then compare context, profile shape, and exact values.")
+        historical_pool=ui.selectbox("Comparison player pool",["Current players","Full 2526 population"],key="comparison_player_pool") if research else "Current players"
+        if historical_pool=="Full 2526 population":
+            frame=pd.DataFrame([{"fantrax_player_id":identity.player_id,"historical_fantrax_player_id":identity.player_id,"player_name":identity.player_name,"fantrax_position":",".join(identity.positions),"premier_league_club":"2526 history"} for identity in research.history.identities.values()])
+            ui.caption("Full frozen 2526 population, including players absent from the current roster. Historical mode uses full-season frozen evidence.")
+            state["comparison_mode"]="2025/26 Historical"
         id_series=frame.apply(stable_player_id,axis=1); labels=[]; seen={}
         for _,player in frame.iterrows():
             base=f"{player.get('player_name','Unknown')} · {player.get('premier_league_club','')} · {player.get('fantrax_position','')}"
             seen[base]=seen.get(base,0)+1; labels.append(base if seen[base]==1 else f"{base} ({seen[base]})")
         label_to_id=dict(zip(labels,id_series)); selected_ids=[pid for pid in state.get(COMPARE_KEY,[]) if pid in set(id_series)]
+        if "player_compare_selector" in state:state["player_compare_selector"]=[label for label in state["player_compare_selector"] if label in label_to_id]
         chosen=ui.multiselect("Compare 2–5 players",list(label_to_id),default=[label for label,pid in label_to_id.items() if pid in selected_ids],max_selections=5,key="player_compare_selector")
         chosen_ids=[label_to_id[label] for label in chosen]; state[COMPARE_KEY]=chosen_ids
         if chosen_ids:
             remove_cols=ui.columns(len(chosen_ids)+1)
             for column,pid in zip(remove_cols,chosen_ids):
                 name=frame.loc[id_series.eq(pid),"player_name"].iat[0]
-                if column.button(f"Remove {name}",key=f"remove_compare_{pid}"): remove_compare(state,pid); ui.rerun()
-            if remove_cols[-1].button("Clear comparison",key="clear_player_compare"): clear_compare(state); ui.rerun()
+                label=next(label for label,value in label_to_id.items() if value==pid)
+                column.button(f"Remove {name}",key=f"remove_compare_{pid}",on_click=_remove_shared_selection,args=(state,pid,label))
+            remove_cols[-1].button("Clear comparison",key="clear_player_compare",on_click=_remove_shared_selection,args=(state,))
         if len(chosen_ids)<2: ui.info("Choose at least two players to compare; up to five are supported.")
         else:
             historical_weekly=_load(data,"master_player_weekly","2526",seasons.resolve_namespace("2526"),ui)
             selected=frame[id_series.isin(chosen_ids)].copy(); selected["_order"]=selected.apply(lambda row:chosen_ids.index(stable_player_id(row)),axis=1); selected=selected.sort_values("_order")
-            _dynamic_profile(ui,frame,selected,weekly,historical_weekly,prefix="comparison")
+            _dynamic_profile(ui,frame,selected,weekly,historical_weekly,prefix="comparison",default_mode="Historical" if historical_pool=="Full 2526 population" else "Projection",research=research)
+    remembered=("live_player_window","live_database_rate","player_compare_selector","profile_player_selector","comparison_mode","comparison_rate","comparison_basis","comparison_metrics","comparison_player_pool","research_provider","research_position")
+    preferences=dict(state.get("_player_research_preferences",{}))
+    for key in list(state):
+        if key in remembered or key.startswith(("trends_","match_season_","match_venue_","match_appearance_","overview_","profile_section","advanced_rate_","advanced_analysis_season_","player_advanced_season_")):preferences[key]=state[key]
+    state["_player_research_preferences"]=preferences

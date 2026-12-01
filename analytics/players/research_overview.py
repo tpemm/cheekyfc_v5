@@ -8,7 +8,7 @@ import html
 from analytics.players.comparison import primary_position, stable_player_id
 
 KPI_FIELDS=(
-    ("SEASON POINTS","current_fantasy_points"),("AVG PTS/GW","current_points_per_game"),
+    ("SEASON POINTS","current_fantasy_points"),("AVG PTS/APP","current_points_per_game"),
     ("AVG PTS/START","current_points_per_start"),("GHOST PTS/START","current_ghost_per_start"),
     ("GAMES PLAYED / STARTS","games_starts_display"),("OWNERSHIP","ownership_display"),
     ("xG/90","current_xg_per_90"),("xA/90","current_xa_per_90"),
@@ -41,7 +41,7 @@ FANTASY_AXES=(
     ("Season Points","current_fantasy_points","historical_fantasy_points"),
     ("Avg Pts/Start","current_points_per_start","historical_points_per_start"),
     ("Ghost Pts/Start","current_ghost_per_start","historical_ghost_per_start"),
-    ("Games Started","current_start_percentage","historical_start_percentage"),
+    ("Start % / Appearances","current_start_percentage","historical_start_percentage"),
 )
 ATTACKING_AXES=(
     ("Goals","current_goals_per_start","historical_goals_per_start"),
@@ -156,9 +156,9 @@ def ownership_text(row:pd.Series)->str:
 
 
 def overview_kpis(row:pd.Series)->list[dict]:
-    prepared=row.copy();games=pd.to_numeric(row.get("current_appearances"),errors="coerce");starts=pd.to_numeric(row.get("current_starts"),errors="coerce");prepared["games_starts_display"]=f"{int(games) if pd.notna(games) else 0} / {int(starts) if pd.notna(starts) else 0}"
+    prepared=row.copy();games=pd.to_numeric(row.get("current_appearances"),errors="coerce");starts=pd.to_numeric(row.get("current_starts"),errors="coerce");prepared["games_starts_display"]=f"{int(games) if pd.notna(games) else '—'} / {int(starts) if pd.notna(starts) else '—'}"
     pct=pd.to_numeric(row.get("rostered_pct"),errors="coerce");prepared["ownership_display"]=(f"{pct:.0f}%" if pd.notna(pct) else ownership_text(row))
-    return [{"label":label,"key":key,"value":prepared.get(key)} for label,key in KPI_FIELDS]
+    return [{"label":"WINDOW POINTS" if key=="current_fantasy_points" and row.get("metric_scope_kind","season")!="season" else label,"key":key,"value":prepared.get(key)} for label,key in KPI_FIELDS]
 
 
 def _cohort(frame:pd.DataFrame,row:pd.Series)->tuple[pd.DataFrame,str]:
@@ -174,6 +174,7 @@ def fixed_radar_records(frame:pd.DataFrame,row:pd.Series,axes:tuple[tuple[str,st
         if index==2 and not historical:continue
         metrics=[]
         for axis,current,historical_field in axes:
+            if axis=="Season Points" and row.get("metric_scope_kind","season")!="season":axis="Window Points"
             field=current if index==1 else historical_field;values=pd.to_numeric(peers.get(field,pd.Series(index=peers.index,dtype=float)),errors="coerce");raw=pd.to_numeric(row.get(field),errors="coerce")
             pct=float(values.le(raw).sum()/values.count()*100) if pd.notna(raw) and values.count() else np.nan
             metrics.append({"key":axis,"label":axis,"raw":raw,"formatted":"—" if pd.isna(raw) else f"{raw:,.2f}","percentile":pct,"rank":int(values.gt(raw).sum()+1) if pd.notna(raw) else np.nan,"peer_count":int(values.count()),"peer_group":label,"source":season,"low_peers":values.count()<5})

@@ -9,10 +9,10 @@ import pandas as pd
 
 from analytics.players.comparison import stable_player_id
 from analytics.players.comparison_catalog import CATALOG
-from analytics.players.match_analysis import calculate_home_away_split, prepare_player_gameweek_frame
+from analytics.players.match_analysis import calculate_home_away_split, prepare_player_gameweek_frame, prepare_match_research_frame
 from components.design_tokens import COLORS
 
-RATE_SUFFIX = {"Per Game": "per_game", "Per Start": "per_start", "Per 90": "per_90"}
+RATE_SUFFIX = {"Per Game": "per_game", "Per Start": "per_start", "Per 90": "per_90", "Per GW":"per_gw"}
 CORE_ROWS = (
     ("season_points", "Season Points", "fantasy_points", True),
     ("points_game", "Points / Game", "points_per_game", True),
@@ -63,11 +63,16 @@ def format_next_fixture(row: pd.Series) -> str:
 
 
 def home_away_values(row: pd.Series, mode: str, rate_basis: str, current_weekly: pd.DataFrame, historical_weekly: pd.DataFrame) -> tuple[float, float]:
+    if rate_basis=="Per GW":return float("nan"),float("nan")
     historical = mode == "Historical"
     player_id = row.get("historical_fantrax_player_id") if historical else row.get("fantrax_player_id")
     weekly = historical_weekly if historical else current_weekly
     season = "2025/26" if historical else "2026/27"
-    prepared = prepare_player_gameweek_frame(weekly, str(player_id), season=season)
+    research=weekly.attrs.get("research_match_log") if not historical else None
+    if research is not None:
+        prepared=prepare_match_research_frame(research,str(player_id),season=season)
+        if not prepared.empty:prepared["start"]=prepared.started
+    else:prepared = prepare_player_gameweek_frame(weekly, str(player_id), season=season)
     split = calculate_home_away_split(prepared, rate_basis).set_index("Venue")
     return split.at["Home", "Average"], split.at["Away", "Average"]
 
@@ -121,6 +126,7 @@ def comparison_exact_table(selected: pd.DataFrame, mode: str, rate_basis: str, m
             definitions.append((f"metric_{key}", metric.label_for(rate_basis), field, metric.higher_is_better)); existing_fields.add(field)
     rows=[]; directions={}
     for key, label, stem, higher in definitions:
+        if key=="season_points" and mode!="Historical" and "metric_scope_kind" in selected and selected.metric_scope_kind.ne("season").any():label="Window Points"
         output={"Stat":label}
         for name, (_, (row, home, away)) in zip(players, values_by_id.items()):
             if stem == "__home_avg": value=home
