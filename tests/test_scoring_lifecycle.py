@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta, timezone
 
-from fantrax.live.scoring_lifecycle import ScoringSnapshot, scoring_decision
+from fantrax.live.scoring_lifecycle import ScoringSnapshot, scoring_decision, scoring_revision
 
 
 FINISH = datetime(2026, 12, 3, 21, 51, tzinfo=timezone.utc)
@@ -32,3 +32,11 @@ def test_late_change_for_review_and_idempotent_receipt():
     assert decision(due, observed=ScoringSnapshot(due, "changed", True)).action == "review_late_change"
     assert decision(due, observed=ScoringSnapshot(due, "final", True)).action == "record_late_check"
     assert decision(due, late_checked=True).action == "complete"
+
+
+def test_revision_detects_player_changes_with_equal_manager_totals():
+    matchups = [("fixture", 119, 100)]
+    first = [("manager", "player-a", "ACTIVE", 50), ("manager", "player-b", "ACTIVE", 69)]
+    changed = [("manager", "player-a", "ACTIVE", 51), ("manager", "player-b", "ACTIVE", 68)]
+    assert scoring_revision(matchups, first) == scoring_revision(matchups, reversed(first))
+    assert scoring_revision(matchups, first) != scoring_revision(matchups, changed)
