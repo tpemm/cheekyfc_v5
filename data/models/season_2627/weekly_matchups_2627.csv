@@ -59,12 +59,6 @@ season_id,period,matchup_id,home_manager,away_manager,home_team_id,away_team_id,
 2627,10,hpsurdtbmrp1z5vo_aup99ojzmrp1z5vp,The Facerockers 🤡,GVand35,aup99ojzmrp1z5vp,hpsurdtbmrp1z5vo,103.5,71.0,The Facerockers 🤡,32.5,completed,Fantrax getLiveScoringStats,2026-11-14T00:38:45+00:00,2026-11-14T00:38:45+00:00
 2627,10,qwkltl98mrp1z5vp_61fz0pmkmrp1z5vo,wmuck1 🤡,epatel3 🤡🤡 🤡,61fz0pmkmrp1z5vo,qwkltl98mrp1z5vp,99.5,66.5,wmuck1 🤡,33.0,completed,Fantrax getLiveScoringStats,2026-11-14T00:38:45+00:00,2026-11-14T00:38:45+00:00
 2627,10,rx9bjhp3mrp1z5vo_h1vdt8ynmrp1z5vp,Pot Splashers,KindComet 🤡,h1vdt8ynmrp1z5vp,rx9bjhp3mrp1z5vo,119.5,130.5,KindComet 🤡,11.0,completed,Fantrax getLiveScoringStats,2026-11-14T00:38:45+00:00,2026-11-14T00:38:45+00:00
-2627,13,13-01,epatel3 🤡🤡 🤡,Up the Arse-nal,qwkltl98mrp1z5vp,ayk8m85amrp1z5vo,,,,,scheduled,Fantrax getLeagueInfo,2026-11-13T23:21:58.994888+00:00,2026-11-13T23:21:58.994888+00:00
-2627,13,13-02,Berkshire’s Club,tpem,h2e8dn5dmrp1z5vp,w2mnqywumrp1z5vp,,,,,scheduled,Fantrax getLeagueInfo,2026-11-13T23:21:58.994888+00:00,2026-11-13T23:21:58.994888+00:00
-2627,13,13-03,Pot Splashers,The Facerockers 🤡,h1vdt8ynmrp1z5vp,aup99ojzmrp1z5vp,,,,,scheduled,Fantrax getLeagueInfo,2026-11-13T23:21:58.994888+00:00,2026-11-13T23:21:58.994888+00:00
-2627,13,13-04,wmuck1 🤡,GVand35,61fz0pmkmrp1z5vo,hpsurdtbmrp1z5vo,,,,,scheduled,Fantrax getLeagueInfo,2026-11-13T23:21:58.994888+00:00,2026-11-13T23:21:58.994888+00:00
-2627,13,13-05,KindComet 🤡,nhauptma 🤡,rx9bjhp3mrp1z5vo,2dxfjlk0mrp1z5vo,,,,,scheduled,Fantrax getLeagueInfo,2026-11-13T23:21:58.994888+00:00,2026-11-13T23:21:58.994888+00:00
-2627,13,13-06,Robertske 🤡🤡🤡,yudesh,cjn4stydmrp1z5vp,acjx0vg4mrp1z5vo,,,,,scheduled,Fantrax getLeagueInfo,2026-11-13T23:21:58.994888+00:00,2026-11-13T23:21:58.994888+00:00
 2627,14,14-01,tpem,epatel3 🤡🤡 🤡,w2mnqywumrp1z5vp,qwkltl98mrp1z5vp,,,,,scheduled,Fantrax getLeagueInfo,2026-11-13T23:21:58.994888+00:00,2026-11-13T23:21:58.994888+00:00
 2627,14,14-02,The Facerockers 🤡,Up the Arse-nal,aup99ojzmrp1z5vp,ayk8m85amrp1z5vo,,,,,scheduled,Fantrax getLeagueInfo,2026-11-13T23:21:58.994888+00:00,2026-11-13T23:21:58.994888+00:00
 2627,14,14-03,GVand35,Berkshire’s Club,hpsurdtbmrp1z5vo,h2e8dn5dmrp1z5vp,,,,,scheduled,Fantrax getLeagueInfo,2026-11-13T23:21:58.994888+00:00,2026-11-13T23:21:58.994888+00:00
@@ -227,3 +221,9 @@ season_id,period,matchup_id,home_manager,away_manager,home_team_id,away_team_id,
 2627,12,h1vdt8ynmrp1z5vp_ayk8m85amrp1z5vo,Up the Arse-nal,Pot Splashers,ayk8m85amrp1z5vo,h1vdt8ynmrp1z5vp,108.5,79.0,Up the Arse-nal,29.5,completed,Fantrax getLiveScoringStats,2026-12-03T00:07:12+00:00,2026-12-03T00:07:12+00:00
 2627,12,qwkltl98mrp1z5vp_h2e8dn5dmrp1z5vp,Berkshire’s Club,epatel3 🤡🤡🤡🤡🤡,h2e8dn5dmrp1z5vp,qwkltl98mrp1z5vp,135.0,78.0,Berkshire’s Club,57.0,completed,Fantrax getLiveScoringStats,2026-12-03T00:07:12+00:00,2026-12-03T00:07:12+00:00
 2627,12,rx9bjhp3mrp1z5vo_aup99ojzmrp1z5vp,The Facerockers 🤡,KindComet 🤡,aup99ojzmrp1z5vp,rx9bjhp3mrp1z5vo,87.0,154.0,KindComet 🤡,67.0,completed,Fantrax getLiveScoringStats,2026-12-03T00:07:12+00:00,2026-12-03T00:07:12+00:00
+2627,13,2dxfjlk0mrp1z5vo_rx9bjhp3mrp1z5vo,KindComet 🤡,nhauptma 🤡,rx9bjhp3mrp1z5vo,2dxfjlk0mrp1z5vo,130.5,123.0,KindComet 🤡,7.5,completed,Fantrax getLiveScoringStats,2026-12-03T22:31:28+00:00,2026-12-03T22:31:28+00:00
+2627,13,acjx0vg4mrp1z5vo_cjn4stydmrp1z5vp,Robertske 🤡🤡🤡,yudesh,cjn4stydmrp1z5vp,acjx0vg4mrp1z5vo,88.5,107.0,yudesh,18.5,completed,Fantrax getLiveScoringStats,2026-12-03T22:31:28+00:00,2026-12-03T22:31:28+00:00
+2627,13,aup99ojzmrp1z5vp_h1vdt8ynmrp1z5vp,Pot Splashers,The Facerockers 🤡,h1vdt8ynmrp1z5vp,aup99ojzmrp1z5vp,101.5,61.5,Pot Splashers,40.0,completed,Fantrax getLiveScoringStats,2026-12-03T22:31:28+00:00,2026-12-03T22:31:28+00:00
+2627,13,ayk8m85amrp1z5vo_qwkltl98mrp1z5vp,epatel3 🤡🤡🤡🤡🤡,Up the Arse-nal,qwkltl98mrp1z5vp,ayk8m85amrp1z5vo,66.5,119.0,Up the Arse-nal,52.5,completed,Fantrax getLiveScoringStats,2026-12-03T22:31:28+00:00,2026-12-03T22:31:28+00:00
+2627,13,hpsurdtbmrp1z5vo_61fz0pmkmrp1z5vo,wmuck1 🤡,GVand35,61fz0pmkmrp1z5vo,hpsurdtbmrp1z5vo,106.0,98.0,wmuck1 🤡,8.0,completed,Fantrax getLiveScoringStats,2026-12-03T22:31:28+00:00,2026-12-03T22:31:28+00:00
+2627,13,w2mnqywumrp1z5vp_h2e8dn5dmrp1z5vp,Berkshire’s Club,tpem,h2e8dn5dmrp1z5vp,w2mnqywumrp1z5vp,123.5,85.5,Berkshire’s Club,38.0,completed,Fantrax getLiveScoringStats,2026-12-03T22:31:28+00:00,2026-12-03T22:31:28+00:00
