@@ -200,7 +200,7 @@ class StageRunner:
         return code == 0
 
 
-def quality_checks(root, season, periods, manager_count=12):
+def quality_checks(root, season, periods, manager_count=12, *, club_expected_alternate=False):
     """Read produced gate artifacts; a builder returning zero is insufficient."""
     root = Path(root)
     quality = root / f'data/quality/season_{season}'
@@ -226,6 +226,8 @@ def quality_checks(root, season, periods, manager_count=12):
         (f'understat_live_latest_{season}.json', 'status', 'CURRENT'),
         (f'live_ui_propagation_latest_{season}.json', 'status', 'PASS'),
     ]:
+        if club_expected_alternate and name==f'understat_live_latest_{season}.json':
+            continue
         if read_json(quality / name).get(field) != expected:
             failures.append(f'{name}: {field} must equal {expected}')
     for name, column, accepted in [
@@ -234,6 +236,8 @@ def quality_checks(root, season, periods, manager_count=12):
         (f'understat_gw1_quality_gates_{season}.csv', 'passed', {'true'}),
         (f'fantrax_matchup_three_way_reconciliation_{season}.csv', 'status', {'EXACT_ALL','SOURCE_STATE_DIFFERENCE'}),
     ]:
+        if club_expected_alternate and name==f'understat_gw1_quality_gates_{season}.csv':
+            continue
         path = quality / name
         frame = pd.read_csv(path) if path.exists() else pd.DataFrame()
         if name.startswith('fantrax_matchup_three_way') and 'period' in frame:

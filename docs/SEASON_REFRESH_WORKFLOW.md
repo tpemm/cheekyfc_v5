@@ -63,6 +63,15 @@ Its eligibility is conditional on a future successful refresh; it does not
 certify that current data passed a new refresh. Successful publication prints
 the verified commit hash. Then open Streamlit and click **SMART REFRESH**.
 
+Scoped club xG/xGA releases stage their validated artifact in an isolated
+worktree based on freshly fetched `origin/main`. The commissioner worktree
+keeps its local edits. The Teams view shows the verified gameweek and model
+alongside the scoped product.
+
+Use **Between gameweeks** when the fixture evidence confirms the matches are
+finished and the next week has yet to start. Report Fantrax scoring readiness
+separately so an outstanding reconciliation remains visible.
+
 Each live WhoScored match retains its own sequential worker/browser session. A clearly dead or unreachable WebDriver gets at most one retry in a completely new child Python process. The child never retries in process; the parent waits for its exit, and records an unrecovered failure as retryable before continuing to the next missing match. Raw metadata preserves each browser attempt, original error, last navigation phase and process evidence. Valid caches are reused unless the caller explicitly requests a maturity recheck.
 
 WhoScored browser startup uses standard Selenium `webdriver.Chrome(options=options)` with installed Google Chrome and Selenium Manager driver management. No UC driver or manually launched driver server is used. Per-match isolation, health checks and one bounded subprocess recovery remain in place.

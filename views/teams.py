@@ -1,6 +1,7 @@
 """Current-first, model-only Teams research experience."""
 from __future__ import annotations
 from typing import Any
+from pathlib import Path
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -170,6 +171,23 @@ def _fantasy(ui:Any,total:pd.DataFrame,position:pd.DataFrame,club_id:str,history
     rename={"position_group":"Position","matches_observed":"Matches","fantasy_points_allowed":"FPts","fpts_per_match":"FPts / Match","ghost_allowed":"Ghost","ghost_per_match":"Ghost / Match","goals_allowed":"G","assists_allowed":"A","key_passes_allowed":"KP","accurate_crosses_allowed":"AC","tackles_won_allowed":"TkW","interceptions_allowed":"Int","clearances_allowed":"CLR","aerial_wins_allowed":"AER"};ui.dataframe(rows.rename(columns=rename),hide_index=True,use_container_width=True)
     with ui.expander("Fantasy Matchups methodology"):ui.markdown("FPts uses official Fantrax match-attributable observations. Ghost uses the established Ghost methodology. Detailed components use Fantrax when observed; validated provider supplements may fill missing detail. Waiver detail is not fabricated. An em dash means unavailable or no positional sample; zero means an observed zero. Current data is a small sample.")
 
+def _published_club_expected(ui, club_id, season_id):
+    if season_id != "2627":
+        return
+    path = Path(__file__).resolve().parents[1] / "data/models/season_2627/club_expected_by_match_2627.csv"
+    if not path.is_file():
+        return
+    frame = pd.read_csv(path)
+    rows = frame[frame.club_id.eq(club_id)]
+    if rows.empty:
+        return
+    with ui.expander("Verified club xG/xGA"):
+        ui.caption(f"Through GW{int(rows.verified_through_period.iat[0])} · {rows.model.iat[0]}")
+        ui.dataframe(rows[["fantrax_period", "xg", "xga"]].rename(
+            columns={"fantrax_period": "Gameweek", "xg": "xG", "xga": "xGA"}),
+            hide_index=True, use_container_width=True)
+
+
 def render(season_id:str,ui:Any=st,data_manager:DataManager|None=None)->None:
     data=data_manager or DataManager();clubs=_load(data,"premier_league_clubs",season_id);matches=_load(data,"team_match_analytics",season_id);profiles=_load(data,"team_season_profile",season_id);provider_matches=_load(data,"provider_team_match",season_id);provider_season=_load(data,"provider_team_season",season_id);managers=_load(data,"team_manager_profile",season_id);formations=_load(data,"team_formation_analytics",season_id);venues=_load(data,"team_home_away_profile",season_id);fantasy=_load(data,"team_fantasy_allowed_match",season_id);position=_load(data,"team_fantasy_allowed_position_match",season_id);fixtures=_load(data,"team_fixtures",season_id);events=_load(data,"whoscored_event",season_id,True);historical=_load(data,"team_match_analytics","2526",True);hprofiles=_load(data,"team_season_profile","2526",True);hmanagers_all=_load(data,"team_manager_profile","2526",True);hformations_all=_load(data,"team_formation_analytics","2526",True);hvenues_all=_load(data,"team_home_away_profile","2526",True);historical_allowed_all=_load(data,"historical_fantasy_allowed_ranked",season_id,True);tactical_all=_load(data,"team_tactical_profile",season_id,True);historical_tactical_all=_load(data,"team_tactical_profile","2526",True);context_all=_load(data,"team_opponent_tactical_context",season_id,True);historical_context_all=_load(data,"team_opponent_tactical_context","2526",True)
     matches=_provider_team_matches(matches,provider_matches);profiles=_provider_team_profiles(profiles,provider_season)
@@ -177,7 +195,9 @@ def render(season_id:str,ui:Any=st,data_manager:DataManager|None=None)->None:
     if clubs.empty or matches.empty:ui.info("Canonical current team analytics are unavailable.");return
     names=clubs[["canonical_name","canonical_club_id"]].drop_duplicates().sort_values("canonical_name");selected=ui.selectbox("Club",names.canonical_name.tolist(),key="team_selector");club_id=str(names.loc[names.canonical_name.eq(selected),"canonical_club_id"].iloc[0]);hid=historical_club_id(club_id);overview=prepare_team_overview(club_id,matches,profiles,fantasy,fixtures);history=prepare_team_historical_comparison(club_id,historical);history["profiles"]=prepare_team_profile_percentiles(hprofiles,hid) if history["available"] else {};manager_rows=managers[managers.club_id.astype(str).eq(club_id)].sort_values("matches",ascending=False);formation_rows=formations[formations.club_id.astype(str).eq(club_id)].sort_values("matches",ascending=False);venue_rows=venues[venues.club_id.astype(str).eq(club_id)];hmanager_rows=hmanagers_all[hmanagers_all.club_id.astype(str).eq(hid)].sort_values("matches",ascending=False);hformation_rows=hformations_all[hformations_all.club_id.astype(str).eq(hid)].sort_values("matches",ascending=False);hvenue_rows=hvenues_all[hvenues_all.club_id.astype(str).eq(hid)];historical_allowed=historical_allowed_all[historical_allowed_all.get("opponent_id",pd.Series(index=historical_allowed_all.index,dtype=object)).astype(str).eq(hid)];tactical=tactical_all[tactical_all.club_id.astype(str).eq(club_id)];historical_tactical=historical_tactical_all[historical_tactical_all.club_id.astype(str).eq(hid)] if history["available"] else historical_tactical_all.iloc[0:0];manager=manager_rows.iloc[0] if not manager_rows.empty else pd.Series(dtype=object);formation=formation_rows.iloc[0] if not formation_rows.empty else pd.Series(dtype=object);_header(ui,selected,overview["summary"],manager,formation);tabs=ui.tabs(list(TABS));current_bundle=get_historical_team_advanced(data,club_id,season=season_id,ui=ui);pieces=current_bundle.set_pieces
     if not pieces.empty:pieces=pieces[pieces.window.eq("SEASON")&pieces["rank"].le(3)]
-    with tabs[0]:_overview(ui,club_id,overview,history,manager,formation,formation_rows,pieces,tactical,historical_tactical)
+    with tabs[0]:
+        _published_club_expected(ui,club_id,season_id)
+        _overview(ui,club_id,overview,history,manager,formation,formation_rows,pieces,tactical,historical_tactical)
     with tabs[1]:_match_analysis(ui,matches,history["matches"],club_id,fantasy[fantasy.club_id.astype(str).eq(club_id)],context_all[context_all.club_id.astype(str).eq(club_id)],historical_context_all[historical_context_all.club_id.astype(str).eq(hid)])
     with tabs[2]:_tactical(ui,matches,history["matches"],events,club_id,manager_rows,formation_rows,venue_rows,data,hmanager_rows,hformation_rows,hvenue_rows,tactical,historical_tactical)
     with tabs[3]:_fantasy(ui,fantasy,position,club_id,historical_allowed)

@@ -3,6 +3,7 @@
   "season": "2627",
   "paths": [
     "data/quality/season_2627/smart_refresh_latest.json",
+    "data/models/season_2627/club_expected_by_match_2627.csv",
     "data/models/season_2627/advanced/advanced_player_match_2627.csv",
     "data/models/season_2627/advanced/formation_player_usage_2627.csv",
     "data/models/season_2627/advanced/historical_fantasy_allowed_ranked_2627.csv",

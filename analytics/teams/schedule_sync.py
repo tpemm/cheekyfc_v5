@@ -125,7 +125,7 @@ def reconcile(fixtures, observations, periods, *, now, history=None, max_age_hou
                 for (kickoff, status), support in candidates.items():
                     sources = {item["source"] for item in support}
                     primary = "sofascore" in sources
-                    official = 'official_newcastle' in sources
+                    official = bool(sources & {'official_newcastle', 'official_premierleague'})
                     payload_agrees = kickoff is not None and any(p["kickoff"] == kickoff for p in payloads)
                     unchanged = kickoff == old and status == ("postponed" if row.status in {"postponed", "tbd"} else "scheduled")
                     primary_conflict = any(i["source"] == "sofascore" and (i["kickoff"], "postponed" if i.get("status") in {"postponed", "tbd"} else "scheduled") != (kickoff,status) for i in fresh)
@@ -143,6 +143,10 @@ def reconcile(fixtures, observations, periods, *, now, history=None, max_age_hou
                         rule = "fresh retained provider unchanged" if state == "CURRENT" else "independent schedules agree" if len({x['source'] for x in supporters}) >= 2 else "fresh primary and completed payload agree"
                         if any(i['source']=='official_newcastle' for i in supporters):
                             rule='reviewed official club reschedule announcement'
+                        elif any(i['source']=='official_premierleague' for i in supporters):
+                            rule='reviewed official league reschedule announcement'
+                elif not fresh and row.schedule_state in ACCEPTED and not any(p["kickoff"] != old for p in payloads) and any(p["source"]=="bzzoiro" for p in payloads):
+                    state, rule = row.schedule_state, "validated completed Bzzoiro fixture agrees with retained kickoff"
                 elif fresh or any(p["kickoff"] != old for p in payloads):
                     state, rule = "SCHEDULE_DISAGREEMENT", "insufficient or conflicting reschedule evidence"
         if state == "SCHEDULE_DISAGREEMENT" and proposal == old:
@@ -157,8 +161,9 @@ def reconcile(fixtures, observations, periods, *, now, history=None, max_age_hou
             out.at[index, "date"] = proposal[:10] if proposal else None
             out.at[index, "fantrax_period"] = period
             out.at[index, "status"] = "postponed" if proposed_status == "postponed" else row.status
-            out.at[index, "schedule_source"] = "+".join(sorted({i["source"] for i in supporters}))
-            out.at[index, "schedule_checked_at"] = utc(now)
+            if supporters:
+                out.at[index, "schedule_source"] = "+".join(sorted({i["source"] for i in supporters}))
+                out.at[index, "schedule_checked_at"] = utc(now)
         out.at[index, "schedule_state"] = state
         evidence = [{k:_text(i.get(k)) for k in ("source","kind","provider_match_id","kickoff","status","observed_at","evidence_path","evidence_hash")} for i in items]
         old_period = int(row.fantrax_period) if pd.notna(row.fantrax_period) else None
@@ -216,7 +221,10 @@ def acquisition_readiness(root, frame, *, season='2627', now=None):
     authorizes a row. A historical proof never updates schedule evidence dates.
     """
     from integrations.whoscored.controller import validate_completed_cache
+    from integrations.bzzoiro.fixture_evidence import completed_observations
     instant=pd.Timestamp(utc(now or pd.Timestamp.now(tz='UTC')))
+    bzz_kickoffs = {item['canonical_match_id']:pd.Timestamp(item['kickoff'])
+                    for item in completed_observations(root, frame, season)}
     allowed=[];blocked=[];historical=[]
     for index,row in frame.iterrows():
         kickoff=pd.to_datetime(row.get('kickoff_time'),utc=True,errors='coerce')
@@ -226,6 +234,8 @@ def acquisition_readiness(root, frame, *, season='2627', now=None):
         proof=False
         if accepted and pd.notna(kickoff) and kickoff<instant and pd.notna(row.get('whoscored_match_id')):
             proof=validate_completed_cache(root/f'data/raw/whoscored/{season}/poc',row.to_dict())['cache_valid']
+        if accepted and pd.notna(kickoff) and kickoff<instant and not proof:
+            proof = bzz_kickoffs.get(row.match_id) == kickoff
         if fresh or proof:
             allowed.append(index)
             if proof and not fresh:historical.append(str(row.match_id))
@@ -234,10 +244,32 @@ def acquisition_readiness(root, frame, *, season='2627', now=None):
     return frame.loc[allowed].copy(),{'blocked_fixtures':blocked,'historical_validated':historical}
 
 
-def read_sync_guard(root: Path, season="2627", *, canonical_match_id=None, whoscored_match_id=None, now=None, allow_partial=False):
+def read_sync_guard(root: Path, season="2627", *, canonical_match_id=None, whoscored_match_id=None, now=None, allow_partial=False, through_period=None):
     path = root/f"data/quality/season_{season}/schedule_sync_latest.json"
     report = json.loads(path.read_text()) if path.exists() else {}
     scoped = canonical_match_id is not None or whoscored_match_id is not None
+    if through_period is not None:
+        if scoped or allow_partial:
+            raise ValueError("Choose one fixture validation scope")
+        if report.get("status") not in {"CURRENT", "PARTIAL"}:
+            raise ValueError("Schedule synchronization is missing or blocked")
+        frame = pd.read_csv(root/f"data/models/season_{season}/team_matches_{season}.csv")
+        periods = pd.to_numeric(frame["fantrax_period"], errors="coerce")
+        kickoffs = pd.to_datetime(frame["kickoff_time"], utc=True, errors="coerce")
+        expected = periods.le(through_period)
+        if not periods.eq(through_period).any():
+            raise ValueError(f"No canonical fixtures for GW{through_period}")
+        cutoff_kickoff = kickoffs[expected].max()
+        unknown = periods.isna() & (kickoffs.isna() | kickoffs.le(cutoff_kickoff))
+        if unknown.any():
+            raise ValueError("Unattributed fixtures may fall inside the requested cutoff")
+        selected = frame.loc[expected].copy()
+        safe, _ = acquisition_readiness(root, selected, season=season, now=now)
+        held = set(selected["match_id"]) - set(safe["match_id"])
+        if held:
+            raise ValueError(f"Schedule synchronization required through GW{through_period}: "
+                             + ", ".join(sorted(held)))
+        return selected
     if allow_partial and not scoped:
         if not report or report.get('status') not in {'CURRENT','PARTIAL'}:
             raise ValueError('Schedule synchronization is missing or blocked: '+str(report.get('error',report.get('status','missing'))))
@@ -269,5 +301,7 @@ def read_sync_guard(root: Path, season="2627", *, canonical_match_id=None, whosc
         if pd.isna(checked) or checked > instant or instant-checked > pd.Timedelta(hours=48):
             raise ValueError('Schedule synchronization required for requested fixture')
     else:
-        require_reconciled(frame,now=now)
+        _, detail = acquisition_readiness(root, frame, season=season, now=now)
+        if detail['blocked_fixtures']:
+            raise ValueError(f"Schedule synchronization required for {len(detail['blocked_fixtures'])} eligible fixtures")
     return frame
