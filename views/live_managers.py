@@ -52,6 +52,10 @@ def render(season_id:str,*,data_manager:DataManager|None=None,season_manager:Sea
     if managers.empty:ui.info("Run Refresh League in Operations Center to build live manager analytics.");return
     live_state=get_current_state()
     ui.caption(freshness_caption(live_state))
+    if "source_coverage" in weeks:
+        provisional = weeks.loc[weeks.source_coverage.astype(str).str.startswith("Provisional Fantrax scoring"), "period"]
+        if not provisional.empty:
+            ui.caption(f"GW{int(pd.to_numeric(provisional).max())} official scores are provisional.")
     managers=overlay_manager_names(managers,live_state["teams"])
     ownership=_load(data,"player_ownership",season_id,namespace,ui)
     players=overlay_player_state(players,ownership,live_state)

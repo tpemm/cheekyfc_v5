@@ -147,7 +147,13 @@ def render(season_id:str,*,data_manager:DataManager|None=None,season_manager:Sea
     current_period=int(pd.to_numeric(weeks.get("period"),errors="coerce").max()) if not weeks.empty else None
     current_matchups=frames["weekly_matchups"][pd.to_numeric(frames["weekly_matchups"].get("period"),errors="coerce").eq(current_period)].copy() if current_period else pd.DataFrame()
     completed=not current_matchups.empty and current_matchups.get("status",pd.Series(index=current_matchups.index,dtype=object)).astype(str).str.lower().isin({"completed","complete","final"}).all()
-    section_header(ui,f"GW{current_period} Results" if completed else f"GW{current_period} Live Matchups" if current_period else "Current GW","Completed Fantrax results." if completed else "Current Fantrax active-lineup scores; results remain provisional until the period finalizes.")
+    provisional = bool(current_period and weeks.loc[pd.to_numeric(weeks.period).eq(current_period),
+        "source_coverage"].astype(str).str.startswith("Provisional Fantrax scoring").any()) if "source_coverage" in weeks else False
+    title = (f"GW{current_period} Provisional Results" if provisional else f"GW{current_period} Results"
+             if completed else f"GW{current_period} Live Matchups" if current_period else "Current GW")
+    subtitle = ("Reconciled Fantrax scores. Scoring close and correction checks are pending." if provisional
+                else "Completed Fantrax results." if completed else "Current Fantrax active-lineup scores. Results remain provisional until the period finalizes.")
+    section_header(ui,title,subtitle)
     if current_matchups.empty:ui.info("Current matchup scores are not available yet.")
     else:
         games=current_matchups.rename(columns={"home_manager":"Home","away_manager":"Away","home_score":"Home Score","away_score":"Away Score","status":"Status"})
