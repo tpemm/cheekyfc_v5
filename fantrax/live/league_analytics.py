@@ -180,6 +180,32 @@ def first_league_kickoffs(fixtures):
     return dated.groupby("period", as_index=False).first_kickoff.min()
 
 
+def _monthly_rankings(part):
+    score = "fantasy_points" if "fantasy_points" in part else "total_score"
+    part = part.assign(wins=part.result.eq("W"), draws=part.result.isin(["D", "T"]), losses=part.result.eq("L"))
+    names = part.sort_values("period").drop_duplicates("manager_id", keep="last").set_index("manager_id").manager_name
+    grouped = part.groupby("manager_id").agg(wins=("wins", "sum"), draws=("draws", "sum"),
+        losses=("losses", "sum"), points=(score, "sum")).sort_values(
+            ["wins", "draws", "losses", "points"], ascending=[False, False, True, False], kind="stable")
+    grouped["manager_name"] = names
+    return grouped
+
+
+def monthly_race_preview(current, award_weeks):
+    """Rank reconciled scores for display without changing official awards."""
+    if current is None:
+        return None
+    eligible = completed_manager_weeks(award_weeks)
+    part = eligible.loc[eligible.period.isin(current["expected_gameweeks"])] if not eligible.empty else eligible
+    coverage = part.get("source_coverage", pd.Series("", index=part.index))
+    return {
+        **current,
+        "leaderboard": _monthly_rankings(part).reset_index().to_dict("records") if not part.empty else [],
+        "preview_gameweeks": sorted(set(part.get("period", []))),
+        "provisional": bool(coverage.str.startswith("Provisional Fantrax scoring", na=False).any()),
+    }
+
+
 def manager_of_month_awards(weeks, *, as_of=None, config_path=None, calendar=None):
     """Rank each configured window and hold closed races with missing scoring."""
     path=config_path or Path(__file__).resolve().parents[2]/"config"/"league_award_periods_2627.json"
@@ -207,13 +233,7 @@ def manager_of_month_awards(weeks, *, as_of=None, config_path=None, calendar=Non
         leaderboard = []
         leaders = []
         if not part.empty:
-            score = "fantasy_points" if "fantasy_points" in part else "total_score"
-            part = part.assign(wins=part.result.eq("W"), draws=part.result.isin(["D", "T"]), losses=part.result.eq("L"))
-            names = part.sort_values("period").drop_duplicates("manager_id", keep="last").set_index("manager_id").manager_name
-            grouped = part.groupby("manager_id").agg(wins=("wins", "sum"), draws=("draws", "sum"),
-                losses=("losses", "sum"), points=(score, "sum")).sort_values(
-                    ["wins", "draws", "losses", "points"], ascending=[False, False, True, False], kind="stable")
-            grouped["manager_name"] = names
+            grouped = _monthly_rankings(part)
             leaderboard = grouped.reset_index().to_dict("records")
             fields = ["wins", "draws", "losses", "points"]
             leaders = grouped.loc[grouped[fields].eq(grouped.iloc[0][fields]).all(axis=1)].reset_index().to_dict("records")
@@ -235,12 +255,40 @@ def configured_manager_of_month(weeks, *, as_of=None, config_path=None, calendar
 LIVE_TABLE_COLUMNS=("Rank","Team","Movement","Record","Form","Pts / GW","Ghost / GW","Efficiency","Lineup Changes")
 
 
-def compact_league_table(summary:pd.DataFrame,weeks:pd.DataFrame)->pd.DataFrame:
-    rows=[];complete=completed_manager_weeks(weeks)
+def active_ghost_per_gameweek(weeks, active_weekly):
+    """Rate only when every included week has complete active-lineup evidence."""
+    required = {"manager_id", "period", "fantrax_player_id", "period_complete",
+                "active_start", "fantrax_points", "ghost_points"}
+    if weeks.empty or not required.issubset(active_weekly):
+        return pd.NA
+    selected = active_weekly.loc[active_weekly.period_complete.eq(True)
+        & active_weekly.active_start.eq(True) & active_weekly.period.isin(weeks.period)]
+    if selected.empty or selected.duplicated(["period", "fantrax_player_id"]).any():
+        return pd.NA
+    if not pd.to_numeric(selected.ghost_points, errors="coerce").notna().all():
+        return pd.NA
+    score_field = "fantasy_points" if "fantasy_points" in weeks else "total_score"
+    official = weeks.set_index("period")[score_field]
+    played = pd.to_numeric(selected.fantrax_points, errors="coerce")
+    if official.index.has_duplicates or not played.notna().all():
+        return pd.NA
+    active_scores = played.groupby(selected.period).sum()
+    if set(active_scores.index) != set(official.index) or not (active_scores - official).abs().le(.01).all():
+        return pd.NA
+    return pd.to_numeric(selected.ghost_points).sum() / len(official)
+
+
+def compact_league_table(summary:pd.DataFrame,weeks:pd.DataFrame,*,active_weekly=None)->pd.DataFrame:
+    rows=[];forms=[];complete=completed_manager_weeks(weeks)
     for manager in summary.to_dict("records"):
         manager_id=str(manager.get("manager_id"));own=complete[complete.get("manager_id",pd.Series(index=complete.index,dtype=object)).astype(str).eq(manager_id)] if not complete.empty else complete
         periods=own["period"].nunique() if not own.empty else 0
         ghost=pd.to_numeric(own.get("ghost_points"),errors="coerce") if "ghost_points" in own else pd.Series(dtype=float);ghost_rate=ghost.sum()/periods if periods and len(ghost)==len(own) and ghost.notna().all() else pd.NA
+        if active_weekly is not None:
+            active_ids = active_weekly.get("manager_id", pd.Series("",index=active_weekly.index)).astype(str)
+            ghost_rate = active_ghost_per_gameweek(own, active_weekly.loc[active_ids.eq(manager_id)])
+        form = own.loc[own.result.isin(["W", "D", "T", "L"]), ["period", "result"]].tail(5) if "result" in own else pd.DataFrame()
+        forms.append(tuple(form.itertuples(index=False, name=None)))
         efficiency=pd.to_numeric(own.get("lineup_efficiency_pct"),errors="coerce").mean() if "lineup_efficiency_pct" in own and own["lineup_efficiency_pct"].notna().all() and not own.empty else pd.NA
         transitions=own.sort_values("period").iloc[1:] if not own.empty else own
         changes=pd.to_numeric(transitions["lineup_changes"],errors="coerce").sum() if "lineup_changes" in transitions and not transitions.empty and transitions["lineup_changes"].notna().all() else pd.NA
@@ -248,7 +296,9 @@ def compact_league_table(summary:pd.DataFrame,weeks:pd.DataFrame)->pd.DataFrame:
             value=pd.to_numeric(manager.get(key),errors="coerce");return 0 if pd.isna(value) else int(value)
         record=f"{count('wins')}-{count('draws')}-{count('losses')}"
         rows.append({"Rank":manager.get("current_rank"),"Team":manager.get("fantasy_team_name") or manager.get("manager_name"),"Movement":manager.get("movement","\u2014"),"Record":record,"Form":manager.get("current_form") if periods else pd.NA,"Pts / GW":pd.to_numeric(manager.get("average_weekly_score"),errors="coerce") if periods else pd.NA,"Ghost / GW":ghost_rate,"Efficiency":efficiency,"Lineup Changes":changes})
-    return pd.DataFrame(rows,columns=LIVE_TABLE_COLUMNS)
+    table = pd.DataFrame(rows,columns=LIVE_TABLE_COLUMNS)
+    table.attrs["form_gameweeks"] = forms
+    return table
 
 
 def player_leaderboards(weekly:pd.DataFrame,*,include_live:bool=False)->dict[str,pd.DataFrame]:

@@ -153,21 +153,6 @@ def render_application(ui: Any = st, season_manager: SeasonManager | None = None
     context = by_label[selected_label]
     CURRENT_SEASON_ID = context.season_id
 
-    ui.markdown(
-        f"""
-        <div class="compact-header">
-            <div>
-                <div class="compact-kicker">{LEAGUE_NAME} · {selected_label}</div>
-                <div class="compact-title">{PAGE_ICON} {APP_NAME}</div>
-            </div>
-            <div class="compact-meta">
-                <span>{context.status.replace('_', ' ').title()}</span>
-                <span>v{APP_VERSION}</span>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
     ui.markdown(_GLOBAL_CSS, unsafe_allow_html=True)
 
     ui.sidebar.markdown(f"### {PAGE_ICON} {LEAGUE_NAME}")
@@ -187,6 +172,22 @@ def render_application(ui: Any = st, season_manager: SeasonManager | None = None
         ui.session_state["page_nav"] = page_options[0]
 
     page = ui.sidebar.radio("Page", page_options, key="page_nav")
+    if not (page == "Home" or (page == "League Hub" and context.season_id == "2627")):
+        ui.markdown(
+            f"""
+            <div class="compact-header">
+                <div>
+                    <div class="compact-kicker">{LEAGUE_NAME} · {selected_label}</div>
+                    <div class="compact-title">{PAGE_ICON} {APP_NAME}</div>
+                </div>
+                <div class="compact-meta">
+                    <span>{context.status.replace('_', ' ').title()}</span>
+                    <span>v{APP_VERSION}</span>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
     definition = get_page(page)
     ui.sidebar.divider()
     ui.sidebar.write("Season data:")

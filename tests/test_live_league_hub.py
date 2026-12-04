@@ -3,8 +3,9 @@ from __future__ import annotations
 import pandas as pd
 from pathlib import Path
 
-from views.live_league_hub import build_live_hub_model
-from fantrax.live.league_analytics import first_league_kickoffs, jester_awards, manager_of_month_awards, official_award_weeks
+from fantrax.live.league_analytics import monthly_race_preview
+from views.live_league_hub import build_live_hub_model, displayed_jesters, hub_period, latest_monthly_winner, monthly_card_values
+from fantrax.live.league_analytics import active_ghost_per_gameweek, first_league_kickoffs, jester_awards, manager_of_month_awards, official_award_weeks
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -52,16 +53,32 @@ def test_gw13_awards_use_reconciled_full_slates_and_stable_ids():
         13, "The Facerockers", 61.5, True)
     facers = leaders[leaders.manager_name.str.contains("Facerockers")].iloc[0]
     assert (facers["count"], facers.gameweeks, facers.provisional_count, facers.provisional_gameweeks) == (1, [8], 1, [13])
+    shown = displayed_jesters(leaders)
+    assert shown.loc[shown.manager_id.eq(facers.manager_id), "gameweeks"].iat[0] == [8, 13]
+    corrected = weeks.copy()
+    corrected.loc[corrected.period.eq(13) & corrected.manager_id.eq(facers.manager_id), "fantasy_points"] = 70
+    revised_games = matchups.copy()
+    for side in ("home", "away"):
+        mask = revised_games.period.eq(13) & revised_games[f"{side}_team_id"].eq(facers.manager_id)
+        revised_games.loc[mask, f"{side}_score"] = 70
+    revised = displayed_jesters(jester_awards(official_award_weeks(corrected, revised_games, teams.manager_id))[1])
+    assert revised.loc[revised.manager_id.eq(facers.manager_id), "gameweeks"].iat[0] == [8]
     calendar = first_league_kickoffs(pd.read_csv(model / "team_matches_2627.csv"))
     awards = manager_of_month_awards(eligible, calendar=calendar, as_of="2026-12-03")
     assert [a["expected_gameweeks"] for a in awards[:4]] == [
         list(range(1, 6)), list(range(6, 10)), list(range(10, 13)), list(range(13, 19))]
     assert [[entry["manager_name"].replace("🤡", "").strip() for entry in a["winner"]] for a in awards[:3]] == [
         ["tpem"], ["Berkshire’s Club"], ["Up the Arse-nal"]]
+    assert latest_monthly_winner(awards) == "November Manager of the Month: Up the Arse-nal"
     assert awards[3]["current"] and not awards[3]["included_completed_gws"]
+    december = monthly_race_preview(awards[3], eligible)
+    assert december["provisional"] and december["preview_gameweeks"] == [13]
+    assert len(december["leaderboard"]) == 12 and december["winner"] is None
     matchups.loc[matchups[matchups.period.eq(13)].index[0], "status"] = "live"
     incomplete = official_award_weeks(weeks, matchups, teams.manager_id)
     assert incomplete.period.max() == 12
+    empty = monthly_race_preview(awards[3], incomplete)
+    assert not empty["provisional"] and not empty["leaderboard"]
 
 
 def test_awards_preserve_ties_and_await_missing_scoring():
@@ -72,6 +89,7 @@ def test_awards_preserve_ties_and_await_missing_scoring():
     history, counts = jester_awards(scores)
     assert history.tied.tolist() == [True, True]
     assert counts["count"].tolist() == [1, 1]
+    assert displayed_jesters(counts).gameweeks.tolist() == [[1], [1]]
     calendar = pd.DataFrame({"period":[1, 2], "first_kickoff":["2026-08-27", "2026-09-30"]})
     awards = manager_of_month_awards(scores, calendar=calendar, as_of="2026-12-03")
     assert len(awards) == 9
@@ -105,10 +123,28 @@ def test_league_hub_award_cards_open_their_detail_views(monkeypatch):
     assert "5 Jesters" in app.button(key="hub_award_leader").label
     assert "epatel3" in app.button(key="hub_award_leader").label
     assert "61.5" in app.button(key="hub_award_latest").label
-    assert "Provisional" in app.button(key="hub_award_latest").label
-    assert "No eligible results yet" in app.button(key="hub_award_monthly").label
-    for key, title in (("latest", "Weekly Jester history"), ("leader", "Season Jester leaderboard"),
-                       ("monthly", "Season award calendar")):
+    assert "Provisional" not in app.button(key="hub_award_latest").label
+    assert "Current · December · Provisional" in app.button(key="hub_award_monthly").label
+    for key in ("latest", "leader", "monthly"):
         app.button(key=f"hub_award_{key}").click().run()
         assert not app.exception
-        assert any(title in item.value for item in app.markdown)
+        assert app.get("dialog")
+
+
+def test_monthly_card_top_three_and_between_gameweek_period():
+    assert monthly_card_values({"leaderboard":[]}) == ["No eligible results yet"]
+    assert monthly_card_values({"leaderboard":[{"manager_name":n} for n in ("B", "C", "A", "D")]}) == [
+        "1. B", "2. C", "3. A"]
+    assert monthly_card_values({"leaderboard":[{"manager_name":"A"}]}) == ["1. A"]
+    weeks = pd.DataFrame({"period":[13,14], "fantasy_points":[61.5,None]})
+    assert hub_period(weeks, {"healthy":True, "current_period":14}) == 13
+
+
+def test_ghost_rate_requires_full_active_coverage_at_matching_score_scope():
+    weeks = pd.DataFrame({"period":[1, 2], "fantasy_points":[5., 7.]})
+    active = pd.DataFrame({"period":[1, 2], "manager_id":["a", "a"], "fantrax_player_id":["p","p"],
+        "period_complete":[True, True], "active_start":[True, True],
+        "fantrax_points":[5., 7.], "ghost_points":[0., 6.]})
+    assert active_ghost_per_gameweek(weeks, active) == 3.
+    assert pd.isna(active_ghost_per_gameweek(weeks, active.iloc[:1]))
+    assert pd.isna(active_ghost_per_gameweek(weeks, active.assign(ghost_points=[None, 6])))
