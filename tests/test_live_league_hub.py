@@ -148,3 +148,15 @@ def test_ghost_rate_requires_full_active_coverage_at_matching_score_scope():
     assert active_ghost_per_gameweek(weeks, active) == 3.
     assert pd.isna(active_ghost_per_gameweek(weeks, active.iloc[:1]))
     assert pd.isna(active_ghost_per_gameweek(weeks, active.assign(ghost_points=[None, 6])))
+
+
+def test_covered_ghost_keeps_only_independently_reconciled_weeks():
+    from fantrax.live.league_analytics import covered_active_ghost
+    weeks = pd.DataFrame({"period": [1, 2, 3, 4], "fantasy_points": [10, 6, 8, 9]})
+    active = pd.DataFrame({
+        "manager_id": ["a"] * 5, "period": [1, 2, 3, 3, 4],
+        "fantrax_player_id": ["a", "a", "a", "a", "a"], "period_complete": [True] * 5,
+        "active_start": [True] * 5, "fantrax_points": [10, 6, 4, 4, 8],
+        "ghost_points": [0, None, 2, 2, 5],
+    })
+    assert covered_active_ghost(weeks, active) == {1: 0.0}

@@ -152,7 +152,31 @@ class ResearchUI:
 
     def overview_cards(self,player_id):
         from analytics.players.overview_records import kpi_records
-        return kpi_records(self,str(player_id))
+        from core.services.player_overview import overview_expected_bzzoiro, overview_participation
+        rows = kpi_records(self, str(player_id))
+        evidence = overview_participation(self.root, str(player_id), self.window,
+                                          as_of=self.service.population.query.as_of)
+        if evidence is not None:
+            for row in rows:
+                if row["metric_id"] in {"starts", "minutes_per_start", "xgi", "fantasy_points"}:
+                    row["native_participation"] = evidence
+        if self.provider == "BZZOIRO":
+            expected = overview_expected_bzzoiro(
+                self.root, str(player_id), self.window, as_of=self.service.population.query.as_of)
+            if expected is not None:
+                next(row for row in rows if row["metric_id"] == "xgi")["expected_display"] = expected
+        expected_card = next(row for row in rows if row["metric_id"] == "xgi")
+        components = expected_card.get("expected_display", {}).get("components")
+        if components is None:
+            components = {}
+            for field in ("xg", "xa"):
+                evidence = self.evidence(str(player_id), Metric(field, "Per 90"))
+                if evidence is not None:
+                    result = evidence.result
+                    components[field] = {"value": result.value, "denominator": result.denominator,
+                        "coverage": {"observed": result.observed_observations, "expected": result.expected_observations}}
+        expected_card["display_components"] = components
+        return rows
 
     def performance_trends(self,player_id,*,season="2627",recent=5,horizon=5,opponent_recent=None,venue='All'):
         """Independent local scope. Never consumes/mutates the global UI window."""

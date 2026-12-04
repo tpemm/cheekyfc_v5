@@ -99,18 +99,68 @@ def cards_html(records,scoring=None):
             if record['quality']=='frozen_historical':details.append('Frozen historical')
         if i < 2 and not any(record[k].get("rank") is not None for k in ("position", "overall")):
             details.insert(0,'Unranked · '+suppression_label(record))
+        native = record.get("native_participation")
+        native_value = None
+        if native is not None and i == 3:
+            native_value = native["starts"]
+            details = [f'{native["covered"]}/{native["requested"]} GWs verified',
+                       f'{native["appearances"]} apps · {native["substitutes"]} subs']
+        expected_display = record.get("expected_display")
+        if i == 4 and (native is not None or expected_display is not None):
+            expected = expected_display or record
+            coverage = expected["coverage"]
+            known = max(native["appearances"] if native else 0, coverage["expected"])
+            details = [f"{provider} · {number(expected['denominator'],0)} min · "
+                       f"{coverage['observed']}/{known} confirmed apps covered"]
+            if native and native["covered"] < native["requested"]:
+                details.append("Participation coverage incomplete")
+            if expected["status"] not in {"complete", "partial"}:
+                details.append(str(expected["status"]).capitalize())
+            provisional = expected.get("provisional_periods", ())
+            if provisional:
+                details.append("Provisional Bzzoiro · " + ", ".join(f"GW{p}" for p in provisional))
+        if native is not None and i == 5:
+            start, sub = native["start_minutes"], native["sub_minutes"]
+            native_value = start["value"]
+            details = [f'{start["covered"]}/{start["confirmed"]} confirmed starts with attributable minutes',
+                       f'{native["covered"]}/{native["requested"]} GWs verified',
+                       f'Minutes / Sub: {number(sub["value"], 1)} ({sub["covered"]}/{sub["confirmed"]} confirmed subs)']
         tooltip = f"{record['scope_label']} · {record['source']} · numerator {record['numerator']} / denominator {record['denominator']} {record['denominator_unit']} · {record['denominator_authority']} · {record['quality']} · {record['status']}"
         tooltip += " · " + "; ".join(record.get("suppression_reasons") or ())
         tooltip += " · " + str((record.get("metric_result") or {}).get("reason", ""))
         tooltip += ' · '+json.dumps(dict(provider=record.get('provider'),coverage=record.get('coverage'),metric_result=record.get('metric_result'),secondary=secondary,overall_reasons=record['overall'].get('suppression_reasons',())),default=str)
         primary=number(record['value'],0 if i==3 else 1 if i==5 else 2)
-        if i==3 and record['denominator_authority']=='verified':primary+=' / '+number(record['denominator'],0)
+        if i == 4 and expected_display is not None:
+            primary = number(expected_display["value"])
+            tooltip = "Bzzoiro paired player xG, xA and minutes · " + json.dumps(expected_display)
+        if native is not None and i in {3, 5}:
+            primary = number(native_value, 0 if i == 3 else 1)
+            tooltip = native["source"] + " · " + json.dumps(native)
+        if i==3 and native is None and record['denominator_authority']=='verified':primary+=' / '+number(record['denominator'],0)
+        if i == 0:
+            points = native["start_points"] if native else {}
+            start_count = record["denominator"]
+            if points.get("value") is not None and (record["value"] is None
+                    or points["covered"] > (start_count or 0)):
+                primary = number(points["value"])
+                start_count = points["covered"]
+                details = ["Unranked"]
+                tooltip = "Official Fantrax points in whole player-periods with only verified starts"
+            if primary != "—" and start_count is not None:
+                details.insert(0, f"{int(start_count)} verified " + ("start" if start_count == 1 else "starts"))
         fallback=''
         if i==2 and record['value'] is None and scoring and scoring.get('complete_data_context'):
             context=scoring['complete_data_context']
             eligibility='Eligibility unverified' if context['eligibility_authority']!='verified' else 'Eligibility verified'
             scope=context['scope_label']+' · '+scope_period_label(context['periods'])
             fallback=f'<span class="overview-fallback" title="{escape(json.dumps(context,default=str),quote=True)}">{number(context["value"])} through GW{context["through_period"]} · {escape(eligibility)}<br>{escape(scope)} · Unranked</span>'
+        if i == 4:
+            for field, metric in record.get("display_components", {}).items():
+                observed, expected = metric["coverage"]["observed"], metric["coverage"]["expected"]
+                known = max(expected, native["appearances"] if native else 0)
+                detail = (f'{field[0]}{field[1].upper()}/90 {number(metric["value"])} · '
+                          f'{number(metric["denominator"], 0)} compatible min · {observed}/{known} apps')
+                fallback += f'<span class="overview-fallback">{escape(detail)}</span>'
         cards.append(f'<div class="overview-card" title="{escape(tooltip,quote=True)}"><div class="overview-label">{label}</div><div class="overview-value">{primary}</div><div class="overview-detail">{escape(" · ".join(details))}{fallback}</div></div>')
     return '<div class="overview-kpis">'+"".join(cards)+"</div>"
 
@@ -126,9 +176,12 @@ def recent_html(records):
         status={'Played':'','Appearance':'','Blank':'Blank GW'}.get(status,status)
         if r.get('score') is None and r.get('scoring_status')=='pending_acquisition' and r.get('status')!='outside_eligibility':
             status='Blank GW · Data pending' if r.get('status')=='blank' else 'Data pending'
+        role = r.get("participation_role")
+        if role and r.get("status") not in {"outside_eligibility", "blank"}:
+            status = {"start": "Start", "substitute": "Sub", "mixed": "Starts and subs", "nonappearance": "DNP"}[role]
         opponents = " · ".join(f"{o.get('opponent_abbreviation') or str(o.get('opponent_id','?')).replace('_',' ').title()} ({o.get('home_away','?')})" for o in r.get("opponents", []))
         title = f"{r.get('reason','')} · {r.get('score_status')} · {r.get('fixture_status')} · {r.get('eligibility_status')} · {r.get('source')}"
-        title+=' · '+str(r.get('opponents',[]))
+        title+=' · '+str(r.get('opponents',[]))+' · '+str(r.get('participation_source',''))
         metadata=escape(opponents)+(f'<br>{escape(status)}' if status else '')
         tiles.append(f'<div class="overview-tile overview-recent" title="{escape(title,quote=True)}"><span class="overview-label">GW{r["gameweek"]}</span><strong>{score}</strong><div class="overview-detail">{metadata}</div></div>')
     return '<div class="overview-periods">'+"".join(tiles)+"</div>"

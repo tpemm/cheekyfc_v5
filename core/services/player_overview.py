@@ -6,7 +6,8 @@ from io import BytesIO
 from pathlib import Path
 import pandas as pd
 from analytics.players.period_tiles import period_tiles,upcoming_tiles,current_club,complete_schedule,scoring_period_evidence
-from analytics.players.windows import resolve_window,WindowSpec
+from analytics.players.windows import resolve_window,WindowSpec,truth
+from analytics.players.metric_contracts import finite
 from analytics.players.eligibility import resolve_eligibility
 from core.services.player_period_research import load_research
 from core.services.player_comparison import historical_research_inputs
@@ -80,6 +81,156 @@ def fixture_tiles(root,player_id,n=5,*,as_of=None):
     return result
 
 
+def _native_participation(weekly, player_id, periods):
+    """Read native period participation without attributing it to a match."""
+    own = weekly.loc[weekly.fantrax_player_id.astype(str).eq(str(player_id)) & weekly.period.isin(tuple(periods))]
+    # Duplicate keys are unresolved as participation, independent of official scoring.
+    proven = {}
+    for row in own.loc[~own.period.duplicated(keep=False)].itertuples():
+        if str(getattr(row, "appearance_source", "")) != "fantrax_weekly":
+            continue
+        start_source = getattr(row, "start_source", None)
+        source_fields = str(getattr(row, "source_fields", "")).split(",")
+        if str(start_source) != "fantrax_weekly" and not (pd.isna(start_source) and "start" in source_fields):
+            continue
+        apps, starts = finite(row.appearance), finite(row.start)
+        if apps is None or starts is None or not (apps.is_integer() and starts.is_integer() and 0 <= starts <= apps):
+            continue
+        mins = finite(row.minutes) if str(getattr(row, "minutes_source", "")) == "fantrax_weekly" else None
+        if mins is not None and (mins < 0 or (apps == 0 and mins != 0)):
+            mins = None
+        role = ("nonappearance" if apps == 0 else "substitute" if starts == 0
+                else "start" if starts == apps else "mixed")
+        proven[int(row.period)] = {
+            "appearances": int(apps), "starts": int(starts), "substitutes": int(apps - starts),
+            "minutes": mins, "role": role, "source": "Fantrax detailed player-period",
+            "official_start_points": finite(getattr(row, "fantasy_points", None))
+            if role == "start" and getattr(row, "fantasy_points_authority", None) in
+            {"FANTRAX_DETAILED_CSV", "FANTRAX_VERIFIED_LIVE_SCORING"} else None,
+        }
+    return proven
+
+
+def _period_participation(weekly, log, player_id, scope):
+    proven = _native_participation(weekly, player_id, scope.periods)
+    # A verified single-fixture appearance can fill a period with no native
+    # participation. Missing or unresolved fixtures cannot stand in for DNP.
+    matches = log.loc[
+        log.fantrax_player_id.astype(str).eq(str(player_id))
+        & log.canonical_match_id.isin(scope.match_ids)
+        & log.fantrax_period.notna()
+        & log.attribution_status.eq("EXACT_SINGLE_FIXTURE_PERIOD")
+    ]
+    for row in matches.itertuples():
+        period = int(row.fantrax_period)
+        if period in proven or not truth(row.appeared) or pd.isna(row.started):
+            continue
+        started = truth(row.started)
+        # The period adapter can relabel a merged minute value. Only an
+        # independently exact match source is eligible here.
+        source = str(row.minutes_source)
+        minutes = finite(row.minutes) if "EXACT" in source and "DERIVED" not in source else None
+        proven[period] = {"appearances": 1, "starts": int(started), "substitutes": int(not started),
+                          "minutes": minutes, "role": "start" if started else "substitute",
+                          "source": "Reconciled single-fixture lineup"}
+    return proven
+
+
+def overview_participation(root, player_id, window, *, as_of):
+    root = str(Path(root).resolve())
+    fixtures, _, periods, status, _, _, _, weekly = _frames(root, _signatures(_paths(root)))
+    log, _ = load_research(root)
+    scope = resolve_window("2627", WindowSpec.from_label(window), periods, status, fixtures, log, as_of=as_of)
+    proven = _period_participation(weekly, log, player_id, scope)
+    if not proven:
+        return None
+    known = tuple(proven.values())
+
+    def rate(count_field, role):
+        compatible = [row for row in known if row["role"] == role and row["minutes"] is not None]
+        covered = sum(row[count_field] for row in compatible)
+        return {"value": sum(row["minutes"] for row in compatible) / covered if covered else None,
+                "covered": covered, "confirmed": sum(row[count_field] for row in known)}
+
+    scored = [row for row in known if row.get("official_start_points") is not None]
+    scored_starts = sum(row["starts"] for row in scored)
+    start_points = {"value": sum(row["official_start_points"] for row in scored) / scored_starts
+                    if scored_starts else None, "covered": scored_starts}
+    return {"start_points": start_points, "source": " + ".join(sorted({row["source"] for row in known})),
+            "covered": len(known), "requested": len(scope.periods),
+            "starts": sum(row["starts"] for row in known),
+            "appearances": sum(row["appearances"] for row in known),
+            "substitutes": sum(row["substitutes"] for row in known),
+            "start_minutes": rate("starts", "start"),
+            "sub_minutes": rate("substitutes", "substitute")}
+
+
+def bzzoiro_overview_rate(rows, matched_ids, periods):
+    """Single-model display sample. Match/rank eligibility is evaluated elsewhere."""
+    from analytics.players.metric_engine import observation_metric
+
+    accepted = rows.fixture_validated.map(truth)
+    selected = rows.loc[rows.canonical_match_id.isin(matched_ids)
+                        | (accepted & rows.fantrax_period.isin(periods))].copy()
+    # Keep unfixed historical selection intact, while requiring an explicit
+    # passed fixture gate for any newly introduced provider player-match.
+    selected = selected.loc[selected.fixture_validated.isna() | selected.fixture_validated.map(truth)]
+    selected["appeared"] = pd.to_numeric(selected.bzzoiro_minutes, errors="coerce").gt(0)
+    def measure(field):
+        result = observation_metric(selected, field, season="2627", scope_id="overview-bzzoiro",
+                                    basis="Per 90", provider="BZZOIRO")
+        observed = selected.appeared
+        for component in (("xg", "xa") if field == "xgi" else (field,)):
+            observed = observed & selected["bzzoiro_" + component].notna()
+        provisional = sorted(set(selected.loc[observed & selected.player_snapshot_status.eq("PROVISIONAL"),
+                                               "fantrax_period"].dropna().astype(int)))
+        return {"value": result.value, "denominator": result.denominator, "status": result.status,
+                "coverage": {"observed": result.observed_observations, "expected": result.expected_observations},
+                "provisional_periods": provisional}
+
+    return {**measure("xgi"), "components": {field: measure(field) for field in ("xg", "xa")}}
+
+
+
+@lru_cache(maxsize=4)
+def _bzzoiro_provider_frame(path, revision):
+    return pd.read_csv(path, low_memory=False)
+
+
+def overview_expected_bzzoiro(root, player_id, window, *, as_of):
+    root = Path(root).resolve()
+    path = root / "data/models/season_2627/provider_player_match_2627.csv"
+    if not path.is_file():
+        return None
+    revision = path.stat()
+    rows = _bzzoiro_provider_frame(str(path), (revision.st_mtime_ns, revision.st_size))
+    if not {"fixture_validated", "player_snapshot_status"}.issubset(rows):
+        return None
+    own = rows.loc[rows.fantrax_player_id.astype(str).eq(str(player_id))]
+    if not own.fixture_validated.map(truth).any():
+        return None
+    fixtures, _, periods, status, _, _, _, _ = _frames(str(root), _signatures(_paths(root)))
+    log, _ = load_research(root)
+    spec = WindowSpec.from_label(window)
+    scope = resolve_window("2627", spec, periods, status, fixtures, log, as_of=as_of)
+    # A separately validated provider snapshot can enter the expected-stat
+    # window once its last fixture is proven finished, without closing Fantrax.
+    period_set = set(scope.periods)
+    if "period_finished_at" in rows:
+        finished = pd.to_datetime(rows.period_finished_at, utc=True, errors="coerce")
+        period_set.update(rows.loc[rows.fixture_validated.map(truth)
+                                   & finished.le(pd.to_datetime(as_of, utc=True)),
+                                   "fantrax_period"].dropna().astype(int))
+    selected_periods = sorted(period_set)
+    if spec.kind == "last_gws":
+        selected_periods = selected_periods[-spec.n:]
+    elif spec.kind == "gw":
+        selected_periods = [p for p in selected_periods if p == spec.period]
+    canonical_appearances = log.loc[log.fantrax_player_id.astype(str).eq(str(player_id))
+        & log.appeared.map(truth) & log.fantrax_period.isin(selected_periods), "canonical_match_id"]
+    return bzzoiro_overview_rate(own, set(canonical_appearances), selected_periods)
+
+
 def recent_tiles(root,player_id,n=5,*,season="2627",as_of=None,membership=None):
     now=pd.Timestamp.now(tz="UTC") if as_of is None else pd.to_datetime(as_of,utc=True)
     if season=="2526":
@@ -97,7 +248,12 @@ def recent_tiles(root,player_id,n=5,*,season="2627",as_of=None,membership=None):
     records=period_tiles(player_id,weekly,log,fixtures,periods,status,as_of=now,n=n,eligibility=proof,schedule_complete=full)
     evidence=scoring_period_evidence(player_id,weekly,periods,status,scope,as_of=now)
     names=clubs.set_index('canonical_club_id')
+    participation = _period_participation(weekly, log, player_id, scope)
     for record in records:
+        player_period = participation.get(record["gameweek"])
+        if player_period is not None:
+            record["participation_role"] = player_period["role"]
+            record["participation_source"] = player_period["source"]
         record['scoring_status']='pending_acquisition' if record['gameweek'] in evidence['pending_periods'] else record['score_status']
         for opponent in record['opponents']:
             if opponent['opponent_id'] in names.index:

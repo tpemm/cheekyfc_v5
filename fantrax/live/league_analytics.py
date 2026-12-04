@@ -278,15 +278,30 @@ def active_ghost_per_gameweek(weeks, active_weekly):
     return pd.to_numeric(selected.ghost_points).sum() / len(official)
 
 
+def covered_active_ghost(weeks, active_weekly):
+    """Apply the existing reconciliation gate independently to each manager-week."""
+    verified = {}
+    groups = dict(tuple(active_weekly.groupby("period"))) if "period" in active_weekly else {}
+    for period, week in weeks.groupby("period") if "period" in weeks else ():
+        if period in groups:
+            total = active_ghost_per_gameweek(week, groups[period])
+            if pd.notna(total):
+                verified[int(period)] = float(total)
+    return verified
+
+
 def compact_league_table(summary:pd.DataFrame,weeks:pd.DataFrame,*,active_weekly=None)->pd.DataFrame:
-    rows=[];forms=[];complete=completed_manager_weeks(weeks)
+    rows=[];forms=[];ghost_coverage=[];complete=completed_manager_weeks(weeks)
     for manager in summary.to_dict("records"):
         manager_id=str(manager.get("manager_id"));own=complete[complete.get("manager_id",pd.Series(index=complete.index,dtype=object)).astype(str).eq(manager_id)] if not complete.empty else complete
         periods=own["period"].nunique() if not own.empty else 0
         ghost=pd.to_numeric(own.get("ghost_points"),errors="coerce") if "ghost_points" in own else pd.Series(dtype=float);ghost_rate=ghost.sum()/periods if periods and len(ghost)==len(own) and ghost.notna().all() else pd.NA
         if active_weekly is not None:
             active_ids = active_weekly.get("manager_id", pd.Series("",index=active_weekly.index)).astype(str)
-            ghost_rate = active_ghost_per_gameweek(own, active_weekly.loc[active_ids.eq(manager_id)])
+            verified = covered_active_ghost(own, active_weekly.loc[active_ids.eq(manager_id)])
+            numerator = sum(verified.values())
+            ghost_rate = numerator / len(verified) if verified else pd.NA
+            ghost_coverage.append((tuple(verified), periods, numerator))
         form = own.loc[own.result.isin(["W", "D", "T", "L"]), ["period", "result"]].tail(5) if "result" in own else pd.DataFrame()
         forms.append(tuple(form.itertuples(index=False, name=None)))
         efficiency=pd.to_numeric(own.get("lineup_efficiency_pct"),errors="coerce").mean() if "lineup_efficiency_pct" in own and own["lineup_efficiency_pct"].notna().all() and not own.empty else pd.NA
@@ -298,6 +313,7 @@ def compact_league_table(summary:pd.DataFrame,weeks:pd.DataFrame,*,active_weekly
         rows.append({"Rank":manager.get("current_rank"),"Team":manager.get("fantasy_team_name") or manager.get("manager_name"),"Movement":manager.get("movement","\u2014"),"Record":record,"Form":manager.get("current_form") if periods else pd.NA,"Pts / GW":pd.to_numeric(manager.get("average_weekly_score"),errors="coerce") if periods else pd.NA,"Ghost / GW":ghost_rate,"Efficiency":efficiency,"Lineup Changes":changes})
     table = pd.DataFrame(rows,columns=LIVE_TABLE_COLUMNS)
     table.attrs["form_gameweeks"] = forms
+    table.attrs["ghost_coverage"] = ghost_coverage
     return table
 
 
