@@ -82,3 +82,19 @@ def test_bzzoiro_gate_preserves_missing_minutes_for_partial_double_gameweek():
     assert _validated_provider_appearances(rows, fixtures, scope, pd.Timestamp("2026-12-04T00:00Z")) == {
         ("p", 13): (1, None), ("q", 13): (1, 40),
     }
+
+
+def test_nonappearance_tiles_show_official_points_and_keep_reason():
+    record = {"appearances": 0, "role": "nonappearance", "official_period_points": 0}
+    assert "<strong>0</strong><small>DNP</small>" in form_tile(13, record)
+    unused = form_tile(13, {**record, "role": "unused_bench"})
+    assert "<strong>0</strong><small>DNP</small>" in unused
+    assert "Confirmed unused Premier League substitute" in unused
+    outside = form_tile(13, {**record, "fixture_observations": [{"role": "nonappearance"}]})
+    assert "Confirmed outside the Premier League squad" in outside
+    missing = form_tile(13, {**record, "official_period_points": None})
+    assert "Official points unavailable" in missing and missing.endswith(">DNP</span>")
+    unknown = form_tile(13, {"appearances": None, "role": "unknown", "percentile": None,
+                            "source": "Fantrax", "position": "F", "peers": 0,
+                            "official_appearance_points": 0})
+    assert "<strong>0</strong><small>—</small>" in unknown and "Participation unknown" in unknown

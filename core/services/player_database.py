@@ -116,6 +116,8 @@ def _augment_form_periods(weekly, scope, pid, records, provider):
         record = records.get(gw)
         support = provider.get((pid, gw))
         if record is not None:
+            if record["appearances"] == 0:
+                record["official_period_points"] = points
             if support and record["appearances"] == support[0] and record["minutes"] is None and support[1] is not None:
                 record.update(minutes=support[1], source=record["source"] + " + validated Bzzoiro minutes")
             continue

@@ -72,10 +72,21 @@ def number(value):
 def form_tile(period, record):
     if not record:
         return f'<span class="pdb-tile" title="GW{period} · Participation, official points and verified minutes unavailable">—</span>'
-    if record["role"] == "unused_bench":
-        return f'<span class="pdb-tile" title="GW{period} · Confirmed unused Premier League substitute">Unused</span>'
     if record["appearances"] == 0:
-        return f'<span class="pdb-tile" title="GW{period} · Confirmed nonappearance">DNP</span>'
+        reason = "Confirmed nonappearance"
+        if record["role"] == "unused_bench":
+            reason = "Confirmed unused Premier League substitute"
+        elif record.get("fixture_observations") and all(
+            fixture["role"] == "nonappearance" for fixture in record["fixture_observations"]
+        ):
+            reason = "Confirmed outside the Premier League squad"
+        score = record.get("official_period_points", record.get("official_appearance_points"))
+        if score is None:
+            reason += " · Official points unavailable"
+            content = "DNP"
+        else:
+            content = f"<strong>{number(score)}</strong><small>DNP</small>"
+        return f'<span class="pdb-tile" title="GW{period} · {reason}">{content}</span>'
     percentile = record["percentile"]
     band = ("top" if percentile > 75 else "bottom" if percentile <= 25 else "mid") if percentile is not None else "neutral"
     count = record["appearances"]
