@@ -13,7 +13,7 @@ from analytics.players.comparison import COMPARE_KEY, add_compare, clear_compare
 from analytics.players.comparison_display import COMPARE_CARD_CSS, comparison_card_html, comparison_cards, comparison_exact_table, comparison_table_styler
 from analytics.players.match_analysis import calculate_home_away_split, calculate_points_breakdown, match_research_summary, prepare_gameweek_table, prepare_last_n_periods, prepare_match_research_frame, prepare_match_research_table, prepare_player_gameweek_frame, production_distribution, supported_optional_columns
 from analytics.players.profile_overview import DEFAULT_RADAR_KEYS, OVERVIEW_METRICS, exact_stats_frame, overview_radar_records, valid_radar_records
-from analytics.players.research_overview import ATTACKING_AXES, DEFENSIVE_AXES, FANTASY_AXES, fixed_radar_records, fixture_cards_html, format_overview_value, historical_profile_availability, next_fixtures, overview_gameweek_table, overview_kpis, overlay_current_ownership, overlay_current_summary, overlay_historical_advanced, ownership_text, preserve_canonical_club, set_piece_chips
+from analytics.players.research_overview import ATTACKING_AXES, DEFENSIVE_AXES, FANTASY_AXES, fixed_radar_records, fixture_cards_html, format_overview_value, historical_profile_availability, next_fixtures, overview_gameweek_table, overview_kpis, overlay_current_ownership, overlay_current_summary, overlay_historical_advanced, ownership_text, current_club_frame, set_piece_chips
 from analytics.players.ranking import sort_by_metric
 from analytics.advanced_descriptive import filter_pitch_events,apply_event_window,add_plot_coordinates
 from analytics.advanced_presentation import PLAYER_GROUPS, player_metric_group, player_snapshot, pitch_layer_summary, role_share_frame
@@ -850,9 +850,11 @@ def render(season_id: str, *, data_manager: DataManager | None = None, season_ma
     subview=ui.segmented_control("Players view",["Player Database","Player Profile","Player Comparison"],default="Player Database",key="players_subview",label_visibility="collapsed",width="stretch")
     frame=_load(data,"live_player_analytics",season_id,namespace,ui); events=_load(data,"roster_change_events",season_id,namespace,ui); history=_load(data,"roster_history",season_id,namespace,ui); ownership=_load(data,"player_ownership",season_id,namespace,ui); weekly=_load(data,"live_player_weekly_enriched",season_id,namespace,ui); summary=_load(data,"current_player_season_summary",season_id,namespace,ui); match_log=_load(data,"current_player_match_log",season_id,namespace,ui);historical_profile=_load(data,"historical_player_research_profile",season_id,namespace,ui);provider_season=_load(data,"provider_player_season",season_id,namespace,ui);provider_matches=_load(data,"provider_player_match",season_id,namespace,ui)
     match_log,summary=player_period_research(data,season_id,match_log,summary)
-    frame=preserve_canonical_club(frame)
-    if weekly.empty:weekly=_load(data,"current_player_weekly",season_id,namespace,ui)
     clubs=_load(data,"premier_league_clubs",season_id,namespace,ui); fixtures=_load(data,"team_fixtures",season_id,namespace,ui)
+    club_weekly = _load(data,"current_player_weekly",season_id,namespace,ui)
+    if weekly.empty:
+        weekly = club_weekly
+    frame = current_club_frame(frame, club_weekly, clubs)
     if not frame.empty and not clubs.empty and not fixtures.empty:
         frame=enrich_players_with_fixtures(frame,clubs,fixtures)
     if frame.empty: ui.info("Run Refresh League in Operations Center to build live player analytics."); return
@@ -876,41 +878,58 @@ def render(season_id: str, *, data_manager: DataManager | None = None, season_ma
         state["live_player_id"]=options[label]
         selected_player=options[label]
     profile_controls=ui.columns(3) if profile_view else None
-    window="Season"
+    database_view = subview == "Player Database"
+    window = "Season"
+    if database_view:
+        search_box, availability_box, position_box, club_box, window_box, sort_box = (
+            ui.container(key="player_database_filters").columns(6)
+        )
+        settings = ui.popover("Settings")
+        rate_basis = settings.selectbox("Rate Basis", LIVE_RATE_BASES, index=1, key="live_database_rate")
+    else:
+        window_box = profile_controls[0] if profile_controls else ui
     if weekly.empty:
         window_label="No completed scoring periods"
     else:
-        window=(profile_controls[0] if profile_controls else ui).selectbox("Performance window",["Season","Last 3","Last 5","Last 10"],key="live_player_window",format_func=lambda value:"Full Season" if value=="Season" else value+" Fantrax GWs")
+        window=window_box.selectbox("Window" if database_view else "Performance window",["Season","Last 3","Last 5","Last 10"],key="live_player_window",format_func=lambda value:"Full Season" if value=="Season" else value+" Fantrax GWs")
         if not trends_only:
             frame,match_log,weekly,summary,window_label=apply_metric_window(data,season_id,frame,weekly,match_log,summary,window)
-        if not profile_view:ui.caption(f"Current performance coverage: {window_label}. Fantasy rates use starts; Per Game means Per Appearance. Metric coverage and estimated Ghost remain available in provenance.")
+        if not profile_view and not database_view:ui.caption(f"Current performance coverage: {window_label}. Detailed metric coverage and Ghost provenance are available in the table.")
     match_log=overlay_provider_matches(match_log,provider_matches)
-    if not profile_view:ui.caption(freshness_caption(live_state))
+    if not profile_view and not database_view:ui.caption(freshness_caption(live_state))
     research=None
     if str(season_id)=="2627" and hasattr(data,"resolve_path"):
-        controls=profile_controls[1:] if profile_controls else ui.columns(2)
+        controls = (settings, settings) if database_view else (profile_controls[1:] if profile_controls else ui.columns(2))
         provider=controls[0].selectbox("Current expected-stat provider",["BZZOIRO","UNDERSTAT"],key="research_provider",help="One named current model across summaries. Missing rows are never filled from the other model; frozen 2526 expected statistics retain Understat.")
         position=controls[1].selectbox("Comparison position",["Player default","G","D","M","F"],key="research_position",help="Multi-position players belong to every eligible Fantrax cohort; an ineligible selection suppresses their ranks.")
         root=data.resolve_path("current_player_match_log",season_id,"working").parents[3]
         research=ResearchUI(root,window,provider,None if position=="Player default" else position)
-        if not trends_only:
+        if subview == "Player Database":
+            frame = research.database_overlay(frame)
+        elif not trends_only:
             frame=research.overlay(frame)
-        if not profile_view:ui.caption("Shared research definitions · full eligibility populations stay independent of database filters · exact/estimated status and covered denominators are retained. Per-GW eligibility can remain qualified.")
+        if subview == "Player Comparison":ui.caption("Shared research definitions · full eligibility populations stay independent of database filters · exact/estimated status and covered denominators are retained. Per-GW eligibility can remain qualified.")
     state=getattr(ui,"session_state",st.session_state)
     if subview=="Player Database":
-        a,b,c,d,e=ui.columns(5)
-        search=a.text_input("Search"); availability=b.selectbox("Roster Status",ROSTER_STATUS_OPTIONS,index=0); rate_basis=c.selectbox("Rate Basis",LIVE_RATE_BASES,index=1,key="live_database_rate"); position=d.selectbox("Position",["All","G","D","M","F"])
+        search = search_box.text_input("Search")
+        availability = availability_box.selectbox("Availability", ROSTER_STATUS_OPTIONS, index=0)
+        position = position_box.selectbox("Position", ["All", "G", "D", "M", "F"])
         default_sort="Points" if live_sort_field(frame,rate_basis)!="fantrax_projected_points" else "Projected Points"
-        sort_by=e.selectbox("Sort By",SORT_OPTIONS,index=SORT_OPTIONS.index(default_sort))
+        sort_by=sort_box.selectbox("Sort By",SORT_OPTIONS,index=SORT_OPTIONS.index(default_sort))
         if rate_basis=="Per GW" and sort_by=="xGI":ui.caption("xGI per-GW sorting is unavailable: provider-specific period eligibility is not proven. Values remain missing for this sort.")
-        filtered=filter_players(frame,search=search,position=position)
+        clubs = sorted(frame.premier_league_club.dropna().unique())
+        club = club_box.selectbox("Club", ["All", *clubs])
+        filtered=filter_players(frame,search=search,position=position,club=club)
         filtered=filter_roster_status(filtered,availability)
         filtered=sort_players(filtered,live_sort_field(frame,rate_basis,sort_by),False)
-        display=live_database_frame(filtered,rate_basis); cols=list(display.columns)
-        if ui is st:
-            key="live_player_click"; config={"Player":st.column_config.ButtonColumn("Player",type="tertiary",on_click=_open_player,args=(key,filtered["fantrax_player_id"].astype(str).tolist()),key=key)}
-            ui.data_editor(display[cols],hide_index=True,use_container_width=True,disabled=[x for x in cols if x!="Player"],column_config=config,key="live_player_database")
-        else: ui.dataframe(display[cols],hide_index=True,use_container_width=True)
+        from components.player_database import database_html
+        from core.services.player_database import database_form
+
+        display = live_database_frame(filtered, rate_basis)
+        periods, form = database_form(research.root, research.service.identities, research.position) if research else ((), {})
+        ui.html(database_html(display, filtered.fantrax_player_id.astype(str), periods, form),
+                unsafe_allow_javascript=True)
+        ui.caption(freshness_caption(live_state))
     elif subview=="Player Profile":
         _compact_profile(ui,frame[frame["fantrax_player_id"].astype(str).eq(selected_player)].iloc[0],events,history,frame,weekly,pd.DataFrame(),match_log=match_log,fixtures=fixtures,data_manager=data,research=research,ownership_context=live_state,trends_only=trends_only)
     else:

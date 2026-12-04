@@ -68,7 +68,9 @@ def fixture_tiles(root,player_id,n=5,*,as_of=None):
     if n not in {5,8,10}:raise ValueError("Fixture horizon must be five, eight or ten")
     root=str(Path(root).resolve());signatures=_signatures(_paths(root))
     matches,fixtures,periods,status,history,clubs,identities,weekly=_frames(root,signatures)
-    club,identity_source=current_club(player_id,identities,clubs)
+    from analytics.players.research_overview import current_club_frame
+    current = identities.loc[identities.fantrax_player_id.astype(str).eq(str(player_id))]
+    club,identity_source=current_club(player_id,current_club_frame(current,weekly,clubs),clubs)
     cutoff=_clock(periods,status,matches,as_of)
     result=deepcopy(_future_cached(root,signatures,club,cutoff))
     result["buckets"]=result["buckets"][:n];result["horizon"]=n
@@ -79,6 +81,13 @@ def fixture_tiles(root,player_id,n=5,*,as_of=None):
     for bucket in result['buckets']:
         for fixture in bucket['fixtures']:fixture['opponent_abbreviation']=names.get(fixture.get('opponent_id'))
     return result
+
+
+def _official_weekly_points(row):
+    authority = getattr(row, "fantasy_points_authority", None)
+    if authority in {"FANTRAX_DETAILED_CSV", "FANTRAX_VERIFIED_LIVE_SCORING"}:
+        return finite(getattr(row, "fantasy_points", None))
+    return None
 
 
 def _native_participation(weekly, player_id, periods):
@@ -104,24 +113,32 @@ def _native_participation(weekly, player_id, periods):
         proven[int(row.period)] = {
             "appearances": int(apps), "starts": int(starts), "substitutes": int(apps - starts),
             "minutes": mins, "role": role, "source": "Fantrax detailed player-period",
-            "official_start_points": finite(getattr(row, "fantasy_points", None))
-            if role == "start" and getattr(row, "fantasy_points_authority", None) in
-            {"FANTRAX_DETAILED_CSV", "FANTRAX_VERIFIED_LIVE_SCORING"} else None,
+            "official_appearance_points": _official_weekly_points(row) if apps > 0 else None,
         }
     return proven
 
 
-def _period_participation(weekly, log, player_id, scope):
-    proven = _native_participation(weekly, player_id, scope.periods)
+def _period_participation(weekly, log, player_id, scope, *, fixture_facts=None):
+    own = weekly.loc[weekly.fantrax_player_id.astype(str).eq(str(player_id))
+                     & weekly.period.isin(scope.periods)]
+    if "season_id" in own:
+        own = own.loc[own.season_id.astype(str).eq(str(scope.season))]
+    proven = _native_participation(own, player_id, scope.periods)
+    # This lookup remains at player-period grain and is shared by every
+    # appearance; duplicate scores are unresolved even when they agree.
+    official = {int(row.period): _official_weekly_points(row)
+                for row in own.loc[~own.period.duplicated(keep=False)].itertuples()}
     # A verified single-fixture appearance can fill a period with no native
     # participation. Missing or unresolved fixtures cannot stand in for DNP.
     matches = log.loc[
         log.fantrax_player_id.astype(str).eq(str(player_id))
         & log.canonical_match_id.isin(scope.match_ids)
-        & log.fantrax_period.notna()
+        & log.fantrax_period.isin(scope.periods)
         & log.attribution_status.eq("EXACT_SINGLE_FIXTURE_PERIOD")
     ]
-    for row in matches.itertuples():
+    if "season" in matches:
+        matches = matches.loc[matches.season.astype(str).eq(str(scope.season))]
+    for row in matches.loc[~matches.fantrax_period.duplicated(keep=False)].itertuples():
         period = int(row.fantrax_period)
         if period in proven or not truth(row.appeared) or pd.isna(row.started):
             continue
@@ -130,9 +147,25 @@ def _period_participation(weekly, log, player_id, scope):
         # independently exact match source is eligible here.
         source = str(row.minutes_source)
         minutes = finite(row.minutes) if "EXACT" in source and "DERIVED" not in source else None
-        proven[period] = {"appearances": 1, "starts": int(started), "substitutes": int(not started),
+        points = official.get(period)
+        match_points = finite(getattr(row, "fantrax_points", None))
+        if points is not None and match_points is not None and abs(points - match_points) > .01:
+            points = None
+        proven[period] = {"official_appearance_points": points, "appearances": 1, "starts": int(started), "substitutes": int(not started),
                           "minutes": minutes, "role": "start" if started else "substitute",
                           "source": "Reconciled single-fixture lineup"}
+    if fixture_facts:
+        for gw in scope.periods:
+            fact = fixture_facts.get((player_id, gw))
+            if fact is None:
+                continue
+            previous = proven.get(gw)
+            if previous is None:
+                proven[gw] = {**fact, "official_appearance_points": official.get(gw)}
+            elif previous["appearances"] == fact["appearances"]:
+                previous["fixture_observations"] = fact["fixture_observations"]
+                if previous["role"] == "nonappearance" and fact["role"] == "unused_bench":
+                    previous["role"] = "unused_bench"
     return proven
 
 
@@ -142,6 +175,10 @@ def overview_participation(root, player_id, window, *, as_of):
     log, _ = load_research(root)
     scope = resolve_window("2627", WindowSpec.from_label(window), periods, status, fixtures, log, as_of=as_of)
     proven = _period_participation(weekly, log, player_id, scope)
+    return summarize_participation(proven, scope.periods)
+
+
+def summarize_participation(proven, periods):
     if not proven:
         return None
     known = tuple(proven.values())
@@ -152,12 +189,16 @@ def overview_participation(root, player_id, window, *, as_of):
         return {"value": sum(row["minutes"] for row in compatible) / covered if covered else None,
                 "covered": covered, "confirmed": sum(row[count_field] for row in known)}
 
-    scored = [row for row in known if row.get("official_start_points") is not None]
+    appeared = [row for row in known if row.get("official_appearance_points") is not None]
+    covered_apps = sum(row["appearances"] for row in appeared)
+    appearance_points = {"value": sum(row["official_appearance_points"] for row in appeared) / covered_apps
+                         if covered_apps else None, "covered": covered_apps}
+    scored = [row for row in appeared if row["role"] == "start"]
     scored_starts = sum(row["starts"] for row in scored)
-    start_points = {"value": sum(row["official_start_points"] for row in scored) / scored_starts
+    start_points = {"value": sum(row["official_appearance_points"] for row in scored) / scored_starts
                     if scored_starts else None, "covered": scored_starts}
-    return {"start_points": start_points, "source": " + ".join(sorted({row["source"] for row in known})),
-            "covered": len(known), "requested": len(scope.periods),
+    return {"appearance_points": appearance_points, "start_points": start_points, "source": " + ".join(sorted({row["source"] for row in known})),
+            "covered": len(known), "requested": len(periods),
             "starts": sum(row["starts"] for row in known),
             "appearances": sum(row["appearances"] for row in known),
             "substitutes": sum(row["substitutes"] for row in known),

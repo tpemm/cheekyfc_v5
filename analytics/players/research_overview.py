@@ -74,6 +74,30 @@ SUMMARY_ALIASES["aerial_wins"]="current_aerials_won"
 for _suffix in ("per_game","per_start","per_90"):SUMMARY_ALIASES[f"aerial_wins_{_suffix}"]=f"current_aerials_won_{_suffix}"
 
 
+def current_club_frame(frame, weekly, clubs):
+    """Refresh the current view from the newest unambiguous Fantrax club fact."""
+    out = preserve_canonical_club(frame)
+    required = {"fantrax_player_id", "club", "period", "source_retrieved_at", "source"}
+    if not required.issubset(weekly) or "abbreviation" not in clubs:
+        return out
+    valid = weekly.loc[weekly["club"].isin(clubs.abbreviation)
+                       & weekly["source"].astype(str).str.startswith("fantrax_weekly")].copy()
+    valid["checked"] = pd.to_datetime(valid.source_retrieved_at, errors="coerce", utc=True)
+    valid = valid.dropna(subset=["checked", "period"]).sort_values(["checked", "period"])
+    newest = valid.drop_duplicates("fantrax_player_id", keep="last")
+    latest = valid.merge(newest[["fantrax_player_id", "checked", "period"]],
+                         on=["fantrax_player_id", "checked", "period"], how="inner")
+    unique = latest.groupby("fantrax_player_id").club.nunique()
+    latest = latest.loc[latest.fantrax_player_id.isin(unique[unique.eq(1)].index)]
+    current = latest.drop_duplicates("fantrax_player_id").set_index("fantrax_player_id").club
+    confirmed = out.fantrax_player_id.map(current)
+    out["premier_league_club"] = confirmed.combine_first(out.premier_league_club)
+    if {"canonical_club_id", "abbreviation"}.issubset(clubs) and "canonical_club_id" in out:
+        identifiers = clubs.drop_duplicates("abbreviation", keep=False).set_index("abbreviation").canonical_club_id
+        out["canonical_club_id"] = confirmed.map(identifiers).combine_first(out.canonical_club_id)
+    return out
+
+
 def preserve_canonical_club(frame: pd.DataFrame) -> pd.DataFrame:
     """Resolve display club from the same canonical player row, before ownership joins.
 

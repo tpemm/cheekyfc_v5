@@ -70,3 +70,32 @@ def test_native_detail_keeps_partial_periods_unknown_and_preserves_grain():
     assert set(evidence) == {1, 2}
     assert evidence[1]["role"] == "nonappearance"
     assert evidence[2]["role"] == "mixed" and evidence[2]["minutes"] == 97
+
+def test_fallback_scoring_preserves_zero_and_negative_and_holds_unsafe_scores():
+    from core.services.player_overview import _period_participation, summarize_participation
+    from analytics.players.windows import WindowScope, WindowSpec
+
+    keys = dict(season_id="2627", fantrax_player_id="p", appearance_source="CANONICAL_PLAYER_MATCH_PARTICIPATION",
+                fantasy_points_authority="FANTRAX_DETAILED_CSV")
+    weekly = pd.DataFrame([
+        dict(keys, period=1, fantasy_points=0), dict(keys, period=2, fantasy_points=-2),
+        dict(keys, period=3, fantasy_points=5), dict(keys, period=3, fantasy_points=5),
+        dict(keys, period=4, fantasy_points=6), dict(keys, period=5, fantasy_points=None),
+        dict(keys, period=6, fantasy_points=8, season_id="2526"),
+        dict(keys, period=7, fantasy_points=12, appearance=2, start=1, minutes=120,
+             appearance_source="fantrax_weekly", start_source="fantrax_weekly", minutes_source="fantrax_weekly"),
+    ])
+    log = pd.DataFrame([
+        dict(season="2627", fantrax_player_id="p", canonical_match_id=f"m{gw}", fantrax_period=gw,
+             attribution_status="EXACT_SINGLE_FIXTURE_PERIOD", appeared=True, started=True,
+             minutes=None, minutes_source=None, fantrax_points=7 if gw == 4 else None)
+        for gw in range(1, 7)
+    ])
+    scope = WindowScope("2627", WindowSpec(), tuple(range(1, 8)), tuple(log.canonical_match_id), "full", "id")
+    rows = _period_participation(weekly, log, "p", scope)
+    assert {gw: row["official_appearance_points"] for gw, row in rows.items()} == {
+        1: 0.0, 2: -2.0, 3: None, 4: None, 5: None, 6: None, 7: 12.0,
+    }
+    summary = summarize_participation(rows, scope.periods)
+    assert summary["appearance_points"] == {"value": 2.5, "covered": 4}
+    assert summary["start_points"] == {"value": -1.0, "covered": 2}

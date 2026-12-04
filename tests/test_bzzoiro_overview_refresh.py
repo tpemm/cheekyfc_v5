@@ -44,10 +44,10 @@ def test_rebuilt_overview_doku_and_haaland():
     rendered = cards_html(doku)
     assert "10.64" in rendered and "7 verified starts" in rendered
     assert "xG/90" in rendered and "xA/90" in rendered and "Provisional Bzzoiro" in rendered
-    small = ui.overview_cards("04ge6")
+    small = ui.overview_cards("06mnn")
     assert small[0]["native_participation"]["start_points"]["covered"] == 1
     assert "1 verified start" in cards_html(small) and "Unranked" in cards_html(small)
-    print("Joe Willock:", small[0]["native_participation"]["start_points"])
+    assert small[0]["native_participation"]["start_points"]["value"] == 4.5
     haaland = ui.overview_cards("061vq")[4]["expected_display"]
     assert haaland["coverage"]["expected"] == 13
     assert haaland["coverage"]["observed"] > 8

@@ -166,6 +166,10 @@ def render_application(ui: Any = st, season_manager: SeasonManager | None = None
         ui.session_state["page_nav"] = query_page
         if query_award:
             ui.session_state["pending_award"] = query_award
+        query_player = ui.query_params.get("player")
+        if query_page == "Players" and context.season_id == "2627" and query_player:
+            ui.session_state["live_player_id"] = query_player
+            ui.session_state["players_subview"] = "Player Profile"
         ui.query_params.clear()
         ui.rerun()
     elif ui.session_state.get("page_nav") not in page_options:

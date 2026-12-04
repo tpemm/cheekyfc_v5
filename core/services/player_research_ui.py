@@ -76,7 +76,7 @@ class ResearchUI:
         e=self.evidence(pid,metric,historical=field.startswith("historical_"))
         return e.result.value if e else None
 
-    def overlay(self,frame,*,historical=False):
+    def overlay(self,frame,*,historical=False,database=False):
         prefix="historical_" if historical else "current_"
         payload={field:[self.field_value(str(pid),field) for pid in frame.fantrax_player_id] for field in FIELD_MAP if field.startswith(prefix)}
         if not historical:
@@ -86,14 +86,62 @@ class ResearchUI:
                 payload[field+"_provider"]=[self.provider]*len(frame)
                 payload[field+"_observations"]=[e.result.observed_observations if e else 0 for e in evidence]
                 if field=="xgot":payload[field]=[e.result.value if e else None for e in evidence]
-            payload["Research coverage"]=[self.compact_caption(str(pid)) for pid in frame.fantrax_player_id]
+            payload["Research coverage"]=[self.compact_caption(str(pid), database=database) for pid in frame.fantrax_player_id]
         out=frame.drop(columns=list(payload),errors="ignore").copy()
         return pd.concat([out,pd.DataFrame(payload,index=out.index)],axis=1)
 
-    def compact_caption(self,pid):
+    def database_overlay(self, frame):
+        """Apply descriptive facts without changing comparison or percentile evidence."""
+        from core.services.player_database import database_facts
+
+        output = self.overlay(frame, database=True)
+        as_of = self.service.population.query.as_of
+        expected, participation = database_facts(self.root, self.window, self.provider, as_of)
+        for index, pid in output.fantrax_player_id.astype(str).items():
+            sample = participation.get(pid)
+            details = []
+            for field, (total, rate) in expected.get(pid, {}).items():
+                output.at[index, f"current_{field}"] = total.observed_subtotal
+                output.at[index, f"current_{field}_per_90"] = rate.value
+                known = max(total.expected_observations, sample["appearances"] if sample else 0)
+                details.append(f"{self.provider} {field[0]}{field[1].upper()} "
+                               f"{total.observed_observations}/{known} apps · "
+                               f"{rate.observed_observations} paired · {rate.denominator or 0:g} min")
+            if sample:
+                for column, field in (("current_appearances", "appearances"), ("current_starts", "starts")):
+                    value = output.at[index, column]
+                    if pd.isna(value) or sample[field] > value:
+                        output.at[index, column] = sample[field]
+                points = sample["appearance_points"]
+                existing = self.evidence(pid, Metric("fantasy_points", "Per Appearance"))
+                prior_count = existing.result.denominator if existing else None
+                if points["value"] is not None and (
+                    pd.isna(output.at[index, "current_points_per_game"]) or points["covered"] > (prior_count or 0)
+                ):
+                    output.at[index, "current_points_per_game"] = points["value"]
+                details.append(f"Participation {sample['covered']}/{sample['requested']} GWs verified")
+            else:
+                details.append("Matching or native participation coverage unavailable")
+            details.insert(0, " · ".join(f"{int(value)} {label}" for column, label in
+                (("current_appearances", "apps"), ("current_starts", "starts"))
+                if pd.notna(value := output.at[index, column])) or "Participation unknown")
+            if sample:
+                if points["covered"]:
+                    shown_apps = int(output.at[index, "current_appearances"])
+                    details.append(f"Fantrax period points cover {points['covered']} of {shown_apps} appearances")
+            if details:
+                output.at[index, "Research coverage"] += " | " + " | ".join(details)
+        return output
+
+
+    def compact_caption(self,pid,*,database=False):
         ghost=self.evidence(pid,Metric("ghost_points","Per Start"));expected=self.evidence(pid,Metric("xg","Per 90"))
         starts=self.evidence(pid,Metric("starts","Natural"))
         fp90=self.evidence(pid,Metric("fantasy_points","Per 90"));ghost90=self.evidence(pid,Metric("ghost_points","Per 90"));gw=self.evidence(pid,Metric("fantasy_points","Per GW"))
+        if database:
+            return (f"Ghost / Start {ghost.result.exactness if ghost and ghost.result.value is not None else 'unavailable'}"
+                    f" · Ghost / 90 {ghost90.result.exactness if ghost90 and ghost90.result.value is not None else 'unavailable'}"
+                    " · Ghost / GW has no verified eligible-period sample")
         return f"{starts.result.value if starts else '—'} starts · Ghost {ghost.result.exactness if ghost else 'missing'} · /90 mins FP {fp90.result.denominator if fp90 else '—'}, Ghost {ghost90.result.denominator if ghost90 else '—'} · /GW {gw.result.denominator if gw else '—'} eligible (qualified where intervals missing) · {self.provider} xG {expected.result.observed_observations if expected else 0}/{expected.result.expected_observations if expected else 0}, {expected.result.denominator if expected else '—'}m"
 
     def rows(self,pid,metrics,*,historical=False):

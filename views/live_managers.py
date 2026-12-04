@@ -111,8 +111,13 @@ def render(season_id:str,*,data_manager:DataManager|None=None,season_manager:Sea
                 outcomes,differences=analyze_start_sit(manager_players,_load(data,"current_player_weekly",season_id,namespace,ui),weeks)
             except ReconciliationError as exc:
                 ui.error(f"Start/sit analysis stopped: {exc}")
-            else:
-                render_review(ui,manager_players,_load(data,"transaction_events",season_id,namespace,ui),_load(data,"lineup_events",season_id,namespace,ui),_load(data,"league_teams",season_id,namespace,ui),manager_id,outcomes,differences)
+                outcomes, differences = None, None
+            participation = None
+            if str(season_id) == "2627" and hasattr(data, "resolve_path"):
+                from core.services.player_fixture_participation import manager_fixture_context
+                root = data.resolve_path("current_player_weekly", season_id, namespace).parents[3]
+                participation = lambda gameweek: manager_fixture_context(root, gameweek)
+            render_review(ui,manager_players,_load(data,"transaction_events",season_id,namespace,ui),_load(data,"lineup_events",season_id,namespace,ui),_load(data,"league_teams",season_id,namespace,ui),manager_id,outcomes,differences,participation=participation)
     with tabs[4]:
         section_header(ui,"Explorer","Registered manager events and weekly facts.");involved=events[(events.get("previous_manager_id",pd.Series(index=events.index,dtype=object)).astype(str).eq(manager_id))|(events.get("new_manager_id",pd.Series(index=events.index,dtype=object)).astype(str).eq(manager_id))] if not events.empty else events
         event_type=ui.selectbox("Event type",["All"]+sorted(involved.get("event_type",pd.Series(dtype=str)).dropna().astype(str).unique().tolist()))
