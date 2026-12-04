@@ -11,13 +11,13 @@ from core.models.data_result import DataStatus
 from core.services.data_manager import DataManager,DatasetNotFoundError,DatasetValidationError,UnsupportedFormatError
 from core.services.season_manager import SeasonManager
 from fantrax.live.league_analytics import (
-    build_live_league_summary,compact_league_table,jester_history,
-    configured_manager_of_month,league_highlights,manager_active_season_totals,manager_award_leaderboards,scoring_frames,
+    build_live_league_summary,compact_league_table,jester_awards,official_award_weeks,
+    first_league_kickoffs,manager_of_month_awards,league_highlights,manager_active_season_totals,manager_award_leaderboards,scoring_frames,
 )
 from fantrax.live.league_lineups import manager_performance_weeks
 from fantrax.live.current_state import get_current_state, freshness_caption, overlay_current_standings
 
-LIVE_DATASET_KEYS=("league_teams","league_standings","weekly_matchups","manager_week_summary","cup_configuration","cup_matchups","league_active_player_weekly","current_player_weekly")
+LIVE_DATASET_KEYS=("league_teams","league_standings","weekly_matchups","manager_week_summary","cup_configuration","cup_matchups","league_active_player_weekly","current_player_weekly","team_matches")
 HEADLINE_CARD_CSS="""<style>.hub-headline-card{min-height:112px;height:100%;display:flex;flex-direction:column;justify-content:flex-start}.hub-headline-card .ft-kpi-value{font-size:1.15rem}.hub-leaderboard{min-height:165px}.hub-leader-row{display:grid;grid-template-columns:1.2rem 1fr auto;gap:.35rem;padding:.3rem 0;border-bottom:1px solid var(--ft-border);font-size:.78rem}.hub-leader-row:first-of-type{font-weight:800}</style>"""
 
 def movement_style(value:Any)->str:
@@ -109,6 +109,84 @@ def build_live_hub_model(teams:pd.DataFrame,standings:pd.DataFrame,matchups:pd.D
 def _headline(ui:Any,label:str,value:str,detail:str)->None:
     ui.markdown(f'<div class="ft-card hub-headline-card"><div class="ft-label">{label}</div><div class="ft-kpi-value">{value}</div><div class="ft-detail">{detail}</div></div>',unsafe_allow_html=True)
 
+
+def _award_name(name):
+    return str(name).replace("🤡", "").strip()
+
+
+def _games(periods):
+    return ", ".join(f"GW{int(period)}" for period in periods) or "None"
+
+
+def _render_award_cards(ui, history, counts, awards, cup):
+    latest = history.loc[history.period.eq(history.period.max())] if not history.empty else history
+    latest_name = ", ".join(latest.manager_name.map(_award_name)) if not latest.empty else "Not awarded yet"
+    latest_detail = ""
+    if not latest.empty:
+        row = latest.iloc[0]
+        latest_detail = f"GW{int(row.period)} · {_number(row.weekly_score)} pts"
+        latest_detail += " · Provisional" if row.provisional else ""
+        latest_detail += " · Tied" if row.tied else ""
+    leaders = counts.loc[counts["count"].gt(0) & counts["count"].eq(counts["count"].max())]
+    leader_name = ", ".join(leaders.manager_name.map(_award_name)) if not leaders.empty else "Not awarded yet"
+    leader_detail = f"{int(leaders['count'].iat[0])} Jesters" if not leaders.empty else ""
+    current = next((award for award in awards if award["current"]), None)
+    monthly = f"{current['label']} Manager of the Month" if current else "Manager of the Month"
+    monthly_leaders = current["current_leaders"] if current else []
+    monthly_value = ("Current leader: " + ", ".join(_award_name(r["manager_name"]) for r in monthly_leaders)
+                     if monthly_leaders else "No eligible results yet" if current else "No active race")
+    cards = (
+        ("latest", "Latest Jester", latest_name, latest_detail),
+        ("leader", "Jester Leader", leader_name, leader_detail),
+        ("monthly", monthly, monthly_value, _games(current["included_completed_gws"]) if monthly_leaders else ""),
+    )
+    columns = ui.columns(4, gap="small")
+    for column, (key, title, value, detail) in zip(columns, cards):
+        label = f"**{title}**\n\n{value}" + (f"\n\n{detail}" if detail else "")
+        if column.button(label, key=f"hub_award_{key}", width="stretch"):
+            ui.session_state["hub_award_detail"] = None if ui.session_state.get("hub_award_detail") == key else key
+    with columns[3]:
+        _headline(ui, "Cup Status", *cup)
+    selected = ui.session_state.get("hub_award_detail")
+    if selected == "latest":
+        section_header(ui, "Weekly Jester history")
+        if history.empty:
+            ui.info("No eligible results yet.")
+        else:
+            shown = history.assign(manager=history.manager_name.map(_award_name),
+                award_status=history.provisional.map({True:"Provisional", False:"Awarded"}),
+                tie=history.tied.map({True:"Tied", False:""}))
+            ui.dataframe(shown[["period", "manager", "weekly_score", "award_status", "tie"]].set_axis(
+                ["Gameweek", "Manager", "Official score", "Status", "Tie"], axis=1), hide_index=True, height="content")
+    elif selected == "leader":
+        section_header(ui, "Season Jester leaderboard")
+        shown = counts.assign(manager=counts.manager_name.map(_award_name), gameweeks=counts.gameweeks.map(_games),
+                              provisional_gameweeks=counts.provisional_gameweeks.map(_games))
+        ui.dataframe(shown[["manager", "count", "gameweeks", "provisional_count", "provisional_gameweeks"]].set_axis(
+            ["Manager", "Jesters", "Gameweeks", "Provisional Jesters", "Provisional gameweeks"], axis=1),
+            hide_index=True, height="content")
+    elif selected == "monthly":
+        section_header(ui, "Manager of the Month")
+        if current:
+            ui.write(f"**{current['label']} leaderboard**")
+            if monthly_leaders:
+                ui.caption(f"Gameweeks counted · {_games(current['included_completed_gws'])}")
+                rows = pd.DataFrame(current["leaderboard"])
+                rows["manager_name"] = rows.manager_name.map(_award_name)
+                ui.dataframe(rows[["manager_name", "wins", "draws", "losses", "points"]].set_axis(
+                    ["Manager", "Wins", "Draws", "Losses", "Points"], axis=1), hide_index=True, height="content")
+            else:
+                ui.info("No eligible results yet.")
+        ui.write("**Season award calendar**")
+        calendar = [{
+            "Period": a["label"],
+            "Gameweeks scheduled": _games(a["expected_gameweeks"]),
+            "Gameweeks counted": _games(a["included_completed_gws"]),
+            "Winner": ", ".join(_award_name(r["manager_name"]) for r in a["winner"] or ()) or "—",
+            "Status": a["completion_state"].capitalize(),
+        } for a in awards]
+        ui.dataframe(pd.DataFrame(calendar), hide_index=True, height="content")
+
 def _manager_award(ui:Any,label:str,frame:pd.DataFrame)->None:
     rows=[]
     for _,row in frame.iterrows():
@@ -131,18 +209,12 @@ def render(season_id:str,*,data_manager:DataManager|None=None,season_manager:Sea
     weeks=manager_performance_weeks(frames["manager_week_summary"],frames["current_player_weekly"])
     model=build_live_hub_model(frames["league_teams"],frames["league_standings"],frames["weekly_matchups"],weeks)
     model["summary"]=overlay_current_standings(model["summary"],live_state["standings"])
-    final_weeks=weeks[~weeks.get("source_coverage",pd.Series(index=weeks.index,dtype=object)).astype(str).str.contains("live",case=False,na=False)]
-    jesters=jester_history(final_weeks);latest=jesters.sort_values("period").tail(1);counts=jesters.groupby(["manager_id","manager_name"],dropna=False).size().reset_index(name="count") if not jesters.empty else pd.DataFrame()
-    latest_value="Not awarded yet" if latest.empty else str(latest.iloc[0]["manager_name"]);latest_detail="" if latest.empty else f"GW {int(latest.iloc[0]['period'])} \u00b7 {_number(latest.iloc[0]['weekly_score'])} pts"
-    leader_value="Not awarded yet" if counts.empty else ", ".join(counts[counts["count"].eq(counts["count"].max())]["manager_name"].astype(str));leader_detail="" if counts.empty else f"{int(counts['count'].max())} Jesters"
-    motm=configured_manager_of_month(weeks);leaders=[] if motm is None else motm["current_leaders"]
-    motm_label="Manager of the Month" if motm is None else f"{motm['label']} Manager of the Month"
-    motm_value="In Progress" if motm and motm["completion_state"]=="in progress" else "Not awarded yet" if not leaders else ", ".join(str(row["manager_name"]) for row in leaders)
-    motm_detail="" if not leaders else ("Current Leader: " if motm["completion_state"]=="in progress" else "Winner: ")+", ".join(str(row["manager_name"]) for row in leaders)
+    ids = frames["league_teams"].get("manager_id", pd.Series(dtype=str))
+    award_weeks = official_award_weeks(weeks, frames["weekly_matchups"], ids)
+    jesters, counts = jester_awards(award_weeks)
+    monthly = manager_of_month_awards(award_weeks, calendar=first_league_kickoffs(frames["team_matches"]))
     cfg=frames["cup_configuration"].iloc[0] if not frames["cup_configuration"].empty else pd.Series(dtype=object);cup_value="Seeding" if frames["cup_matchups"].empty else "Opening Round";opening=int(cfg.get("opening_round_week")) if pd.notna(cfg.get("opening_round_week")) else 22;byes=int(cfg.get("byes")) if pd.notna(cfg.get("byes")) else 4;cup_detail=f"1st Round: GW{opening} \u00b7 Top {byes} get byes"
-    cards=ui.columns(4,gap="small")
-    for column,item in zip(cards,(("Latest Jester",latest_value,latest_detail),("Jester Leader",leader_value,leader_detail),(motm_label,motm_value,motm_detail),("Cup Status",cup_value,cup_detail))):
-        with column:_headline(ui,*item)
+    _render_award_cards(ui, jesters, counts, monthly, (cup_value, cup_detail))
     section_header(ui,"League Table");table=compact_league_table(model["summary"],weeks);ui.markdown(league_table_html(table),unsafe_allow_html=True)
     current_period=int(pd.to_numeric(weeks.get("period"),errors="coerce").max()) if not weeks.empty else None
     current_matchups=frames["weekly_matchups"][pd.to_numeric(frames["weekly_matchups"].get("period"),errors="coerce").eq(current_period)].copy() if current_period else pd.DataFrame()

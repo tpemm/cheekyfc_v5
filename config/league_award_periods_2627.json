@@ -3,6 +3,12 @@
   "manager_of_month": [
     {"award_period_id": "2627_aug_sep", "label": "August / September", "start_date": "2026-08-01", "end_date": "2026-09-30"},
     {"award_period_id": "2627_oct", "label": "October", "start_date": "2026-10-01", "end_date": "2026-10-31"},
-    {"award_period_id": "2627_nov", "label": "November", "start_date": "2026-11-01", "end_date": "2026-11-30"}
+    {"award_period_id": "2627_nov", "label": "November", "start_date": "2026-11-01", "end_date": "2026-11-30"},
+    {"award_period_id": "2627_dec", "label": "December", "start_date": "2026-12-01", "end_date": "2026-12-31"},
+    {"award_period_id": "2627_jan", "label": "January", "start_date": "2027-01-01", "end_date": "2027-01-31"},
+    {"award_period_id": "2627_feb", "label": "February", "start_date": "2027-02-01", "end_date": "2027-02-28"},
+    {"award_period_id": "2627_mar", "label": "March", "start_date": "2027-03-01", "end_date": "2027-03-31"},
+    {"award_period_id": "2627_apr", "label": "April", "start_date": "2027-04-01", "end_date": "2027-04-30"},
+    {"award_period_id": "2627_may", "label": "May", "start_date": "2027-05-01", "end_date": "2027-05-31"}
   ]
 }

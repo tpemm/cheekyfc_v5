@@ -103,6 +103,52 @@ def jester_history(weeks:pd.DataFrame)->pd.DataFrame:
     return pd.DataFrame(rows,columns=columns)
 
 
+def official_award_weeks(weeks, matchups, manager_ids):
+    """Require the full finished slate and exact manager-to-matchup score parity."""
+    if weeks.empty or matchups.empty:
+        return weeks.iloc[:0].copy()
+    manager_ids = set(map(str, manager_ids))
+    games = matchups.assign(period=pd.to_numeric(matchups.period, errors="coerce"))
+    scores = completed_manager_weeks(weeks)
+    eligible = []
+    for period, group in games.groupby("period"):
+        if group.matchup_id.duplicated().any() or len(completed_matchups(group)) != len(group):
+            continue
+        sides = pd.concat([group[[f"{side}_team_id", f"{side}_score"]].set_axis(
+            ["manager_id", "score"], axis=1) for side in ("home", "away")])
+        sides["manager_id"] = sides.manager_id.astype(str)
+        if sides.manager_id.duplicated().any() or set(sides.manager_id) != manager_ids:
+            continue
+        actual = scores.loc[scores.period.eq(period)].copy()
+        actual["manager_id"] = actual.manager_id.astype(str)
+        if actual.manager_id.duplicated().any() or set(actual.manager_id) != manager_ids:
+            continue
+        official = actual.manager_id.map(pd.to_numeric(sides.set_index("manager_id").score, errors="coerce"))
+        if (official - actual.fantasy_points).abs().le(.01).all():
+            eligible.append(actual)
+    return pd.concat(eligible, ignore_index=True) if eligible else scores.iloc[:0]
+
+
+def jester_awards(weeks):
+    history = jester_history(weeks).sort_values("period", ascending=False, kind="stable")
+    if history.empty:
+        return history, pd.DataFrame(columns=["manager_id", "manager_name", "count", "gameweeks",
+                                             "provisional_count", "provisional_gameweeks"])
+    names = weeks.sort_values("period", kind="stable").drop_duplicates("manager_id", keep="last")
+    provisional = weeks.get("source_coverage", pd.Series("", index=weeks.index)).str.startswith(
+        "Provisional Fantrax scoring", na=False)
+    history["provisional"] = history.period.isin(weeks.loc[provisional, "period"])
+    history["tied"] = history.period.duplicated(keep=False)
+    leaderboard = names[["manager_id", "manager_name"]].copy()
+    for is_provisional, prefix in ((False, ""), (True, "provisional_")):
+        ids = history.loc[history.provisional.eq(is_provisional)].groupby("manager_id").period.agg(
+            lambda values: sorted(set(values)))
+        games = leaderboard.manager_id.map(ids).map(lambda value: value if isinstance(value, list) else [])
+        leaderboard[f"{prefix}gameweeks"] = games
+        leaderboard[f"{prefix}count"] = games.map(len)
+    return history, leaderboard.sort_values(["count", "manager_name"], ascending=[False, True])
+
+
 def latest_manager_of_month(weeks:pd.DataFrame,*,as_of:object=None)->dict[str,Any]|None:
     """Best monthly record, then points; award only a completed calendar month."""
     complete=completed_manager_weeks(weeks)
@@ -121,22 +167,69 @@ def latest_manager_of_month(weeks:pd.DataFrame,*,as_of:object=None)->dict[str,An
     return {"month":month,"leaders":tied.to_dict("records")}
 
 
-def configured_manager_of_month(weeks:pd.DataFrame,*,as_of:object=None,config_path:Path|None=None)->dict[str,Any]|None:
-    """Current configured award race; a winner exists only after period close."""
+def first_league_kickoffs(fixtures):
+    """One Premier League kickoff per Fantrax gameweek, independent of scoring close."""
+    required = {"competition", "fantrax_period", "kickoff_time"}
+    if not required.issubset(fixtures):
+        return pd.DataFrame(columns=["period", "first_kickoff"])
+    league = fixtures.loc[fixtures.competition.eq("Premier League")]
+    dated = pd.DataFrame({
+        "period": pd.to_numeric(league.fantrax_period, errors="coerce"),
+        "first_kickoff": pd.to_datetime(league.kickoff_time, utc=True, errors="coerce"),
+    }).dropna()
+    return dated.groupby("period", as_index=False).first_kickoff.min()
+
+
+def manager_of_month_awards(weeks, *, as_of=None, config_path=None, calendar=None):
+    """Rank each configured window and hold closed races with missing scoring."""
     path=config_path or Path(__file__).resolve().parents[2]/"config"/"league_award_periods_2627.json"
-    if not path.exists():return None
+    if not path.exists():return []
     config=json.loads(path.read_text(encoding="utf-8"));today=pd.Timestamp(as_of or pd.Timestamp.now(tz="UTC"))
     if today.tzinfo is None:today=today.tz_localize("UTC")
-    periods=config.get("manager_of_month",[]);chosen=next((p for p in periods if pd.Timestamp(p["start_date"],tz="UTC")<=today<=pd.Timestamp(p["end_date"],tz="UTC")+pd.Timedelta(days=1)),periods[0] if periods else None)
-    if chosen is None:return None
-    complete=completed_manager_weeks(weeks).copy();date_col=next((c for c in ("period_completed_at","completed_at","period_end") if c in complete),None)
-    if date_col:complete["_date"]=pd.to_datetime(complete[date_col],errors="coerce",utc=True);complete=complete[complete._date.between(pd.Timestamp(chosen["start_date"],tz="UTC"),pd.Timestamp(chosen["end_date"],tz="UTC")+pd.Timedelta(days=1),inclusive="left")]
-    if complete.empty:return {**chosen,"completion_state":"in progress","current_leaders":[],"winner":None,"included_completed_gws":[]}
-    score="fantasy_points" if "fantasy_points" in complete else "total_score";complete["_win"]=complete.result.eq("W").astype(int);complete["_draw"]=complete.result.isin(["D","T"]).astype(int);complete["_loss"]=complete.result.eq("L").astype(int)
-    grouped=complete.groupby(["manager_id","manager_name"],dropna=False).agg(wins=("_win","sum"),draws=("_draw","sum"),losses=("_loss","sum"),points=(score,"sum")).reset_index().sort_values(["wins","draws","losses","points"],ascending=[False,False,True,False],kind="stable")
-    best=grouped.iloc[0];leaders=grouped[(grouped.wins.eq(best.wins))&(grouped.draws.eq(best.draws))&(grouped.losses.eq(best.losses))&(grouped.points.eq(best.points))].to_dict("records")
-    closed=today>pd.Timestamp(chosen["end_date"],tz="UTC")+pd.Timedelta(days=1)
-    return {**chosen,"completion_state":"complete" if closed else "in progress","current_leaders":leaders,"winner":leaders if closed else None,"included_completed_gws":sorted(pd.to_numeric(complete.period,errors="coerce").dropna().astype(int).unique().tolist())}
+    today = today.tz_convert("Europe/London").tz_localize(None).normalize()
+    complete = completed_manager_weeks(weeks)
+    dates = calendar if calendar is not None else weeks
+    date_col = ("first_kickoff" if "first_kickoff" in dates else
+                next((c for c in ("period_completed_at", "completed_at") if c in dates), None) if calendar is None else None)
+    dated = dates[["period", date_col]].assign(_date=pd.to_datetime(
+        dates[date_col], utc=True, errors="coerce").dt.tz_convert("Europe/London").dt.tz_localize(None)) if date_col else pd.DataFrame(columns=["period", "_date"])
+    if not complete.empty:
+        provisional = complete.get("source_coverage", pd.Series("", index=complete.index)).str.startswith(
+            "Provisional Fantrax scoring", na=False)
+        complete = complete.loc[~provisional]
+    output = []
+    for award in config.get("manager_of_month", []):
+        start = pd.Timestamp(award["start_date"])
+        end = pd.Timestamp(award["end_date"]) + pd.Timedelta(days=1)
+        expected = set(pd.to_numeric(dated.loc[dated._date.between(start, end, inclusive="left"), "period"]).dropna().astype(int)) if not dated.empty else set()
+        part = complete.loc[complete["period"].isin(expected)].copy() if "period" in complete else complete.copy()
+        counted = sorted(set(part.get("period", [])))
+        leaderboard = []
+        leaders = []
+        if not part.empty:
+            score = "fantasy_points" if "fantasy_points" in part else "total_score"
+            part = part.assign(wins=part.result.eq("W"), draws=part.result.isin(["D", "T"]), losses=part.result.eq("L"))
+            names = part.sort_values("period").drop_duplicates("manager_id", keep="last").set_index("manager_id").manager_name
+            grouped = part.groupby("manager_id").agg(wins=("wins", "sum"), draws=("draws", "sum"),
+                losses=("losses", "sum"), points=(score, "sum")).sort_values(
+                    ["wins", "draws", "losses", "points"], ascending=[False, False, True, False], kind="stable")
+            grouped["manager_name"] = names
+            leaderboard = grouped.reset_index().to_dict("records")
+            fields = ["wins", "draws", "losses", "points"]
+            leaders = grouped.loc[grouped[fields].eq(grouped.iloc[0][fields]).all(axis=1)].reset_index().to_dict("records")
+        closed = today >= end
+        verified = calendar is not None and bool(expected) and expected == set(counted)
+        state = ("complete" if verified else "awaiting scoring") if closed else ("in progress" if today >= start else "upcoming")
+        output.append({**award, "current": start <= today < end, "completion_state": state,
+                       "current_leaders": leaders, "leaderboard": leaderboard,
+                       "winner": leaders if closed and verified else None,
+                       "included_completed_gws": counted, "expected_gameweeks": sorted(expected)})
+    return output
+
+
+def configured_manager_of_month(weeks, *, as_of=None, config_path=None, calendar=None):
+    return next((award for award in manager_of_month_awards(
+        weeks, as_of=as_of, config_path=config_path, calendar=calendar) if award["current"]), None)
 
 
 LIVE_TABLE_COLUMNS=("Rank","Team","Movement","Record","Form","Pts / GW","Ghost / GW","Efficiency","Lineup Changes")
