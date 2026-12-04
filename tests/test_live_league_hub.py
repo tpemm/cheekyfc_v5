@@ -4,7 +4,7 @@ import pandas as pd
 from pathlib import Path
 
 from fantrax.live.league_analytics import monthly_race_preview
-from views.live_league_hub import build_live_hub_model, displayed_jesters, hub_period, latest_monthly_winner, monthly_card_values
+from views.live_league_hub import build_live_hub_model, displayed_jesters, hub_period, latest_monthly_winner, league_table_html, _monthly_top_three
 from fantrax.live.league_analytics import active_ghost_per_gameweek, first_league_kickoffs, jester_awards, manager_of_month_awards, official_award_weeks
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -124,7 +124,10 @@ def test_league_hub_award_cards_open_their_detail_views(monkeypatch):
     assert "epatel3" in app.button(key="hub_award_leader").label
     assert "61.5" in app.button(key="hub_award_latest").label
     assert "Provisional" not in app.button(key="hub_award_latest").label
-    assert "Current · December · Provisional" in app.button(key="hub_award_monthly").label
+    assert "Current · December" in app.button(key="hub_award_monthly").label
+    assert "Provisional" not in app.button(key="hub_award_monthly").label
+    assert not any("Provisional Results" in element.value for element in app.markdown)
+    assert not any(expander.label == "Season Trends" for expander in app.expander)
     for key in ("latest", "leader", "monthly"):
         app.button(key=f"hub_award_{key}").click().run()
         assert not app.exception
@@ -132,10 +135,12 @@ def test_league_hub_award_cards_open_their_detail_views(monkeypatch):
 
 
 def test_monthly_card_top_three_and_between_gameweek_period():
-    assert monthly_card_values({"leaderboard":[]}) == ["No eligible results yet"]
-    assert monthly_card_values({"leaderboard":[{"manager_name":n} for n in ("B", "C", "A", "D")]}) == [
-        "1. B", "2. C", "3. A"]
-    assert monthly_card_values({"leaderboard":[{"manager_name":"A"}]}) == ["1. A"]
+    assert _monthly_top_three({"leaderboard": []}) == []
+    leaders = [{"manager_name": name, "wins": 1, "draws": 0, "losses": 0, "points": 110 - rank}
+               for rank, name in enumerate(("B 🤡", "C", "A", "D"))]
+    assert _monthly_top_three({"leaderboard": leaders}) == [
+        ("1. B 🤡", "1–0–0", "110.0"), ("2. C", "1–0–0", "109.0"), ("3. A", "1–0–0", "108.0"),
+    ]
     weeks = pd.DataFrame({"period":[13,14], "fantasy_points":[61.5,None]})
     assert hub_period(weeks, {"healthy":True, "current_period":14}) == 13
 
@@ -150,6 +155,19 @@ def test_ghost_rate_requires_full_active_coverage_at_matching_score_scope():
     assert pd.isna(active_ghost_per_gameweek(weeks, active.assign(ghost_points=[None, 6])))
 
 
+def test_hub_table_embeds_movement_and_uses_form_gameweek():
+    table = pd.DataFrame({"Rank": [1, 2], "Team": ["A & B 🤡", "Long Club 🤡🤡"],
+                          "Movement": ["▲2", "—"], "Form": ["W", "L"]})
+    table.attrs["form_gameweeks"] = [((14, "W"),), ((14, "L"),)]
+    html = league_table_html(table)
+    assert ">Movement<" not in html
+    assert 'class="hub-form-period">GW14<' in html
+    assert 'title="GW14 · Win"' in html
+    assert "Most recent →" not in html
+    assert "A &amp; B 🤡" in html and "▲2" in html
+    assert 'class="hub-team-movement" style=""></span>' in html
+
+
 def test_covered_ghost_keeps_only_independently_reconciled_weeks():
     from fantrax.live.league_analytics import covered_active_ghost
     weeks = pd.DataFrame({"period": [1, 2, 3, 4], "fantasy_points": [10, 6, 8, 9]})
@@ -160,3 +178,14 @@ def test_covered_ghost_keeps_only_independently_reconciled_weeks():
         "ghost_points": [0, None, 2, 2, 5],
     })
     assert covered_active_ghost(weeks, active) == {1: 0.0}
+
+
+def test_ghost_cell_shows_numeric_value_with_coverage_only_in_tooltip():
+    table = pd.DataFrame({"Team": ["The Facerockers", "Other"], "Movement": ["—", "—"],
+                          "Form": ["W", "L"], "Ghost / GW": [76.7, pd.NA]})
+    table.attrs["ghost_coverage"] = [(tuple(range(1, 11)), 13, 767.0), ((), 13, 0)]
+    markup = league_table_html(table)
+    assert 'title="10 of 13 GWs · 767.0 Ghost points · GW1, GW2' in markup
+    assert 'GW9, GW10">76.7</span>' in markup
+    assert "<small>10 of 13 GWs</small>" not in markup
+    assert ">—</td>" not in markup

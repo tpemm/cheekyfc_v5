@@ -92,7 +92,7 @@ def test_hub_uses_data_manager_and_performs_no_http_or_direct_csv_reads():
     source=open("views/live_league_hub.py",encoding="utf-8").read()
     assert "data.load_frame" in source
     assert "pd.read_csv" not in source and "requests." not in source and "httpx." not in source
-    assert "Manager Awards" in source and "Weekly Scoring" in source
+    assert "Manager Awards" in source
 
 
 def test_manager_moves_are_not_called_trades_without_confirmation():
