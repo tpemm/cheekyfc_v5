@@ -158,7 +158,7 @@ def style_league_table(table:pd.DataFrame):
         if gameweeks:
             styled.format(lambda value, games=gameweeks: form_presentation(value, games),
                           subset=([index], ["Form"]), na_rep="—")
-    for column in ("Pts / GW","Ghost / GW","Efficiency","Lineup Changes"):
+    for column in ("Pts / GW","Ghost / GW","Efficiency"):
         if column not in table:continue
         styled=styled.format("{:.1f}%" if column=="Efficiency" else "{:.1f}",subset=[column],na_rep="—")
     for index, (games, requested, total) in zip(table.index, table.attrs.get("ghost_coverage", ())):
@@ -170,8 +170,8 @@ def style_league_table(table:pd.DataFrame):
         styled.format(lambda value, evidence=evidence:
                       f'<span title="{escape(evidence, quote=True)}">{value:.1f}</span>',
                       subset=([index], ["Ghost / GW"]), na_rep="")
-    if "Rank" in table:
-        styled=styled.format("{:.0f}",subset=["Rank"],na_rep="—")
+    whole_numbers = [column for column in ("Rank", "Lineup Changes") if column in table]
+    styled = styled.format("{:.0f}", subset=whole_numbers, na_rep="—")
     def header(column):
         label=escape(str(column));help_text=TABLE_HELP.get(column)
         if column == "Form":
